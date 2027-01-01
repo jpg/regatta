@@ -1,0 +1,11 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -355,7 +355,7 @@
+ 		h = (h ^ pc) * 0x9E3779B1
+ 		h ^= h >> 15
+ 	}
+-	if 2*len(d.states) >= len(d.index) {
++	if 2*len(d.states) >= len(d.index) && len(d.index) < 4096 {
+ 		d.index = make([]uint32, max(16, 2*len(d.index)))
+ 		for n := firstRow; n < len(d.states); n++ {
+ 			i := d.states[n].hash & uint32(len(d.index)-1)

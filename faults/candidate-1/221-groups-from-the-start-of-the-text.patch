@@ -1,0 +1,12 @@
+# Fault: there is no room for the groups of a match late in a long text.
+--- a/backtrack.go
++++ b/backtrack.go
+@@ -82,7 +82,7 @@
+ // start and end are the positions in the input between which to search.
+ // ncap is the number of captures.
+ func (b *bitState) reset(prog *syntax.Prog, start, end int, ncap int) {
+-	b.start = start
++	b.start = start / 2
+ 	b.end = end
+ 	b.insts = len(prog.Inst)
+ 

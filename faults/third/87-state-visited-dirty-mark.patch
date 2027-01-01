@@ -1,0 +1,31 @@
+# Fault: For large tables the backtracker clears only the part that the last search used. A short search after a long one lowers that mark although the rest of the table is still marked from the long one, so the next long search finds places already done.
+# Matcher: backtrack
+# Witness: re := regexp.MustCompile(`a+b`); re.FindStringIndex(strings.Repeat("a", 9001)); re.FindStringIndex("ab"); re.FindStringIndex(strings.Repeat("a", 9000) + "b"), want [0 9001], got [] (alone in a new process it gives [0 9001])
+# Needs: two searches with a table of more than 32 K bits, 32 K divided by the number of instructions (about 7 KB for this pattern), and a shorter one between them
+# Go tests: pass
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -40,6 +40,7 @@
+ 	matchcap []int
+ 	jobs     []job
+ 	visited  []uint32
++	used     int // length of visited in the last search
+ 
+ 	inputs inputs
+ }
+@@ -91,8 +92,14 @@
+ 		b.visited = make([]uint32, visitedSize, max(visitedSize, maxBacktrackVector/visitedBits)) // hook
+ 	} else {
+ 		b.visited = b.visited[:visitedSize]
+-		clear(b.visited) // set to 0
++		if visitedSize <= 1024 {
++			clear(b.visited) // set to 0
++		} else {
++			// Large table: only the part used last time needs it.
++			clear(b.visited[:min(visitedSize, b.used)])
++		}
+ 	}
++	b.used = visitedSize
+ 
+ 	if cap(b.cap) < ncap {
+ 		b.cap = make([]int, ncap)

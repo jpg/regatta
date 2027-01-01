@@ -1,0 +1,8 @@
+pkg: gitleaks
+                    │   go.txt    │            go-again.txt            │             slow5.txt              │
+                    │   sec/op    │   sec/op     vs base               │   sec/op     vs base               │
+OneProcessor/crypto    5.391 ± 0%    5.397 ± 0%       ~ (p=0.659 n=20)    5.686 ± 1%  +5.46% (p=0.000 n=20)
+OneProcessor/net       2.619 ± 1%    2.623 ± 0%       ~ (p=0.547 n=20)    2.760 ± 0%  +5.39% (p=0.000 n=20)
+ScanWall              946.5m ± 2%   937.2m ± 2%       ~ (p=0.698 n=20)   949.9m ± 1%       ~ (p=0.565 n=20)
+ScanCPU                6.776 ± 4%    6.731 ± 1%       ~ (p=0.327 n=20)    6.774 ± 1%       ~ (p=0.698 n=20)
+geomean                3.085         3.074       -0.35%                   3.170       +2.76%

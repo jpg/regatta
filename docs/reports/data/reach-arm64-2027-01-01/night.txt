@@ -1,0 +1,199 @@
+## check run -for 5m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 33302
+423802735 cases in 301.5s: 18737980 in turn with other patterns, 144794840 from 8 goroutines at once
+700294 patterns, 96731 refused by Go, 15 left out for its known fault. Sources: att 21731, every part 21749, generated 245117, go-exhaustive 22140, go-tables 22058, icu 21968, mutated 139890, old failures 27, pcre2 21971, python 21825, rust 21773, shapes 140045. Modes: longest 140164, perl 490456, posix 69674
+4712409 texts: 3179635 matched, 586922 nearly matched, 945852 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own               84760547            0           0            0            0            0            0
+own-all           84760547            0           0            0            0            0            0
+own-pause         84760547            0           0            0            0            0            0
+own-tiny          84760547            0           0            0            0            0            0
+own-evict         84760547            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                 53073118        4900079          229     16244144    152133894          488       185577
+own-all            153289383       29233152         2406         3707     57803380         6384      2370056
+own-pause          147158121       29125688        15001       562348     54618824        19873      2291731
+own-tiny           153290601       29233086          222         4739     57803380     49500174      2341205
+own-evict          152140537       28854772       356425      1176914     57803380       802186      3680403
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -long -for 6m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 5905
+10927215 cases in 361.4s: 2774835 in turn with other patterns, 2275600 from 8 goroutines at once
+90098 patterns, 12606 refused by Go, 1 left out for its known fault. Sources: att 2786, every part 2747, generated 31411, go-exhaustive 2809, go-tables 2826, icu 2766, many states 79, many threads 139, mutated 18007, old failures 27, pcre2 2843, python 2864, rust 2873, shapes 17921. Modes: longest 17984, perl 63117, posix 8997
+232786 texts: 174722 matched, 34799 nearly matched, 23265 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                2185443            0           0            0            0            0            0
+own-all            2185443            0           0            0            0            0            0
+own-pause          2185443            0           0            0            0            0            0
+own-tiny           2185443            0           0            0            0            0            0
+own-evict          2185443            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                200770247       28191113          291       235845    145451537          538       128369
+own-all            247498518       52183581          546          216     85171236          818       172484
+own-pause          242476939       52119058         2963       256169     82088095         4789       168816
+own-tiny           247498859       52183786           14          202     85171236     24370597       174179
+own-evict          247103379       52085290        52520       441672     85171236       108678       392731
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -states -for 4m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 318
+684135 cases in 252.8s: 151380 in turn with other patterns, 198240 from 8 goroutines at once
+4906 patterns, 413 refused by Go, 0 left out for its known fault. Sources: many states 4872, many threads 7, old failures 27. Modes: longest 995, perl 3439, posix 472
+13512 texts: 8634 matched, 2982 nearly matched, 1896 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                 136827            0           0            0            0            0            0
+own-all             136827            0           0            0            0            0            0
+own-pause           136827            0           0            0            0            0            0
+own-tiny            136827            0           0            0            0            0            0
+own-evict           136827            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   584779          88994         8837       204634       565256         8923        20025
+own-all               734005         164502        18244           37       535712        18329        24205
+own-pause             378361          31012         8565       498850       535712         8896        12243
+own-tiny              746438         170324            1           25       535712     52830854        13829
+own-evict             601949         119869       192679         2291       535712       193917        32177
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own, own-evict. Different: own-all, own-pause, own-tiny.
+
+no differences
+
+## check run -large -for 4m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 206
+519350 cases in 251.2s: 85050 in turn with other patterns, 141880 from 8 goroutines at once
+3339 patterns, 4 refused by Go, 0 left out for its known fault. Sources: deep nesting 210, long lists 814, long repeats 827, long words 428, many groups 202, many kinds of character 831, old failures 27. Modes: longest 657, perl 2673, posix 9
+13335 texts: 7957 matched, 1888 nearly matched, 3490 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                 103870            0           0            0            0            0            0
+own-all             103870            0           0            0            0            0            0
+own-pause           103870            0           0            0            0            0            0
+own-tiny            103870            0           0            0            0            0            0
+own-evict           103870            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   138991           5403          186       224167       283614        19032          381
+own-all               336496          42760         9247         5075       268379        10144        17755
+own-pause             304708          38631         8019        37178       267073         8931        16825
+own-tiny              343487          44184           18         5889       268379      4796981        14775
+own-evict             240787          24588        19134       109069       268379        25551        24323
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -jumps -for 4m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 35034
+752223515 cases in 240.0s: 17499905 in turn with other patterns, 81553480 from 8 goroutines at once
+560587 patterns, 3358 refused by Go, 0 left out for its known fault. Sources: old failures 27, words and jumps 560560. Modes: longest 112283, perl 448295, posix 9
+26008307 texts: 12139779 matched, 0 nearly matched, 13868528 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own              150444703            0           0            0            0            0            0
+own-all          150444703            0           0            0            0            0            0
+own-pause        150444703            0           0            0            0            0            0
+own-tiny         150444703            0           0            0            0            0            0
+own-evict        150444703            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                206178250         213901          133     33585462     81778171          896       554073
+own-all            283158964         887935          381         1758     63273616         2616      1633152
+own-pause          272840963         887937          398         1651     58231761         2535      1592344
+own-tiny           283159192         887934          111         1801     63273616      6164656      1619711
+own-evict          282953734         883932        38945       172427     63273616       261992      2616547
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -small
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 27503
+576826880 cases in 66.0s: 1000 in turn with other patterns, 73080 from 8 goroutines at once
+440087 patterns, 44404 refused by Go, 20 left out for its known fault. Sources: every part 9464, every range 2548, go-exhaustive 428048, old failures 27. Modes: longest 220039, perl 220039, posix 9
+22901831 texts: 6262786 matched, 0 nearly matched, 16639045 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own              115365376            0           0            0            0            0            0
+own-all          115365376            0           0            0            0            0            0
+own-pause        115365376            0           0            0            0            0            0
+own-tiny         115365376            0           0            0            0            0            0
+own-evict        115365376            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  1394130          10423            0      1020433    122750434            0         6390
+own-all             62333325         491834           24          482     63260427          655       653938
+own-pause           62173713         491832           32          466     63002477          639       654891
+own-tiny            62333330         491841           22          472     63260427       372809       655710
+own-evict           62301663         491101         1880        31021     63260427        41839       694614
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -hard
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 1420
+20526160 cases in 9.3s: 706450 in turn with other patterns, 6727360 from 8 goroutines at once
+22755 patterns, 4599 refused by Go, 0 left out for its known fault. Sources: att 3159, go-tables 3000, icu 1980, old failures 27, pcre2 9906, python 909, rust 3774. Modes: longest 7585, perl 7585, posix 7585
+295339 texts: 166253 matched, 20173 nearly matched, 108913 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                4105232            0           0            0            0            0            0
+own-all            4105232            0           0            0            0            0            0
+own-pause          4105232            0           0            0            0            0            0
+own-tiny           4105232            0           0            0            0            0            0
+own-evict          4105232            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   817939          28182            1       227991      7604143            3         2284
+own-all              3377885         449703          314           82      5573812          408        68133
+own-pause            3221849         449345          120         1635      5129854          217        64386
+own-tiny             3378190         449702            5           87      5573812       622899        65720
+own-evict            3361165         442097         4057        20665      5573812        10377        80613
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences
+
+## check run -real
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270102, batches 0 to 3119
+34074945 cases in 20.9s: 1554900 in turn with other patterns, 13560840 from 8 goroutines at once
+49941 patterns, 17045 refused by Go, 0 left out for its known fault. Sources: dotnet 49914, old failures 27. Modes: longest 16647, perl 16647, posix 16647
+328817 texts: 175525 matched, 62264 nearly matched, 91028 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                6814989            0           0            0            0            0            0
+own-all            6814989            0           0            0            0            0            0
+own-pause          6814989            0           0            0            0            0            0
+own-tiny           6814989            0           0            0            0            0            0
+own-evict          6814989            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  1141233         127439           12       860998      8589786           25         8218
+own-all              4169169         748168          130          191      6230488          256       123480
+own-pause            4064745         739655          913        27951      6030688         1182       120279
+own-tiny             4169191         748199            7          261      6230488      6153040       122041
+own-evict            4111601         721932        47032        37093      6230488        59939       180985
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences

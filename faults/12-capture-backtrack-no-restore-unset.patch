@@ -1,0 +1,17 @@
+# Fault: The backtracker does not queue a restore when the old capture value is -1, on the idea that there is nothing to restore. A group set in a branch that fails then stays set.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`(?:(a)c|ab)`).FindStringSubmatchIndex("ab"), want [0 2 -1 -1], got [0 2 0 1]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -247,7 +247,9 @@
+ 			} else {
+ 				if inst.Arg < uint32(len(b.cap)) {
+ 					// Capture pos to register, but save old value.
+-					b.push(re, pc, b.cap[inst.Arg], true) // come back when we're done.
++					if old := b.cap[inst.Arg]; old >= 0 {
++						b.push(re, pc, old, true) // come back when we're done.
++					}
+ 					b.cap[inst.Arg] = pos
+ 				}
+ 				pc = inst.Out

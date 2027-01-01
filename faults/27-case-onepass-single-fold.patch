@@ -1,0 +1,19 @@
+# Fault: When the one-pass compiler expands a case-insensitive letter it adds one other form instead of following the whole cycle. k and s have three forms.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`(?i)^k$`).FindStringIndex("\u212a"), want [0 3], got []
+# Go tests: pass
+--- a/hooked/regexp/onepass.go
++++ b/hooked/regexp/onepass.go
+@@ -372,10 +372,8 @@
+ 			runes := make([]rune, 0)
+ 			if len(inst.Rune) == 1 && syntax.Flags(inst.Arg)&syntax.FoldCase != 0 {
+ 				r0 := inst.Rune[0]
+-				runes = append(runes, r0, r0)
+-				for r1 := unicode.SimpleFold(r0); r1 != r0; r1 = unicode.SimpleFold(r1) {
+-					runes = append(runes, r1, r1)
+-				}
++				r1 := unicode.SimpleFold(r0)
++				runes = append(runes, r0, r0, r1, r1)
+ 				slices.Sort(runes)
+ 			} else {
+ 				runes = append(runes, inst.Rune...)

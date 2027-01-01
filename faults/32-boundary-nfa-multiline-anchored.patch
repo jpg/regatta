@@ -1,0 +1,15 @@
+# Fault: The NFA stops after the first position when the pattern starts with any ^, although (?m)^ can also match after a line break.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`(?m)^b`).FindReaderIndex(strings.NewReader("a\nb")), want [2 3], got []
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -196,7 +196,7 @@
+ 	}
+ 	for {
+ 		if len(runq.dense) == 0 {
+-			if startCond&syntax.EmptyBeginText != 0 && pos != 0 {
++			if startCond&(syntax.EmptyBeginText|syntax.EmptyBeginLine) != 0 && pos != 0 {
+ 				// Anchored match, past beginning of text.
+ 				break
+ 			}

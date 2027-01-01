@@ -1,0 +1,45 @@
+# Fault: Prefix now looks behind a leading \b, \B or (?m)^, so that \bfoo can use the search for foo. The NFA keeps the empty-width flags of the old position after such a jump; that was harmless while no pattern with a prefix began with an assertion.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`\bfoo[a-z]{0,600}`).FindStringIndex("- foo"), want [2 5], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/prog.go
++++ b/hooked/regexp/syntax/prog.go
+@@ -150,9 +150,16 @@
+ func (p *Prog) Prefix() (prefix string, complete bool) {
+ 	i := p.skipNop(uint32(p.Start))
+ 
++	// The matcher checks leading assertions at the place where it finds the prefix.
++	asserted := false
++	for i.Op == InstEmptyWidth && EmptyOp(i.Arg)&EmptyBeginText == 0 {
++		asserted = true
++		i = p.skipNop(i.Out)
++	}
++
+ 	// Avoid allocation of buffer if prefix is empty.
+ 	if i.op() != InstRune || len(i.Rune) != 1 {
+-		return "", i.Op == InstMatch
++		return "", i.Op == InstMatch && !asserted
+ 	}
+ 
+ 	// Have prefix; gather characters.
+@@ -161,7 +168,7 @@
+ 		buf.WriteRune(i.Rune[0])
+ 		i = p.skipNop(i.Out)
+ 	}
+-	return buf.String(), i.Op == InstMatch
++	return buf.String(), i.Op == InstMatch && !asserted
+ }
+ 
+ // StartCond returns the leading empty-width conditions that must
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -504,6 +504,9 @@
+ // of the regular expression re. It returns the boolean true if the
+ // literal string comprises the entire regular expression.
+ func (re *Regexp) LiteralPrefix() (prefix string, complete bool) {
++	if re.onepass == nil && re.cond != 0 {
++		return "", re.prefixComplete // the prefix follows an assertion
++	}
+ 	return re.prefix, re.prefixComplete
+ }
+ 

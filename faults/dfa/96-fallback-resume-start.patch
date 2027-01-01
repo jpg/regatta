@@ -1,0 +1,55 @@
+# Fault: when the cache of the reverse pass fills up, the start found so far is handed to the other engine as the place to begin. The reverse pass had not finished, so the match can start earlier.
+# Shows with: default limits | All | All with MaxStates 8 (not with this text; there "$|.." on "c", "éé " and "aé" in turn gives [3 3] for the last, not [0 3])
+# Witness:
+#	r := rand.New(rand.NewPCG(1, 2)) // math/rand/v2
+#	b := make([]byte, 4000)
+#	for i := range b {
+#		b[i] = "ab"[r.IntN(2)]
+#	}
+#	re := regexp.MustCompile("[ab]{12}a[ab]*c")
+#	re.FindStringIndex(string(b) + "c") // right: [2 4001], wrong: [1763 4001]
+# Needs: the cache of the reverse pass, not of the forward pass, must fill, after a start was found. With default limits that takes a text over 1 KB
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -383,6 +383,7 @@
+ 
+ // dfaReverse returns the start of the longest match of the reversed program
+ // that ends at end and starts at or after pos, or -1.
++// When ok is false, it is the start found before the state cache filled up.
+ func dfaReverse[T []byte | string](c *dfaCache, d *dfa, s T, pos, end int) (start int, ok bool) {
+ 	start = -1
+ 	r, _ := dfaRuneAt(s, end)
+@@ -398,7 +399,7 @@
+ 		}
+ 		nx := c.next(d, st, r)
+ 		if nx == nil {
+-			return -1, false
++			return start, false
+ 		}
+ 		if nx.flags&dfaMatch != 0 {
+ 			start = i
+@@ -423,11 +424,9 @@
+ 		return -1, end, ok
+ 	}
+ 	start, ok = dfaReverse(&m.rev, rev, s, pos, end)
+-	if start < 0 {
++	if ok && start < 0 {
+ 		// The forward pass found a match, so the reverse one must too.
+-		if ok { // hook
+-			m.fwd.hook.or().NoStart.Add(1)
+-		}
++		m.fwd.hook.or().NoStart.Add(1) // hook
+ 		ok = false
+ 	}
+ 	return start, end, ok
+@@ -460,6 +459,9 @@
+ func (re *Regexp) doDFA(b []byte, s string, pos, ncap int, dstCap []int) (_ []int, _ int, done bool) {
+ 	start, end, ok := re.dfaBounds(b, s, pos, ncap == 0)
+ 	switch {
++	case !ok && start >= 0:
++		// The other engines need not look before the match.
++		return dstCap, start, false
+ 	case !ok:
+ 		return dstCap, pos, false
+ 	case end < 0:

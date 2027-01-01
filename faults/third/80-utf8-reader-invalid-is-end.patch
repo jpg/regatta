@@ -1,0 +1,15 @@
+# Fault: The reader input takes U+FFFD with width 1 for a failed read and ends the text there. That is how a RuneReader reports one invalid byte.
+# Matcher: api
+# Witness: regexp.MustCompile(`b`).FindReaderIndex(strings.NewReader("a\xffb")), want [2 3], got []
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -475,7 +475,7 @@
+ 
+ 	}
+ 	r, w, err := i.r.ReadRune()
+-	if err != nil {
++	if err != nil || r == utf8.RuneError && w <= 1 {
+ 		i.atEOT = true
+ 		return endOfText, 0
+ 	}

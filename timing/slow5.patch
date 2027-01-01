@@ -1,0 +1,63 @@
+# Makes every search and compile take 5% longer, to test that cmd/time sees it.
+--- a/regexp/exec.go
++++ b/regexp/exec.go
+@@ -8,6 +8,7 @@
+ 	"io"
+ 	"regexp/syntax"
+ 	"sync"
++	"time"
+ )
+ 
+ // A queue is a 'sparse array' holding pending threads of execution.
+@@ -519,6 +520,41 @@
+ //
+ // nil is returned if no matches are found and non-nil if matches are found.
+ func (re *Regexp) find(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int {
++	dstCap = re.findUnslowed(r, b, s, pos, ncap, dstCap)
++	slow()
++	return dstCap
++}
++
++// slow adds 5% to the time since it last ran. It reads the clock only often
++// enough to see some 20 microseconds pass, so that reading it costs little.
++func slow() {
++	if slowSkip--; slowSkip > 0 {
++		return
++	}
++	now := time.Now()
++	past := now.Sub(slowLast)
++	switch {
++	case past < 10*time.Microsecond:
++		slowEvery = min(2*slowEvery, 1<<16)
++	case past > 40*time.Microsecond:
++		slowEvery = max(slowEvery/2, 1)
++	}
++	if past < 10*time.Second { // else the first call
++		for time.Since(now) < past/20 {
++		}
++	}
++	slowSkip = slowEvery
++	slowLast = time.Now()
++}
++
++// Goroutines race for these, so a parallel benchmark is slowed by less.
++var (
++	slowEvery = 1
++	slowSkip  int
++	slowLast  time.Time
++)
++
++func (re *Regexp) findUnslowed(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int {
+ 	if dstCap == nil {
+ 		// Make sure 'return dstCap' is non-nil.
+ 		dstCap = arrayNoInts[:0:0]
+--- a/regexp/regexp.go
++++ b/regexp/regexp.go
+@@ -211,6 +211,7 @@
+ 	}
+ 	regexp.mpool = i
+ 
++	slow()
+ 	return regexp, nil
+ }
+ 

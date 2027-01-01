@@ -1,0 +1,16 @@
+# Fault: After an empty match in a []byte, FindAll steps on by the length of the decoded rune instead of the width read. An invalid byte decodes to U+FFFD, which is three bytes long, so the next two bytes are skipped.
+# Matcher: api
+# Witness: regexp.MustCompile(`b*`).FindAllIndex([]byte("\xffbca"), -1), want [[0 0] [1 2] [3 3] [4 4]], got [[0 0] [3 3] [4 4]]
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -789,7 +789,8 @@
+ 					_, width = is.step(pos)
+ 				} else {
+ 					ib := inputBytes{str: b}
+-					_, width = ib.step(pos)
++					r, _ := ib.step(pos)
++					width = utf8.RuneLen(r)
+ 				}
+ 				if width > 0 {
+ 					pos += width

@@ -1,0 +1,35 @@
+# Fault: MustCompile and MustCompilePOSIX were merged into one helper that passes the syntax flags on but always compiles for leftmost-first. CompilePOSIX itself is right.
+# Matcher: api
+# Witness: regexp.MustCompilePOSIX(`a|ab`).FindStringIndex("ab"), want [0 2], got [0 1]
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -310,9 +310,13 @@
+ // It simplifies safe initialization of global variables holding compiled regular
+ // expressions.
+ func MustCompile(str string) *Regexp {
+-	regexp, err := Compile(str)
++	return mustCompile("Compile", str, syntax.Perl)
++}
++
++func mustCompile(fn, str string, mode syntax.Flags) *Regexp {
++	regexp, err := compile(str, mode, false)
+ 	if err != nil {
+-		panic(`regexp: Compile(` + quote(str) + `): ` + err.Error())
++		panic(`regexp: ` + fn + `(` + quote(str) + `): ` + err.Error())
+ 	}
+ 	return regexp
+ }
+@@ -321,11 +325,7 @@
+ // It simplifies safe initialization of global variables holding compiled regular
+ // expressions.
+ func MustCompilePOSIX(str string) *Regexp {
+-	regexp, err := CompilePOSIX(str)
+-	if err != nil {
+-		panic(`regexp: CompilePOSIX(` + quote(str) + `): ` + err.Error())
+-	}
+-	return regexp
++	return mustCompile("CompilePOSIX", str, syntax.POSIX)
+ }
+ 
+ func quote(s string) string {

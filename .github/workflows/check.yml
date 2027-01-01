@@ -1,0 +1,57 @@
+# Checks the engine in engine/ without being asked: shortly on main and on pull
+# requests, and for longer each night, on Intel and on ARM. Each run tries the
+# failures of the past first.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes for each kind of run
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: ${{ matrix.system }}, ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && 'night' || 'short' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 90
+    env:
+      NIGHT: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go vet ./cmd/... ./internal/...
+      - run: go test ./cmd/... ./internal/...
+      - name: The failures of the past, and then new random cases
+        if: env.NIGHT == 'false'
+        run: go run ./cmd/check run -engines regolar -seed "$GITHUB_RUN_NUMBER" -for 90s
+      - name: Every kind of run
+        if: env.NIGHT == 'true'
+        run: scripts/night.sh "${MINUTES:-4}"
+        env:
+          MINUTES: ${{ inputs.minutes }}
+      - name: Show what is new in the list of failures
+        if: failure()
+        run: git diff internal/check/failures.txt | tee -a "$GITHUB_STEP_SUMMARY"

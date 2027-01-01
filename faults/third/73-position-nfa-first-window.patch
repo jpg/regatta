@@ -1,0 +1,27 @@
+# Fault: Before the NFA runs on a long text, the backtracker is tried on as much of its start as fits its table. A match that ends inside that part is taken as final, but a match that starts earlier may need text from beyond it.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`a[^b]*b|c`).FindStringIndex("ac" + strings.Repeat("-", 40000) + "b"), want [0 40003], got [1 2]
+# Needs: a text too long for the backtracker, 256 K divided by the number of instructions (about 32 KB for this pattern), and a match that crosses that point
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -545,6 +545,19 @@
+ 
+ // runNFA is the rest of Go's find.
+ func (re *Regexp) runNFA(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int { // hook
++	if w := re.maxBitStateLen - 1; r == nil && ncap > 0 && !re.longest && pos < w && len(b)+len(s) > w {
++		// Most matches are near the start. Try the part the backtracker can take.
++		var m []int
++		if b != nil {
++			m = re.backtrack(b[:w], "", pos, ncap, dstCap)
++		} else {
++			m = re.backtrack(nil, s[:w], pos, ncap, dstCap)
++		}
++		if m != nil && m[1] < w {
++			return m // does not touch the cut
++		}
++	}
++
+ 	m := re.get()
+ 	i, _ := m.inputs.init(r, b, s)
+ 

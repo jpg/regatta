@@ -1,0 +1,30 @@
+# Fault: the key of a state has its threads in sorted order. Two states with the same threads in a different order of priority become one, and the order of the first one made decides which match wins.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile("a|..|b")
+#	re.FindStringIndex("a béc")
+#	re.FindStringIndex("b c") // right: [0 2], wrong: [0 1]
+# Needs: the same threads reached in two orders, here in two searches with the same Regexp
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -80,6 +80,7 @@
+ 	leaves  []uint32
+ 	kernel  []uint32
+ 	key     []byte
++	sorted  []uint32
+ 	hook    *Hook // hook
+ }
+ 
+@@ -189,7 +190,10 @@
+ 
+ func (c *dfaCache) intern(insts []uint32, prev rune, flags uint8) *dfaState {
+ 	c.key = append(c.key[:0], byte(prev), flags)
+-	for _, pc := range insts {
++	// Sort the threads, so that equal states get equal keys.
++	c.sorted = append(c.sorted[:0], insts...)
++	slices.Sort(c.sorted)
++	for _, pc := range c.sorted {
+ 		c.key = append(c.key, byte(pc), byte(pc>>8), byte(pc>>16), byte(pc>>24))
+ 	}
+ 	if st, ok := c.states[string(c.key)]; ok {

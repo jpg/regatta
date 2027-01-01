@@ -1,0 +1,26 @@
+# Fault: expand looks a name up with SubexpIndex, which returns the first group of that name. When two groups share a name and only the second took part in the match, the text is lost.
+# Matcher: api
+# Witness: regexp.MustCompile(`(?P<v>a)x|(?P<v>b)y`).ReplaceAllString("by", "<$v>"), want "<b>", got "<>"
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -1217,14 +1217,11 @@
+ 				}
+ 			}
+ 		} else {
+-			for i, namei := range re.subexpNames {
+-				if name == namei && 2*i+1 < len(match) && match[2*i] >= 0 {
+-					if bsrc != nil {
+-						dst = append(dst, bsrc[match[2*i]:match[2*i+1]]...)
+-					} else {
+-						dst = append(dst, src[match[2*i]:match[2*i+1]]...)
+-					}
+-					break
++			if i := re.SubexpIndex(name); i >= 0 && 2*i+1 < len(match) && match[2*i] >= 0 {
++				if bsrc != nil {
++					dst = append(dst, bsrc[match[2*i]:match[2*i+1]]...)
++				} else {
++					dst = append(dst, src[match[2*i]:match[2*i+1]]...)
+ 				}
+ 			}
+ 		}

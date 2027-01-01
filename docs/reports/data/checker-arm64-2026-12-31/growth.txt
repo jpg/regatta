@@ -1,0 +1,19 @@
+go-auto: 18841 patterns, 16961 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1669 bytes, Go's 1675
+go-onepass: 18201 patterns, 16379 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1669 bytes, Go's 1669
+go-backtrack: 17756 patterns, 15974 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1669 bytes, Go's 1669
+go-nfa: 15435 patterns, 13867 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1669 bytes, Go's 1669
+go-tiny: 15566 patterns, 13984 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1668 bytes, Go's 1669
+grafana: 7560 patterns, 6744 compared at 500 to 4000 bytes, 0 grow faster than in Go. Each used pattern keeps 1648 bytes, Go's 1669
+coregex: 841 patterns, 741 compared at 500 to 4000 bytes, 3 grow faster than in Go. Each used pattern keeps 161490 bytes, Go's 1672
+coregex MatchString, pattern "(?i)(?P<name>xabb)(?:\U0001f600)*?\\p{Lu}", perl, text repeats "XAbb\xf0\x98\x80\U0001f600\uff3a"
+  length [500 1000 2000 4000]
+  go     [8125 16125 31958 63708] nanoseconds
+  coregex [3260458 12640375 50493917 201857834]
+coregex ReplaceAllString(x), pattern "(?m)\u03a3Ab\\z(?:S){2}$", perl, text repeats "Sb\u03a3AbS"
+  length [500 1000 2000 4000]
+  go     [2792 5292 10542 20916] nanoseconds
+  coregex [101291 393542 1565750 6234084]
+coregex ReplaceAllString(x), pattern "(?m)^ \\n\u212a\\A(?:\U0001f600){2}$", perl, text repeats "_  \n\u212a\U0001f600\xf0"
+  length [500 1000 2000 4000]
+  go     [5084 10042 19625 39334] nanoseconds
+  coregex [60875 238459 933291 3751791]

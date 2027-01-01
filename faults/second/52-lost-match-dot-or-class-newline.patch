@@ -1,0 +1,15 @@
+# Fault: When . is merged with another branch of an alternation, only a literal line break is checked for. A class that contains one, as in (?:.|\s), no longer adds it.
+# Matcher: compile
+# Witness: regexp.MustCompile(`a(?:.|\s)b`).FindStringIndex("a\nb"), want [0 3], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -1348,7 +1348,7 @@
+ 		// src doesn't add anything.
+ 	case OpAnyCharNotNL:
+ 		// src might add \n
+-		if matchRune(src, '\n') {
++		if src.Op == OpLiteral && src.Rune[0] == '\n' {
+ 			dst.Op = OpAnyChar
+ 		}
+ 	case OpCharClass:

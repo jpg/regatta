@@ -1,0 +1,12 @@
+# Fault: after many false hits some text is not searched.
+--- a/word.go
++++ b/word.go
+@@ -62,7 +62,7 @@
+ 		}
+ 		k++
+ 		if misses++; misses > 4+(k-i)>>5 {
+-			j := index(s[at+1:], word)
++			j := index(s[k:], word)
+ 			if j < 0 {
+ 				return -1
+ 			}

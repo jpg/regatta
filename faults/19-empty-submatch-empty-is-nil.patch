@@ -1,0 +1,15 @@
+# Fault: FindSubmatch fills in a group only when it has some text, so a group that matched the empty string is nil, as if it had not taken part. Only the []byte form is affected.
+# Matcher: api
+# Witness: regexp.MustCompile(`a(b*)`).FindSubmatch([]byte("a"))[1] == nil, want false, got true
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -885,7 +885,7 @@
+ 	}
+ 	sub := make([][]byte, 1+re.numSubexp)
+ 	for i := range sub {
+-		if 2*i < len(m) && m[2*i] >= 0 {
++		if 2*i < len(m) && m[2*i] < m[2*i+1] {
+ 			sub[i] = b[m[2*i]:m[2*i+1]:m[2*i+1]]
+ 		}
+ 	}

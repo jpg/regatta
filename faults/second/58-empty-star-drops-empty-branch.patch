@@ -1,0 +1,26 @@
+# Fault: The compiler leaves out empty branches directly under a star, since a star can match nothing anyway. When the empty branch comes first it is preferred, and the match should be empty.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?:|a)*`).FindStringIndex("aa"), want [0 0], got [0 2]
+# Go tests: fail
+--- a/hooked/regexp/syntax/compile.go
++++ b/hooked/regexp/syntax/compile.go
+@@ -130,7 +130,18 @@
+ 		ket := c.cap(uint32(re.Cap<<1 | 1))
+ 		return c.cat(c.cat(bra, sub), ket)
+ 	case OpStar:
+-		return c.star(c.compile(re.Sub[0]), re.Flags&NonGreedy != 0)
++		sub := re.Sub[0]
++		if sub.Op == OpAlternate {
++			// The star can match nothing, so empty branches add nothing.
++			alt := &Regexp{Op: OpAlternate, Flags: sub.Flags}
++			for _, s := range sub.Sub {
++				if s.Op != OpEmptyMatch {
++					alt.Sub = append(alt.Sub, s)
++				}
++			}
++			sub = alt
++		}
++		return c.star(c.compile(sub), re.Flags&NonGreedy != 0)
+ 	case OpPlus:
+ 		return c.plus(c.compile(re.Sub[0]), re.Flags&NonGreedy != 0)
+ 	case OpQuest:

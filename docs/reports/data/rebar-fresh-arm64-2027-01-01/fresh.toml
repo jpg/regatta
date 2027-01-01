@@ -1,0 +1,1201 @@
+[[bench]]
+model = "count"
+name = "p001"
+regex = '''
+(?s)(=?".*?"|=?'.*?')|([\w:-]+)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 339093
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p002"
+regex = '''
+(?is)(^century)\b'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p003"
+regex = '''
+(?i)(?<function>.*)(?<file>http://localhost:\d+/[^:]*|http://[^:]*):(?<line>\d+)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p004"
+regex = '''
+(?s)\b((und(\s+für)?)|mit|für)\b'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p005"
+regex = '''
+replace=[^&]'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p006"
+regex = '''
+[ABCDEFGHJPQRSUVNW]'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 626147
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p007"
+regex = '''
+Server started'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p008"
+regex = '''
+\(([^,()]+),([^,()]+)\)'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 3
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p009"
+regex = '''
+^ItemReference$'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p010"
+regex = '''
+(?i)(<?Year>((\d){4}))[\/\-\.](<?Month>((\d){1,2}))([\/\-\.](<?Day>((\d){1,2})))?'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p011"
+regex = '''
+(?s)\b(إلا\s+(النصف|نصف))$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p012"
+regex = '''
+(?i)(ip[honead]+)(?:.*os\s([\w]+)*\slike\smac|;\sopera)'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p013"
+regex = '''
+(?s)\b(?<periodic>(?<daily>günlük)|(?<weekly>haftalık|her\s+hafta)|(?<biweekly>(iki\s+)?haftada\s+bir)|(?<monthly>aylık|ayda\s+bir)|(?<yearly>yıllık|senelik|yılda\s+bir|her\s+sene|senede\s+bir))\b'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p014"
+regex = '''
+(?s)(?<spacer>と)'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p015"
+regex = '''
+(?<name>[a-zA-Z_0-9]+)`[0-9]+'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p016"
+regex = '''
+SolutionGuid\s*=\s*({\S+})'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p017"
+regex = '''
+(?i)\s*<![\[*\w*\s*!\]=-]*>\s*'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p018"
+regex = '''
+\W*'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 667655
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p019"
+regex = '''
+(((\d+,)*\d+)+)'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 1111
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p020"
+regex = '''
+^[ \t]*(\r?\n|$)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p021"
+regex = '''
+^[a-zA-Z_]+$'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p022"
+regex = '''
+\n$'''
+haystack = { path = "sherlock.txt" }
+count = 1
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p023"
+regex = '''
+^v1beta1$'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p024"
+regex = '''
+(?i)(movie|twelve|abuse|e[mn]u)s$'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p025"
+regex = '''
+\w[\w\.\d\+<>`]*\((?<args>.*)\)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p026"
+regex = '''
+^\d'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p027"
+regex = '''
+(?s)(('?ın|gün)\s+)?sonu(nda)?\b'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p028"
+regex = '''
+(?i)^(((https|http):\/\/(?<account>\S+))|((ssh:\/\/)(?<account>\S+)@(?:\S+)))\.visualstudio\.com(?<port>:\d+)?(?:\/DefaultCollection)?(\/(?<project>[^\/]+)(\/.*)*)*\/(?:_git|_ssh)\/(?<repository>([^._,]|[^._,][^@~;{}'+=,<>|\/\\?:&$*"#[\]]*[^.,]))$'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p029"
+regex = '''
+^((?<fqdn>[^/]+)/)?(?<ip>[^:]+):(?<port>\d+)$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p030"
+regex = '''
+^VG[0-9]{2}[0-9A-Z]{4}[0-9]{16}$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p031"
+regex = '''
+(?i)(\[size=([1-7])\])([ \S\t]*?)(\[\/size\])'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p032"
+regex = '''
+^(?<anchor>now|.+(?:\|\||$))(?<ranges>(?:(?:\+|\-)[^\/]*))?(?<rounding>\/(?:y|M|w|d|h|m|s))?$'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p033"
+regex = '''
+(?is)^\?.+'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p034"
+regex = '''
+([\w+\-!?\\\/\(\)\[\]\{\},.:;]*\d[\w\d+\-!?\\\/\(\)\[\]\{\},.:;]+)'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 736
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p035"
+regex = '''
+{et_link\|(\S*)\|\S*}'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p036"
+regex = '''
+(?i)\-\-(\w+) (\S+)'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 324
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p037"
+regex = '''
+(?s)(?<month>januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|december|jan\.?|feb\.?|mar\.?|apr\.?|mei|jun\.?|jul\.?|aug\.?|sep\.?|sept\.?|oct\.?|okt\.?|nov\.?|dec\.?)'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 504
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p038"
+regex = '''
+\A\d+[.]'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p039"
+regex = '''
+^\\([\\`*{}\[\]()#+\-.!_>~|])'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p040"
+regex = '''
+<meta[^<>]+http-equiv[^<>]+>'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p041"
+regex = '''
+%env\[([^\]]+)]%'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p042"
+regex = '''
+Starting the development server'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p043"
+regex = '''
+^ *(?<modifiers>!?virtual +|event +|!?static +|!?public +|!?protected +internal +|!?protected +|!?internal +|!?private +)* *(?<eventType>[^ ]+(<.*>)?) +(?<eventName>[^ ]+) *$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p044"
+regex = '''
+(?i)(<%#) ?.*eval?.*%>'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p045"
+regex = '''
+[^0-9a-zA-Z]'''
+haystack = { path = "sherlock.txt" }
+count = 147277
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p046"
+regex = '''
+(?is)(settimana)(\s*)(del)'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p047"
+regex = '''
+(?i)^[\s]*(\d+)px[\s]*(\d+)px'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p048"
+regex = '''
+\`[0-9]+'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 29
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p049"
+regex = '''
+#\d+$'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p050"
+regex = '''
+[a-zA-Z][a-zA-Z0-9]{0,253}'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 174470
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p051"
+regex = '''
+(?<ClassName>[\w\.<>\[\]]+)\x20*\[\x20*\]\x20*{\x20*(?<Parameters>.*)\x20*}(\x20*@\x20*(?<Assembly>[\w\.:\\/=,'\x20]+))?\x20*'''
+haystack = { path = "imported/mariomka.txt" }
+count = 6
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p052"
+regex = '''
+^UserPublicList$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p053"
+regex = '''
+for\s\d{1,2}♨\s[a-z]'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p054"
+regex = '''
+#tt[\d]+'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p055"
+regex = '''
+(?m)-+'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 7499
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p056"
+regex = '''
+(?s)\b(less\s+than)\b'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p057"
+regex = '''
+(?i)^aggregate\[(\d*)\]\[(field|aggregate)\]$'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p058"
+regex = '''
+MERGEFIELD\s+"?([^:"]+):?([^"]*)"?'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p059"
+regex = '''
+(?i)<a href="[^"]+">[^<]+</a>'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p060"
+regex = '''
+(?i)\\u([0-9a-f]{4})'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p061"
+regex = '''
+(?i)Sec-WebSocket-Key: ?(.*)'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p062"
+regex = '''
+(?s)\b(?<weekday>sonntag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|(mo|di|mi|do|fr|sa|so)(\.))'''
+haystack = { path = "sherlock.txt" }
+count = 69
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p063"
+regex = '''
+(?i)<a href=.*"(.+)\\">.*$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p064"
+regex = '''
+^[\d]+$'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p065"
+regex = '''
+(?i)^[0-9]+g$'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p066"
+regex = '''
+(?s)(?<hour>vingt-et-un|vingt-deux|vingt-trois|vingt-quatre|zero|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt)'''
+haystack = { path = "sherlock.txt" }
+count = 75
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p067"
+regex = '''
+FSI_[0-9]+\.'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p068"
+regex = '''
+(?s)\b(?<weekday>sabah|öğlen|akşam|gece|pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)(?<prefix>('|\s+gün)?l[ae]r)[ıi]\b'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p069"
+regex = '''
+^[0-9]+[-]?[0-9]+[-]?[0-9]$'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p070"
+regex = '''
+(?s)(\bnel\b)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p071"
+regex = '''
+(?i)[\w!#$%&'*+/=?^_`{|}~-]+(?:\.[\w!#$%&'*+/=?^_`{|}~-]+)*@(?:[\w](?:[\w-]*[\w])?\.)+[\w](?:[\w-]*[\w])?'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 1
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p072"
+regex = '''
+(?<name>([^;])*);(?<image>([^;])*);(?<command>.*)'''
+haystack = { path = "sherlock.txt" }
+count = 100
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p073"
+regex = '''
+(?i)<span id=[\"']?__publishingReusableFragment[\"']?></span>'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p074"
+regex = '''
+([^;=]+)=([^;]+)(?:;\s*)?'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p075"
+regex = '''
+(?i)\s+\([a-z]+\)$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p076"
+regex = '''
+(?s)deleteDocumentsOf(\w+)Behavior'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p077"
+regex = '''
+/\*##\|(.+?),(\d+?),(\d+?)\|##\*/'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p078"
+regex = '''
+(?is)(后|後|之后|之後)$'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p079"
+regex = '''
+^FunctionNumberOutput$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p080"
+regex = '''
+ *\| *'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p081"
+regex = '''
+(?i)<\s*span\s*style[^']*'mso-tab-count:(?<count>[^:']+)'\s*>[^<>]*<\s*/span\s*>'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p082"
+regex = '''
+/(\d+)/'''
+haystack = { path = "imported/mariomka.txt" }
+count = 332
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p083"
+regex = '''
+(?s)(?<negTerm>(eksi|negatif)\s+)$'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p084"
+regex = '''
+(?s)\b(?<weekday>domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|lun|mar|mer|gio|ven|sab|dom)\b'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p085"
+regex = '''
+(?s)(?<now>现在|马上|立刻|刚刚才|刚刚|刚才|这会儿|当下|此刻)'''
+haystack = { path = "imported/mariomka.txt" }
+count = 95
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p086"
+regex = '''
+^[A-Za-z](?:[A-Za-z0-9_]*[A-Za-z0-9])?$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p087"
+regex = '''
+(?is)(^(matin))|((matin)$)'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p088"
+regex = '''
+\D+'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 1131
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p089"
+regex = '''
+(?s)(?<last>izleyen|(bir\s+)?sonraki|ertesi|gelecek|bu|geçen|geçmiş|geçtiğimiz|son|önceki|evvelsi|şimdiki)'''
+haystack = { path = "imported/mariomka.txt" }
+count = 5406
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p090"
+regex = '''
+(?s)(son)\b'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 279
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p091"
+regex = '''
+(?i)user id="?[a-zA-Z0-9]+"?'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p092"
+regex = '''
+(?m)@(\w+)'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 9217
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p093"
+regex = '''
+using\s+(?<namespace>.+?);'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p094"
+regex = '''
+(?i)^[-+]?\d*$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p095"
+regex = '''
+(?s)\b(plus tard)\b'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p096"
+regex = '''
+(?s)((den|dan|ten|tan|\bdaha)\s+fazla|\bfazla|daha\s+fazla\s+zaman)(\s+bir\s+süre(de)?\b)?'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p097"
+regex = '''
+(\$\%7B(.*?)\%7D)'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p098"
+regex = '''
+^(\~|null|true|false|-?(0|[1-9][0-9]*)(\.[0-9]*)?([eE][-+]?[0-9]+)?)?$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p099"
+regex = '''
+(?s)(?<minnum>((vingt|trente|quarante|cinquante)(\s*(et|-)?\s*))?(un|deux|trois|quatre|cinq|six|sept|huit|neuf)|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt|trente|quarante|cinquante|dix)'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 11
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p100"
+regex = '''
+(?i).*\|\|(?<query>.*)\|\|.*'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 10
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p101"
+regex = '''
+^(\w+)\="(.*?)"$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p102"
+regex = '''
+\A(\s*)(.*?)(\s*)\z'''
+haystack = { path = "imported/mariomka.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p103"
+regex = '''
+(((http([s]?)://)?))((www\.)?)(((([a-zA-Z0-9_\-])+\.))+)([a-zA-Z0-9_\-])+([a-zA-Z0-9]{1,4})+(/(([a-zA-Z0-9_\.\-\?])+))*'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 21
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p104"
+regex = '''
+(?s)(?<minnum>((on|yirmi|otuz|kırk|elli)\s+)?(bir|iki|üç|dört|dörd|beş|altı|yedi|sekiz|dokuz)|(on|yirmi|otuz|kırk|elli))(\s*dakika\b)?'''
+haystack = { path = "opensubtitles/en-sampled.txt" }
+count = 7183
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p105"
+regex = '''
+(?s)(bu|şimdiki)\b'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p106"
+regex = '''
+(?s)\b(?<now>(right\s+)?now|as soon as possible|asap|recently|previously)\b'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 819
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p107"
+regex = '''
+(?i)((\$[0-9A-Za-z\\_]*)\$)'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 67
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p108"
+regex = '''
+^(?<propName>([_A-Za-z]{1}\w*){1}(\.[_A-Za-z]{1}\w*)*){1}(\s+(?<order>desc|asc|natdesc|natasc))?$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p109"
+regex = '''
+(?i)^\w+([._-]\w+)*$'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p110"
+regex = '''
+"(?:(?:\\\")|[^\"])*?\"'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p111"
+regex = '''
+(?s)(?<and>e|al|a|--|-|—|——)'''
+haystack = { path = "imported/mariomka.txt" }
+count = 727395
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p112"
+regex = '''
+^(?<complexHEX>.*{\d:X\d+}.*)?(?<simpleHEX>X\d+)?$'''
+haystack = { path = "wild/cpython-226484e4.py" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p113"
+regex = '''
+(?<keep>[sxzh])es$'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p114"
+regex = '''
+(?i)[A-Za-z0-9]+@[A-Za-z]+.[A-Za-z]{3,10}'''
+haystack = { path = "imported/mariomka.txt" }
+count = 133
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p115"
+regex = '''
+ProcessedBySigourney\.(\d+)$'''
+haystack = { path = "wild/UnicodeData-15.0.0.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p116"
+regex = '''
+
+'''
+haystack = { path = "opensubtitles/ru-sampled.txt" }
+count = 30000
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p117"
+regex = '''
+^\d{4}[-]\d{2}[-]\d{2}$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p118"
+regex = '''
+`(?<column>[^`]+)`'''
+haystack = { path = "imported/mariomka.txt" }
+count = 7963
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p119"
+regex = '''
+^1[3|4|5|7|8][0-9]\d{4,8}$'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+
+[[bench]]
+model = "count"
+name = "p120"
+regex = '''
+\\([!"#$%&'()*+,.:;<=>?@[^_`{|}~\-\/\\\]])'''
+haystack = { path = "sherlock.txt" }
+count = 0
+engines = ['go/regexp', 'go/regolar', 'rust/regex-current', 're2']
+analysis = ''
+

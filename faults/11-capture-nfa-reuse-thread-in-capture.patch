@@ -1,0 +1,15 @@
+# Fault: add passes the current thread through a capture instruction so that it can be reused. The thread shares its cap slice with the caller, so restoring the old value afterwards also wipes the value just captured.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`a(b)c`).FindReaderSubmatchIndex(strings.NewReader("abc")), want [0 3 1 2], got [0 3 -1 -1]
+# Go tests: fail
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -352,7 +352,7 @@
+ 		if int(i.Arg) < len(cap) {
+ 			opos := cap[i.Arg]
+ 			cap[i.Arg] = pos
+-			m.add(q, i.Out, pos, cap, cond, nil)
++			t = m.add(q, i.Out, pos, cap, cond, t)
+ 			cap[i.Arg] = opos
+ 		} else {
+ 			pc = i.Out

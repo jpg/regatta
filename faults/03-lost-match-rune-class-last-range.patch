@@ -1,0 +1,24 @@
+# Fault: The binary search over character ranges was changed to an inclusive upper bound without changing the loop condition, so the search stops with one range still untried. Only classes with five or more ranges use the binary search.
+# Matcher: all
+# Witness: regexp.MustCompile(`x[a-cf-hk-mp-ru-w]`).FindStringIndex("xv"), want [0 2], got []
+# Go tests: fail
+--- a/hooked/regexp/syntax/prog.go
++++ b/hooked/regexp/syntax/prog.go
+@@ -245,7 +245,7 @@
+ 
+ 	// Otherwise binary search.
+ 	lo := 0
+-	hi := len(rune) / 2
++	hi := len(rune)/2 - 1
+ 	for lo < hi {
+ 		m := int(uint(lo+hi) >> 1)
+ 		if c := rune[2*m]; c <= r {
+@@ -254,7 +254,7 @@
+ 			}
+ 			lo = m + 1
+ 		} else {
+-			hi = m
++			hi = m - 1
+ 		}
+ 	}
+ 	return noMatch

@@ -1,0 +1,17 @@
+# Fault: After a failed attempt the backtracker steps over the whole literal prefix instead of one character. A prefix that overlaps itself can start again inside the skipped part.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`aa[bc]`).FindStringIndex("aaab"), want [1 4], got []
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -354,7 +354,9 @@
+ 				// Match must be leftmost; done.
+ 				goto Match
+ 			}
+-			_, width = i.step(pos)
++			if width = len(re.prefix); width == 0 {
++				_, width = i.step(pos)
++			}
+ 		}
+ 		b.inputs.count(re, Backtrack) // hook
+ 		freeBitState(b)

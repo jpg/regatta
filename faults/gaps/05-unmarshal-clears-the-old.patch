@@ -1,0 +1,15 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -1390,9 +1390,9 @@
+ // [Compile] on the encoded value.
+ func (re *Regexp) UnmarshalText(text []byte) error {
+ 	newRE, err := Compile(string(text))
+-	if err != nil {
+-		return err
++	if newRE == nil {
++		newRE = new(Regexp)
+ 	}
+ 	*re = *newRE
+-	return nil
++	return err
+ }

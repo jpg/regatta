@@ -1,0 +1,15 @@
+# Fault: Factoring common leading expressions out of an alternation accepts any repeated character class, not only a fixed repeat. With a variable count this changes which alternative wins.
+# Matcher: compile
+# Witness: regexp.MustCompile(`\w{1,2}a|\w{1,2}b`).FindStringIndex("xab"), want [0 2], got [0 3]
+# Go tests: pass
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -677,7 +677,7 @@
+ 			ifirst = p.leadingRegexp(sub[i])
+ 			if first != nil && first.Equal(ifirst) &&
+ 				// first must be a character class OR a fixed repeat of a character class.
+-				(isCharClass(first) || (first.Op == OpRepeat && first.Min == first.Max && isCharClass(first.Sub[0]))) {
++				(isCharClass(first) || (first.Op == OpRepeat && isCharClass(first.Sub[0]))) {
+ 				continue
+ 			}
+ 		}

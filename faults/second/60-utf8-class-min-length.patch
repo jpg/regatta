@@ -1,0 +1,21 @@
+# Fault: minInputLen takes the length of the smallest character in a class as its minimum. A class that contains U+FFFD also matches one invalid byte, so a short text with invalid UTF-8 is rejected as too short.
+# Matcher: api
+# Witness: regexp.MustCompile(`[^\x00-\x7F]`).FindStringIndex("\xff"), want [0 1], got []
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -271,8 +271,13 @@
+ 	switch re.Op {
+ 	default:
+ 		return 0
+-	case syntax.OpAnyChar, syntax.OpAnyCharNotNL, syntax.OpCharClass:
++	case syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+ 		return 1
++	case syntax.OpCharClass:
++		if len(re.Rune) == 0 {
++			return 1
++		}
++		return max(1, utf8.RuneLen(re.Rune[0])) // smallest rune in the class
+ 	case syntax.OpLiteral:
+ 		l := 0
+ 		for _, r := range re.Rune {

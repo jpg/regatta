@@ -1,0 +1,17 @@
+--- a/dfaclass.go
++++ b/dfaclass.go
+@@ -64,11 +64,10 @@
+ 	c.moved = append(c.moved[:0], 0)
+ 	first := n
+ 	split := func(lo, hi rune) {
+-		i, _ := slices.BinarySearch(c.lo, lo)
+-		for ; i < len(c.lo) && c.lo[i] <= hi; i++ {
++		for i := range c.lo {
+ 			k := c.class[i]
+-			if k >= first {
+-				continue // this set has moved it already
++			if c.lo[i] < lo || c.lo[i] > hi || k >= first {
++				continue // or this set has moved it already
+ 			}
+ 			if c.moved[k] < first {
+ 				c.moved[k] = n

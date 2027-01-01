@@ -1,0 +1,15 @@
+# Fault: simplify1 treats a repeat of a repeat as idempotent when the operators are equal, without comparing greediness, so (?:a+?)+ becomes a+?.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?:a+?)+`).FindStringIndex("aaa"), want [0 3], got [0 1]
+# Go tests: fail
+--- a/hooked/regexp/syntax/simplify.go
++++ b/hooked/regexp/syntax/simplify.go
+@@ -138,7 +138,7 @@
+ 		return sub
+ 	}
+ 	// The operators are idempotent if the flags match.
+-	if op == sub.Op && flags&NonGreedy == sub.Flags&NonGreedy {
++	if op == sub.Op {
+ 		return sub
+ 	}
+ 	if re != nil && re.Op == op && re.Flags&NonGreedy == flags&NonGreedy && sub == re.Sub[0] {

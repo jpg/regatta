@@ -1,0 +1,25 @@
+# Fault: The prefix search in a []byte goes through the text in blocks of 16 KB that overlap by one less than the length of the prefix. The length is counted in characters, so a prefix with non-ASCII characters can fall between two blocks.
+# Matcher: all
+# Witness: regexp.MustCompile(`é+`).FindIndex([]byte(strings.Repeat("-", 16<<10-1) + "é")), want [16383 16385], got []
+# Needs: a []byte of more than 16 KB, with a non-ASCII literal prefix lying across a multiple of 16 KB from the start of the search
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -443,7 +443,16 @@
+ }
+ 
+ func (i *inputBytes) index(re *Regexp, pos int) int {
+-	k := bytes.Index(i.str[pos:], re.prefixBytes)
++	const block = 16 << 10 // stay within the first-level cache
++	overlap := utf8.RuneCount(re.prefixBytes) - 1
++	k := -1
++	for at := pos; at < len(i.str); at += block {
++		end := min(at+block+overlap, len(i.str))
++		if j := bytes.Index(i.str[at:end], re.prefixBytes); j >= 0 {
++			k = at + j - pos
++			break
++		}
++	}
+ 	i.scanned += scanned(k, len(i.str)-pos) // hook
+ 	return k
+ }

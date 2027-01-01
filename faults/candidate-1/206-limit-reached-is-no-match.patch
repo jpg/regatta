@@ -1,0 +1,12 @@
+# Fault: a DFA that gives up says that there is no match.
+--- a/dfa.go
++++ b/dfa.go
+@@ -457,7 +457,7 @@
+ 				to = d.step(st, class)
+ 				if to == unknownRow {
+ 					if st = d.makeRoom(st, i-begin, len(s)-i); st == unknownRow {
+-						return dfaGaveUp, from, i
++						return dfaNoMatch, from, i
+ 					}
+ 					begin = i
+ 					next = d.next

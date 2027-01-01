@@ -1,0 +1,13 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 12, batches 0 to 299
+634535 cases in 153.0s: 125095 in turn with other patterns, 101440 from 8 goroutines at once
+4800 patterns, 0 refused by Go. Sources: long lists 1621, long repeats 1604, many kinds of character 1575. Modes: longest 943, perl 3857
+19200 texts: 10874 matched, 2899 nearly matched, 5427 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+go-auto             126907            0           0        10752          366        26965       185999
+go-onepass          126907        94326           0        10633          485        26965       185999
+go-backtrack        126907        16160           0           45           18       205971        18048
+go-nfa              126907            0           0            0            0            0       224082
+go-tiny             126907            0           0        10752          366           69       212895
+
+no differences

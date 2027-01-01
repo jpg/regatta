@@ -1,0 +1,25 @@
+# Fault: The compiler emits only one empty branch for an alternation, to save instructions, and keeps the last one. The first one is the one that counts, since it is preferred to the branches after it.
+# Matcher: compile
+# Witness: regexp.MustCompile(`x(?:|a|)`).FindStringIndex("xa"), want [0 1], got [0 2]
+# Go tests: pass
+--- a/hooked/regexp/syntax/compile.go
++++ b/hooked/regexp/syntax/compile.go
+@@ -149,8 +149,17 @@
+ 		}
+ 		return f
+ 	case OpAlternate:
++		empty := -1 // last empty branch; one is enough
++		for i, sub := range re.Sub {
++			if sub.Op == OpEmptyMatch {
++				empty = i
++			}
++		}
+ 		var f frag
+-		for _, sub := range re.Sub {
++		for i, sub := range re.Sub {
++			if sub.Op == OpEmptyMatch && i != empty {
++				continue
++			}
+ 			f = c.alt(f, c.compile(sub))
+ 		}
+ 		return f

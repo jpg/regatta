@@ -1,0 +1,15 @@
+# Fault: compileOnePass accepts any end condition before the match, (?m)$ as well as \z. The one-pass matcher cannot give characters back, so a loop that runs over a line end loses the match.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`\A[a\n]*(?m:$)`).FindStringIndex("a\nb"), want [0 1], got []
+# Go tests: pass
+--- a/hooked/regexp/onepass.go
++++ b/hooked/regexp/onepass.go
+@@ -487,7 +487,7 @@
+ 			}
+ 		case syntax.InstEmptyWidth:
+ 			if opOut == syntax.InstMatch {
+-				if syntax.EmptyOp(inst.Arg)&syntax.EmptyEndText == syntax.EmptyEndText {
++				if syntax.EmptyOp(inst.Arg)&(syntax.EmptyEndText|syntax.EmptyEndLine) != 0 {
+ 					continue
+ 				}
+ 				return nil

@@ -1,0 +1,216 @@
+--- a/regexp/dfa.go
++++ b/regexp/dfa.go
+@@ -80,6 +80,7 @@
+ 	leaves  []uint32
+ 	kernel  []uint32
+ 	key     []byte
++	hook    *Hook // hook
+ }
+ 
+ func (re *Regexp) dfaProg() *dfaProg {
+@@ -181,6 +182,7 @@
+ }
+ 
+ func (c *dfaCache) reset() {
++	c.hook.or().Resets.Add(1) // hook
+ 	clear(c.states)
+ 	c.starts = [4]*dfaState{}
+ }
+@@ -193,7 +195,7 @@
+ 	if st, ok := c.states[string(c.key)]; ok {
+ 		return st
+ 	}
+-	if len(c.states) >= dfaMaxStates {
++	if len(c.states) >= c.hook.maxStates() { // hook
+ 		return nil
+ 	}
+ 	st := &dfaState{insts: slices.Clone(insts), prev: prev, flags: flags}
+@@ -283,7 +285,7 @@
+ 		return nx
+ 	}
+ 	nx := c.step(d, st, r)
+-	if nx != nil && len(st.other) < dfaMaxOther {
++	if nx != nil && len(st.other) < c.hook.maxOther() { // hook
+ 		if st.other == nil {
+ 			st.other = make(map[rune]*dfaState)
+ 		}
+@@ -410,10 +412,10 @@
+ }
+ 
+ func dfaSearch[T []byte | string](m *dfaMachine, fwd, rev *dfa, s T, pos int, earliest bool, index func(i int) int) (start, end int, ok bool) {
+-	if len(m.fwd.states) >= dfaMaxStates {
++	if len(m.fwd.states) >= m.fwd.hook.maxStates() { // hook
+ 		m.fwd.reset()
+ 	}
+-	if len(m.rev.states) >= dfaMaxStates {
++	if len(m.rev.states) >= m.rev.hook.maxStates() { // hook
+ 		m.rev.reset()
+ 	}
+ 	end, ok = dfaForward(&m.fwd, fwd, s, pos, earliest, index)
+@@ -423,6 +425,9 @@
+ 	start, ok = dfaReverse(&m.rev, rev, s, pos, end)
+ 	if start < 0 {
+ 		// The forward pass found a match, so the reverse one must too.
++		if ok { // hook
++			m.fwd.hook.or().NoStart.Add(1)
++		}
+ 		ok = false
+ 	}
+ 	return start, end, ok
+@@ -434,6 +439,9 @@
+ 
+ // useDFA reports whether the DFA should run on n bytes of input before the other engines.
+ func (re *Regexp) useDFA(n, ncap int) bool {
++	if re.hook != nil && re.hook.All { // hook
++		return !re.longest
++	}
+ 	switch {
+ 	case re.longest, re.prefixComplete:
+ 		return false
+@@ -461,6 +469,7 @@
+ 	case ncap == 2:
+ 		return append(dstCap, start, end), pos, true
+ 	}
++	re.hook.or().Started.Add(1) // hook
+ 	return dstCap, start, false
+ }
+ 
+@@ -474,11 +483,13 @@
+ 	p := re.dfaProg()
+ 	if p.skip.Load() > 0 {
+ 		p.skip.Add(-1)
++		re.hook.or().Skipped.Add(1) // hook
+ 		return -1, -1, false
+ 	}
+ 	fwd := dfa{prog: re.prog, forward: true, cond: re.cond}
+ 	rev := dfa{prog: p.rev}
+ 	m := p.get(re.prog)
++	m.fwd.hook, m.rev.hook = re.hook, re.hook // hook
+ 	usePrefix := re.prefix != "" && re.onepass == nil
+ 	if b != nil {
+ 		var index func(int) int
+@@ -505,7 +516,10 @@
+ 	}
+ 	p.pool.Put(m)
+ 	if !ok {
+-		p.skip.Store(dfaBackoff)
++		re.hook.or().GaveUp.Add(1)                // hook
++		if re.hook == nil || !re.hook.NoBackoff { // hook
++			p.skip.Store(dfaBackoff)
++		}
+ 	}
+ 	return start, end, ok
+ }
+--- a/regexp/exec.go
++++ b/regexp/exec.go
+@@ -5,8 +5,8 @@
+ package regexp
+ 
+ import (
+-	"io"
+ 	"github.com/jpg/regatta/ref/regexp/syntax"
++	"io"
+ 	"sync"
+ )
+ 
+@@ -531,8 +531,11 @@
+ 	if r == nil && re.useDFA(len(b)+len(s)-pos, ncap) {
+ 		var done bool
+ 		if dstCap, pos, done = re.doDFA(b, s, pos, ncap, dstCap); done {
++			re.hook.or().Answered.Add(1) // hook
+ 			return dstCap
+ 		}
++	} else { // hook
++		re.hook.or().Others.Add(1)
+ 	}
+ 
+ 	if re.onepass != nil {
+--- a/regexp/hook.go
++++ b/regexp/hook.go
+@@ -0,0 +1,64 @@
++package regexp
++
++import "sync/atomic"
++
++// This file, and the lines marked "hook" in the other files, are not part of
++// the change. Without a hook the package behaves as the change does.
++
++// A Hook sets the limits of the DFA and counts what it did.
++type Hook struct {
++	// All sends every search to the DFA except those with Longest set, from
++	// CompilePOSIX or from a reader, which it cannot run.
++	All bool
++
++	// These replace the constants of the same names. Zero keeps them.
++	MaxStates, MaxOther int
++	// NoBackoff tries the DFA again at once after it gave up.
++	NoBackoff bool
++
++	Others   atomic.Int64 // searches that the other matchers ran alone
++	Skipped  atomic.Int64 // searches left to them after the DFA gave up
++	Answered atomic.Int64 // searches that the DFA answered alone
++	Started  atomic.Int64 // searches in which it found the start, and another matcher the groups
++	GaveUp   atomic.Int64 // searches in which its cache filled up
++	Resets   atomic.Int64 // caches cleared
++	NoStart  atomic.Int64 // searches in which the two directions disagreed
++}
++
++// CompileHook is like Compile, or CompilePOSIX, with a hook attached.
++func CompileHook(expr string, posix bool, h *Hook) (*Regexp, error) {
++	compile := Compile
++	if posix {
++		compile = CompilePOSIX
++	}
++	re, err := compile(expr)
++	if err != nil {
++		return nil, err
++	}
++	re.hook = h
++	return re, nil
++}
++
++func (h *Hook) maxStates() int {
++	if h != nil && h.MaxStates > 0 {
++		return h.MaxStates
++	}
++	return dfaMaxStates
++}
++
++func (h *Hook) maxOther() int {
++	if h != nil && h.MaxOther > 0 {
++		return h.MaxOther
++	}
++	return dfaMaxOther
++}
++
++// none stands for a missing hook, so that the counts have somewhere to go.
++var none Hook
++
++func (h *Hook) or() *Hook {
++	if h == nil {
++		return &none
++	}
++	return h
++}
+--- a/regexp/regexp.go
++++ b/regexp/regexp.go
+@@ -62,9 +62,9 @@
+ 
+ import (
+ 	"bytes"
++	"github.com/jpg/regatta/ref/regexp/syntax"
+ 	"io"
+ 	"iter"
+-	"github.com/jpg/regatta/ref/regexp/syntax"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+@@ -96,6 +96,8 @@
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+ 	longest bool // whether regexp prefers leftmost-longest match
++
++	hook *Hook // hook
+ }
+ 
+ // String returns the source text used to compile the regular expression.

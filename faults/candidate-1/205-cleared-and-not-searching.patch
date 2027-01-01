@@ -1,0 +1,12 @@
+# Fault: after the table is cleared no new match can start.
+--- a/dfa.go
++++ b/dfa.go
+@@ -407,7 +407,7 @@
+ 	s := d.states[st/d.stride]
+ 	threads := append(d.worker.set.dense[:0], d.pcs[s.start:s.end]...)
+ 	d.clear()
+-	return d.row(s.context, threads)
++	return d.row(s.context&^searching, threads)
+ }
+ 
+ // contextBefore returns the context of the place i in s, from what is before it.

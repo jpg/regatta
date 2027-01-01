@@ -1,0 +1,19 @@
+# Fault: When the NFA finds a longer match with the same start it moves only the end and keeps the groups of the shorter match, which may have come through another branch.
+# Matcher: nfa
+# Witness: regexp.MustCompilePOSIX(`(a)|(ab)`).FindReaderSubmatchIndex(strings.NewReader("ab")), want [0 2 -1 -1 0 2], got [0 2 0 1 -1 -1]
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -278,7 +278,11 @@
+ 		case syntax.InstMatch:
+ 			if len(t.cap) > 0 && (!longest || !m.matched || m.matchcap[1] < pos) {
+ 				t.cap[1] = pos
+-				copy(m.matchcap, t.cap)
++				if longest && m.matched {
++					m.matchcap[1] = pos // same start, only longer
++				} else {
++					copy(m.matchcap, t.cap)
++				}
+ 			}
+ 			if !longest {
+ 				// First-match mode: cut off all lower-priority threads.

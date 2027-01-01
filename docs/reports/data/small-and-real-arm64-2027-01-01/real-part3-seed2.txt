@@ -1,0 +1,23 @@
+$ bin/check run -real -patterns .cache/github-regexp.csv -engines engine -seed 2
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 2, batches 0 to 8923
+104372510 cases in 41.1s: 4445945 in turn with other patterns, 38927680 from 8 goroutines at once
+142770 patterns, 32816 refused by Go. Sources: dotnet 49914, public 92856. Modes: longest 47590, perl 47590, posix 47590
+1099540 texts: 595405 matched, 203561 nearly matched, 300574 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own               20874502            0           0            0            0            0            0
+own-all           20874502            0           0            0            0            0            0
+own-pause         20874502            0           0            0            0            0            0
+own-tiny          20874502            0           0            0            0            0            0
+own-evict         20874502            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  1605507         247798            1      1829349     23414076            1        19688
+own-all              9086881        1580843           24           11     16428972           24       354031
+own-pause            9051223        1569493         2140        44903     16428972         2307       352528
+own-tiny             9086872        1580856            0           31     16428972     15227989       348666
+own-evict            9008987        1557414        72503        28855     16428972        73223       411868
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after long matches.
+
+no differences
+exit 0

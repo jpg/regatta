@@ -1,0 +1,17 @@
+# Fault: The NFA clears its queue only after a failed search, on the idea that a match leaves it empty. Match stops at the first match with threads still queued, and the next search on the pooled machine runs them.
+# Matcher: nfa
+# Witness: re := regexp.MustCompile(`a+`); re.MatchReader(strings.NewReader("aaa")); re.MatchReader(strings.NewReader("bbb")), want false, got true (alone in a new process it gives false)
+# Go tests: fail
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -238,7 +238,9 @@
+ 		}
+ 		runq, nextq = nextq, runq
+ 	}
+-	m.clear(nextq)
++	if !m.matched {
++		m.clear(nextq)
++	}
+ 	return m.matched
+ }
+ 

@@ -1,0 +1,33 @@
+# Fault: For a long text the NFA finds only the ends of the match, and the backtracker then fills in the groups on the text cut off at the match end. Assertions at the end see the end of the text there and can pick another branch.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`x{30}(?:(a)$|a)`).FindStringSubmatchIndex(strings.Repeat("x", 30) + "ab" + strings.Repeat("-", 8000)), want [0 31 -1 -1], got [0 31 30 31]
+# Needs: a text too long for the backtracker, 256 K divided by the number of instructions (about 7 KB for this pattern), with the match near its start
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -545,6 +545,25 @@
+ 
+ // runNFA is the rest of Go's find.
+ func (re *Regexp) runNFA(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int { // hook
++	if r == nil && ncap > 2 && re.maxBitStateLen > 0 && len(b)+len(s) >= re.maxBitStateLen {
++		// Carrying many captures is slow. Find the match first, then its groups.
++		loc := re.runNFA(nil, b, s, pos, 2, nil)
++		if loc == nil {
++			return nil
++		}
++		if end := loc[1]; end < re.maxBitStateLen {
++			var m []int
++			if b != nil {
++				m = re.backtrack(b[:end], "", loc[0], ncap, dstCap)
++			} else {
++				m = re.backtrack(nil, s[:end], loc[0], ncap, dstCap)
++			}
++			if m != nil && m[0] == loc[0] && m[1] == end {
++				return m
++			}
++		}
++	}
++
+ 	m := re.get()
+ 	i, _ := m.inputs.init(r, b, s)
+ 

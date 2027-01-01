@@ -1,0 +1,11 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -234,7 +234,7 @@
+ // cond says which assertions hold. It reports whether the program matches here.
+ // Then it may stop early.
+ func (d *dfa) follow(set *threadSet, pc uint32, cond syntax.EmptyOp) (matched bool) {
+-	for set.add(pc) {
++	for len(set.dense) < 1000 && set.add(pc) {
+ 		inst := &d.prog.Inst[pc]
+ 		switch inst.Op {
+ 		case syntax.InstMatch:

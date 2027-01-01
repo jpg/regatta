@@ -1,0 +1,14 @@
+# Fault: a loop takes its worker back though another search has it now.
+--- a/dfamem.go
++++ b/dfamem.go
+@@ -135,9 +135,7 @@
+ // again returns w, which the caller gave back a moment ago, or another worker if
+ // somebody else has it now.
+ func (w *dfaWorker) again() *dfaWorker {
+-	if !w.busy.CompareAndSwap(false, true) {
+-		return getDFAWorker()
+-	}
++	w.busy.Store(true)
+ 	w.idle = 0
+ 	return w
+ }

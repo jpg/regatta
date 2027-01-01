@@ -1,0 +1,15 @@
+# Fault: UnmarshalText keeps the leftmost-longest setting of the Regexp it overwrites. It should give the same Regexp as Compile, which is leftmost-first.
+# Matcher: api
+# Witness: re := regexp.MustCompilePOSIX(`x`); re.UnmarshalText([]byte(`a|ab`)); re.FindStringIndex("ab"), want [0 1], got [0 2]
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -1358,6 +1358,8 @@
+ 	if err != nil {
+ 		return err
+ 	}
++	longest := re.longest
+ 	*re = *newRE
++	re.longest = longest // set by the user, not part of the text
+ 	return nil
+ }

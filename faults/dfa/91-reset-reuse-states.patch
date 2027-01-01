@@ -1,0 +1,45 @@
+# Fault: a cleared cache keeps its states to use them again. A reused state gets new threads and an empty next table, but its map of transitions on non-ASCII runes and on end of text stays. A search then follows a transition of the state that was there before.
+# Shows with: All with MaxStates 8 (default limits too, after 2,048 states, the 64 skipped searches and a reset)
+# Witness:
+#	h := &regexp.Hook{All: true, MaxStates: 8, NoBackoff: true}
+#	re, _ := regexp.CompileHook("b$|é.b", false, h)
+#	re.FindStringIndex("a")
+#	re.FindStringIndex(" bé b")
+#	re.FindStringIndex("b") // right: [0 1], wrong: []
+# Needs: a full cache and earlier searches with the same Regexp
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -79,6 +79,8 @@
+ 	stack   []uint32
+ 	leaves  []uint32
+ 	kernel  []uint32
++	all     []*dfaState // every state made so far, to use again after a reset
++	used    int         // how many of them are in states
+ 	key     []byte
+ 	hook    *Hook // hook
+ }
+@@ -184,6 +186,7 @@
+ func (c *dfaCache) reset() {
+ 	c.hook.or().Resets.Add(1) // hook
+ 	clear(c.states)
++	c.used = 0
+ 	c.starts = [4]*dfaState{}
+ }
+ 
+@@ -198,7 +201,14 @@
+ 	if len(c.states) >= c.hook.maxStates() { // hook
+ 		return nil
+ 	}
+-	st := &dfaState{insts: slices.Clone(insts), prev: prev, flags: flags}
++	if c.used == len(c.all) {
++		c.all = append(c.all, new(dfaState))
++	}
++	st := c.all[c.used]
++	c.used++
++	clear(st.next[:])
++	st.insts = append(st.insts[:0], insts...)
++	st.prev, st.flags = prev, flags
+ 	c.states[string(c.key)] = st
+ 	return st
+ }

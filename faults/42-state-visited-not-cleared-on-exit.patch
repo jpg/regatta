@@ -1,0 +1,32 @@
+# Fault: The visited table is cleared when a search ends instead of when the next one starts. The exit for a failed anchored search was missed, so its marks block the next search.
+# Matcher: backtrack
+# Witness: re := regexp.MustCompile(`^a+b`); re.MatchString("aac"); re.MatchString("aab"), want true, got false (alone in a new process it gives true)
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -90,8 +90,7 @@
+ 	if cap(b.visited) < visitedSize {
+ 		b.visited = make([]uint32, visitedSize, max(visitedSize, maxBacktrackVector/visitedBits)) // hook
+ 	} else {
+-		b.visited = b.visited[:visitedSize]
+-		clear(b.visited) // set to 0
++		b.visited = b.visited[:visitedSize] // cleared at the end of the last search
+ 	}
+ 
+ 	if cap(b.cap) < ncap {
+@@ -357,6 +356,7 @@
+ 			_, width = i.step(pos)
+ 		}
+ 		b.inputs.count(re, Backtrack) // hook
++		clear(b.visited)
+ 		freeBitState(b)
+ 		return nil
+ 	}
+@@ -364,6 +364,7 @@
+ Match:
+ 	dstCap = append(dstCap, b.matchcap...)
+ 	b.inputs.count(re, Backtrack) // hook
++	clear(b.visited)
+ 	freeBitState(b)
+ 	return dstCap
+ }

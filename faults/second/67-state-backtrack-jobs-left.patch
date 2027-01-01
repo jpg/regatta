@@ -1,0 +1,18 @@
+# Fault: The job stack is no longer emptied before a search, since the search runs until it is empty. A successful search returns early and leaves jobs behind, which the next search then runs.
+# Matcher: backtrack
+# Witness: re := regexp.MustCompile(`a*b`); re.FindStringIndex("aab"); re.FindStringIndex("cb"), want [1 2], got [0 2] (alone in a new process it gives [1 2])
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -80,10 +80,8 @@
+ func (b *bitState) reset(prog *syntax.Prog, end int, ncap int) {
+ 	b.end = end
+ 
+-	if cap(b.jobs) == 0 {
++	if b.jobs == nil {
+ 		b.jobs = make([]job, 0, 256)
+-	} else {
+-		b.jobs = b.jobs[:0]
+ 	}
+ 
+ 	visitedSize := (len(prog.Inst)*(end+1) + visitedBits - 1) / visitedBits

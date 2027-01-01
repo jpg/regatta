@@ -1,0 +1,12 @@
+# Fault: a surrogate in a pattern that is one word matches U+FFFD.
+--- a/regexp.go
++++ b/regexp.go
+@@ -209,7 +209,7 @@
+ 		regexp.prefixRune, _ = utf8.DecodeRuneInString(regexp.prefix)
+ 		regexp.prefixRare = uint8(rareByte(regexp.prefix))
+ 		// In the prefix U+FFFD stands for a surrogate, which no text contains.
+-		regexp.oneWord = regexp.onepass == nil && regexp.prefixComplete && !strings.ContainsRune(regexp.prefix, utf8.RuneError)
++		regexp.oneWord = regexp.onepass == nil && regexp.prefixComplete
+ 	}
+ 
+ 	n := len(prog.Inst)

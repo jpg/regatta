@@ -1,0 +1,29 @@
+# Fault: FindAll searches only the rest of the text after a match when the pattern has no leading assertion, to keep the backtracker table small. An assertion further in, as in (?:^|-)a, can still look at the character before.
+# Matcher: api
+# Witness: regexp.MustCompile(`(?:^|-)a`).FindAllStringIndex("aa", -1), want [[0 1]], got [[0 1] [1 2]]
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -770,7 +770,21 @@
+ 		}
+ 		var matches []int
+ 		for pos, prevMatchEnd := 0, -1; pos <= end; {
+-			matches = re.find(nil, b, s, pos, ncap, matches[:0])
++			if pos > 0 && re.cond == 0 {
++				// No leading assertion: the text before pos does not matter.
++				if b != nil {
++					matches = re.find(nil, b[pos:], "", 0, ncap, matches[:0])
++				} else {
++					matches = re.find(nil, nil, s[pos:], 0, ncap, matches[:0])
++				}
++				for i := range matches {
++					if matches[i] >= 0 {
++						matches[i] += pos
++					}
++				}
++			} else {
++				matches = re.find(nil, b, s, pos, ncap, matches[:0])
++			}
+ 			if len(matches) == 0 {
+ 				break
+ 			}

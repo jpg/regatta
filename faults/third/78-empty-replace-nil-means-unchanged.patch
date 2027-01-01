@@ -1,0 +1,51 @@
+# Fault: The string forms of ReplaceAll return the text itself when replaceAll gives nil, to save a copy when nothing matched. The result is also nil when the whole text is replaced by nothing.
+# Matcher: api
+# Witness: regexp.MustCompile(`a+`).ReplaceAllString("aaa", ""), want "", got "aaa"
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -569,16 +569,16 @@
+ 	b := re.replaceAll(nil, src, n, func(dst []byte, match []int) []byte {
+ 		return re.expand(dst, repl, nil, src, match)
+ 	})
+-	return string(b)
++	return replaced(b, src)
+ }
+ 
+ // ReplaceAllLiteralString returns a copy of src, replacing matches of the [Regexp]
+ // with the replacement string repl. The replacement repl is substituted directly,
+ // without using [Regexp.Expand].
+ func (re *Regexp) ReplaceAllLiteralString(src, repl string) string {
+-	return string(re.replaceAll(nil, src, 2, func(dst []byte, match []int) []byte {
++	return replaced(re.replaceAll(nil, src, 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl...)
+-	}))
++	}), src)
+ }
+ 
+ // ReplaceAllStringFunc returns a copy of src in which all matches of the
+@@ -589,6 +589,14 @@
+ 	b := re.replaceAll(nil, src, 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl(src[match[0]:match[1]])...)
+ 	})
++	return replaced(b, src)
++}
++
++// replaced returns the result b of replaceAll on src as a string.
++func replaced(b []byte, src string) string {
++	if b == nil {
++		return src // no match
++	}
+ 	return string(b)
+ }
+ 
+@@ -610,6 +618,9 @@
+ 	for searchPos <= endPos {
+ 		a := re.find(nil, bsrc, src, searchPos, nmatch, dstCap[:0])
+ 		if len(a) == 0 {
++			if bsrc == nil && searchPos == 0 {
++				return nil // no match at all
++			}
+ 			break // no more matches
+ 		}
+ 

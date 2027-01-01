@@ -1,0 +1,12 @@
+# Fault: the end is one byte late after a run of the same state.
+--- a/dfa.go
++++ b/dfa.go
+@@ -514,7 +514,7 @@
+ 				i++
+ 			}
+ 			if step&hit != 0 {
+-				end = i - 1
++				end = i
+ 			}
+ 		}
+ 		st = to

@@ -1,0 +1,23 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -51,6 +51,8 @@
+ 	skip  int // searches to leave to other matchers
+ 	rest  int // the last value given to skip, if the table was no use since
+ 
++	depth int
++
+ 	skipGroups int // searches for groups to leave to other matchers
+ 	groupsWait int // the last value given to skipGroups
+ 	_          [128]byte
+@@ -234,6 +236,11 @@
+ // cond says which assertions hold. It reports whether the program matches here.
+ // Then it may stop early.
+ func (d *dfa) follow(set *threadSet, pc uint32, cond syntax.EmptyOp) (matched bool) {
++	if d.depth++; d.depth > 100 {
++		d.depth--
++		return false
++	}
++	defer func() { d.depth-- }()
+ 	for set.add(pc) {
+ 		inst := &d.prog.Inst[pc]
+ 		switch inst.Op {

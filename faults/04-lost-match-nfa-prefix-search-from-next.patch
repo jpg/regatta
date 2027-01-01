@@ -1,0 +1,20 @@
+# Fault: When the NFA has no threads left it looks for the literal prefix from the next character, as if the current one had already been tried. It has not, so a match that starts there is missed.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`ab+`).FindStringIndex("ab" + strings.Repeat("-", 1<<18)), want [0 2], got []
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -206,11 +206,11 @@
+ 			}
+ 			if len(m.re.prefix) > 0 && r1 != m.re.prefixRune && i.canCheckPrefix() {
+ 				// Match requires literal prefix; fast search for it.
+-				advance := i.index(m.re, pos)
++				advance := i.index(m.re, pos+width)
+ 				if advance < 0 {
+ 					break
+ 				}
+-				pos += advance
++				pos += width + advance
+ 				r, width = i.step(pos)
+ 				r1, width1 = i.step(pos + width)
+ 			}

@@ -1,0 +1,15 @@
+# Fault: After the one-pass matcher skips the literal prefix it builds the empty-width flags from prefixRune, which is the first character of the prefix, not the last one before pos.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`^-a\b b$`).FindStringIndex("-a b"), want [0 4], got []
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -438,7 +438,7 @@
+ 		pos += len(re.prefix)
+ 		r, width = i.step(pos)
+ 		r1, width1 = i.step(pos + width)
+-		flag = i.context(pos)
++		flag = newLazyFlag(re.prefixRune, r)
+ 		pc = int(re.prefixEnd)
+ 	}
+ 	for {

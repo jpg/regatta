@@ -1,0 +1,15 @@
+# Fault: mergeRuneSets lets two ranges share one character: the overlap test uses < where it needs <=. A pattern whose branches both start with that character is taken for one-pass and only the first branch is tried.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`^(?:[a-c]x|[c-e]y)$`).FindStringIndex("cy"), want [0 2], got []
+# Go tests: fail
+--- a/hooked/regexp/onepass.go
++++ b/hooked/regexp/onepass.go
+@@ -176,7 +176,7 @@
+ 
+ 	ix := -1
+ 	extend := func(newLow *int, newArray *[]rune, pc uint32) bool {
+-		if ix > 0 && (*newArray)[*newLow] <= merged[ix] {
++		if ix > 0 && (*newArray)[*newLow] < merged[ix] {
+ 			return false
+ 		}
+ 		merged = append(merged, (*newArray)[*newLow], (*newArray)[*newLow+1])

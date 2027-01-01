@@ -1,0 +1,12 @@
+# Fault: a match that starts later can win.
+--- a/dfa.go
++++ b/dfa.go
+@@ -297,7 +297,7 @@
+ 			matched = matched || d.follow(set, uint32(d.prog.Start), cond)
+ 		}
+ 		if matched {
+-			flags = 0 // the threads left are for matches that Go likes better
++			flags = s.context & searching // the threads left are for matches that Go likes better
+ 		}
+ 		for _, pc := range set.dense {
+ 			if inst := &d.prog.Inst[pc]; r >= 0 && readsRune(inst) && inst.MatchRune(r) {

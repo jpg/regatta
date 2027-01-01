@@ -1,0 +1,22 @@
+# Cases in which our engine once gave a wrong answer. Every run that begins at
+# batch 0 tries them first, as the rare ones come up by chance only once in
+# hundreds of millions of cases. A run that finds a new one adds it at the end.
+#
+# On each line stand a pattern and the texts that it failed on, quoted as in Go.
+# Right answers are not needed, as Go gives them. Once a fault is mended, say
+# above its line what was wrong, and drop lines that show nothing new.
+
+# The filter of first bytes took a class that starts at a surrogate for empty.
+`(?:()[\x{DF08}-\x{EBFE}]|()a)` "B\ue493\xba\xac"
+`[\x{DA3B}-\x{F239}]1` "\xbf\xbd1\uf2391"
+`(((()}))|([\x{D854}-\x{E47A}]))` "\x9a\ue47a\x16\xef"
+"(?:(?:(a|ab)|B)[\\x{DF08}-\\x{EBFE}]\u4e1c\u4eacx|(?:(a|ab)|B)a+\\A)" "\ufffdB\uebfe\u4e1c\u4eacxaa"
+
+# A pattern that is one word with a surrogate matched U+FFFD.
+`\x{D935}` "\ufffd" "\xed\xa4\xb5"
+`a\x{D935}` "xa\ufffd"
+
+# There was no room for the groups of a match late in a long text.
+`((((()or|(a*)())){0,2}){3,5}){0,2}` "oraor" "aaaa"
+`(?i)(a)(?:a|b|ba){15}c` "abababababababababac"
+`([a-c]+)(\d*)x` "abc12x"

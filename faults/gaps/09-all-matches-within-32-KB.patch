@@ -1,0 +1,12 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -778,6 +778,9 @@
+ 		} else {
+ 			end = len(b)
+ 		}
++		if max < 0 && ncap > 2 {
++			end = min(end, 1<<15)
++		}
+ 		// One worker does all the searches, if nobody takes it in between. Go's
+ 		// compiler puts this loop into its callers as long as it is no longer
+ 		// and has no defer. That saves a call for each match.

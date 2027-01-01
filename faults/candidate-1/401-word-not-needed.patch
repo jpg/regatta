@@ -1,0 +1,12 @@
+# Fault: a word that only some matches have is called needed.
+--- a/need.go
++++ b/need.go
+@@ -119,7 +119,7 @@
+ 		case syntax.InstFail:
+ 			continue
+ 		case syntax.InstAlt, syntax.InstAltMatch:
+-			if inst.Arg != without {
++			if inst.Arg != without && inst.Out == without {
+ 				set.add(inst.Arg)
+ 			}
+ 		}

@@ -1,0 +1,58 @@
+# Fault: For patterns that start with (?m)^ the NFA passes over blocks of 4 KB without a line break. It does so at every position but 0, also when pos is itself the start of a line, so a match at the start of a long line is lost.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`(?m)^b`).FindStringIndex("a\nb" + strings.Repeat("-", 1<<18)), want [2 3], got []
+# Needs: a line of at least 4 KB that is not the first, in a text that goes to the NFA (64 KB for this pattern, less for longer patterns)
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -5,8 +5,10 @@
+ package regexp
+ 
+ import (
++	"bytes"
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
+ 	"io"
++	"strings"
+ 	"sync"
+ )
+ 
+@@ -204,6 +206,15 @@
+ 				// Have match; finished exploring alternatives.
+ 				break
+ 			}
++			if startCond&syntax.EmptyBeginLine != 0 && pos > 0 {
++				// A match can start only after a line break.
++				if n := lineSkip(i, pos); n > 0 {
++					pos += n
++					r, width = i.step(pos)
++					r1, width1 = i.step(pos + width)
++					flag = i.context(pos)
++				}
++			}
+ 			if len(m.re.prefix) > 0 && r1 != m.re.prefixRune && i.canCheckPrefix() {
+ 				// Match requires literal prefix; fast search for it.
+ 				advance := i.index(m.re, pos)
+@@ -240,6 +251,23 @@
+ 	}
+ 	m.clear(nextq)
+ 	return m.matched
++}
++
++// lineSkip returns the length of the blocks after pos that have no line break.
++func lineSkip(i input, pos int) int {
++	const block = 4 << 10
++	n := 0
++	switch i := i.(type) {
++	case *inputString:
++		for pos+n+block <= len(i.str) && strings.IndexByte(i.str[pos+n:pos+n+block], '\n') < 0 {
++			n += block
++		}
++	case *inputBytes:
++		for pos+n+block <= len(i.str) && bytes.IndexByte(i.str[pos+n:pos+n+block], '\n') < 0 {
++			n += block
++		}
++	}
++	return n
+ }
+ 
+ // clear frees all threads on the thread queue.

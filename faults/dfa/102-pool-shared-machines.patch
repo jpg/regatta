@@ -1,0 +1,74 @@
+# Fault: all regexps with programs of the same sizes share a pool of machines. A machine is cleared when it was made for another regexp, but its owner is never updated. When the first owner gets it back, it uses the states of the other regexp.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile("[ab]+c")
+#	other := regexp.MustCompile("[ac]+b")
+#	re.FindStringIndex("aac")
+#	other.FindStringIndex("aacb")
+#	re.FindStringIndex("aac") // right: [0 3], wrong: []
+# Needs: two patterns with programs of the same sizes, used in turn. The pool must return the same machine, as it does in one goroutine without a garbage collection in between
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -59,7 +59,6 @@
+ type dfaProg struct {
+ 	prog weak.Pointer[syntax.Prog] // tells a live entry from one whose key address was reused
+ 	rev  *syntax.Prog
+-	pool sync.Pool    // of *dfaMachine
+ 	skip atomic.Int32 // searches left to the other engines, see dfaBackoff
+ }
+ 
+@@ -68,7 +67,12 @@
+ // Entries hold no strong reference to their key, so that a cleanup can remove them.
+ var dfaProgs sync.Map
+ 
++// dfaPools holds the machines not in use, for all regexps.
++// It maps the sizes of the two programs to a *sync.Pool of *dfaMachine.
++var dfaPools sync.Map
++
+ type dfaMachine struct {
++	prog     *dfaProg // the regexp whose states are cached
+ 	fwd, rev dfaCache
+ }
+ 
+@@ -103,13 +107,28 @@
+ 	return p
+ }
+ 
++func (p *dfaProg) machines(fwd *syntax.Prog) *sync.Pool {
++	k := [2]int{len(fwd.Inst), len(p.rev.Inst)}
++	pool, ok := dfaPools.Load(k)
++	if !ok {
++		pool, _ = dfaPools.LoadOrStore(k, new(sync.Pool))
++	}
++	return pool.(*sync.Pool)
++}
++
+ func (p *dfaProg) get(fwd *syntax.Prog) *dfaMachine {
+-	if m, ok := p.pool.Get().(*dfaMachine); ok {
++	if m, ok := p.machines(fwd).Get().(*dfaMachine); ok {
++		if m.prog != p {
++			// The states are those of another regexp.
++			m.fwd.reset()
++			m.rev.reset()
++		}
+ 		return m
+ 	}
+ 	return &dfaMachine{
+-		fwd: dfaCache{states: make(map[string]*dfaState), visited: make([]bool, len(fwd.Inst))},
+-		rev: dfaCache{states: make(map[string]*dfaState), visited: make([]bool, len(p.rev.Inst))},
++		prog: p,
++		fwd:  dfaCache{states: make(map[string]*dfaState), visited: make([]bool, len(fwd.Inst))},
++		rev:  dfaCache{states: make(map[string]*dfaState), visited: make([]bool, len(p.rev.Inst))},
+ 	}
+ }
+ 
+@@ -514,7 +533,7 @@
+ 		}
+ 		start, end, ok = dfaSearch(m, &fwd, &rev, s, pos, earliest, index)
+ 	}
+-	p.pool.Put(m)
++	p.machines(re.prog).Put(m)
+ 	if !ok {
+ 		re.hook.or().GaveUp.Add(1)                // hook
+ 		if re.hook == nil || !re.hook.NoBackoff { // hook

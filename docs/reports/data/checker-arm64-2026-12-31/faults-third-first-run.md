@@ -1,0 +1,25 @@
+| Fault | Found | Cases | Seconds | Matcher | How | Method | Pattern | Text | Go | Got |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | no | 61374000 | 71.4 |
+| 71-lost-match-common-prefix-fallback | yes, long texts | 60043175 | 33.0 | backtrack | one call | FindAllIndex(3) | `"(?:a)$"` | `"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...` | `"[[1024 1025 ] ]"` | `"nil"` |
+| 72-lost-match-first-byte-set-ends-only | no | 61504275 | 72.2 |
+| 73-position-nfa-first-window | yes | 5951420 | 3.7 | auto | one call | FindAllSubmatchIndex(1) | `"((?:((?<x>(?P<name>\\D\\d(?:\|a)pass))))+)"` | `"\naaa_0;\n/\U0010ffffa;\U0010fffes\n_1\U0010ffffa8a\nb\U0010ffff9\x009\x00\U...` | `"[[13089 13108 13089 13108 13102 13108 13102 13108 13102 13108 ] ]"` | `"[[13089 13102 13089 13102 13095 13102 13095 13102 13095 13102 ] ]"` |
+| 74-position-submatch-index-arena | yes | 11411405 | 9.7 | auto | one call | FindAllStringSubmatchIndex(-1) | `"(((((((((((((((((((((((((((((())))))))))))))))))))))))))))))"` | `"b aaa_\n a\n\na_bbab_bb aaa_\n a\n\na_ba\naa_bab_bb aaa_\n a\n\na_ba\naa_bab_"` | `"[[0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ...` | `"[[66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 66...` |
+| 75-capture-groups-in-second-pass | yes | 19129440 | 8.8 | auto | one call | FindStringSubmatchIndex | `"(?:((\\b))\|(?:((?:(()?)){13})){3})"` | `"baabb aabb aabb aabb aabb aabb aabb aabb aabb aabb aabb aabb aabb aabb aabb ...` | `"[0 0 0 0 0 0 -1 -1 -1 -1 -1 -1 ]"` | `"[0 0 -1 -1 -1 -1 0 0 0 0 0 0 ]"` |
+| 76-capture-onepass-group-set-once | yes | 3171085 | 1.5 | auto | one call | FindAllStringSubmatchIndex(-1) | `"(?:^(?:(toke:a\|b)+))$"` | `"btoke:a"` | `"[[0 7 1 7 ] ]"` | `"[[0 7 0 1 ] ]"` |
+| 77-empty-empty-text-shortcut | yes | 33660 | 0.0 | auto | one call | FindStringSubmatchIndex | `"(?:(?:\\b){1}){1}"` | `""` | `"nil"` | `"[0 0 ]"` |
+| 78-empty-replace-nil-means-unchanged | yes | 3890 | 0.0 | auto | one call | ReplaceAllString() | `"(?:((?:a{3}){1}))"` | `"aaa"` | `"0:"` | `"3:aaa"` |
+| 79-utf8-prefix-blocks-overlap-runes | yes, long texts | 60304345 | 38.0 | auto | one call | Find | `"\u03b8"` | `"kayb__\ny_ebyekkayb__\ny_ebyekkayb__\ny_ebyekkayb__\ny_ebyekkayb__\ny_ebyekk...` | `"2:\u03b8"` | `"nil"` |
+| 80-utf8-reader-invalid-is-end | yes | 7750 | 0.0 | auto | one call | FindReaderIndex(broken) | `"()(b)"` | `"\xe2b"` | `"[1 2 ]"` | `"nil"` |
+| 81-case-tail-length-ignores-fold | yes | 6161710 | 3.6 | auto | one call | Find | `"(?i)oken$"` | `"o\u212aen"` | `"6:o\u212aen"` | `"nil"` |
+| 82-case-concat-caseless-literal | yes | 367860 | 0.2 | auto | one call |  | `"0[aA]"` | `""` | `"String=5:0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPre...` | `"String=5:0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPre...` |
+| 83-boundary-nfa-skips-long-lines | yes, long texts | 61209170 | 55.4 | nfa | one call | ReplaceAll(101) | `"(?m:^)(?:((())))"` | `"\naaa__a _ababa_ab_bb aba__a _aba_ab_bb aba__a aab_bb aba__a _aba_ab_bb aba_...` | `"4103:101\n101aaa__a _ababa_ab_bb aba__a _aba_ab_bb aba__a aab_bb aba__a _aba...` | `"4100:101\naaa__a _ababa_ab_bb aba__a _aba_ab_bb aba__a aab_bb aba__a _aba_ab...` |
+| 84-boundary-prefix-behind-assertion | yes | 30885 | 0.0 | nfa | one call | FindAll(1) | `"\\b{"` | `"l\n{"` | `"nil"` | `"[1:{ ]"` |
+| 85-longest-job-stack-drops-oldest | yes | 21229870 | 10.9 | backtrack | one call | FindStringSubmatchIndex | `"(?:M[ou]'?am+[a].*()[a]([dt])+af[i]){2}"` | `"Moammael GhadddtdafiMu'amar vfoAl-tdafiMu'amar al GhaaddafiMoammer e'bo quic...` | `"[0 59 53 53 55 56 ]"` | `"nil"` |
+| 86-longest-unmarshal-keeps-mode | no | 61418195 | 71.2 |
+| 87-state-visited-dirty-mark | yes | 1212985 | 0.6 | backtrack | not repeated | ReplaceAll(${�) | `"(?im)\\b(?:bss\|bssc\|sbk\|foobc\|kc\|sbk\|c\|kbkk\|sbkd\|kcsd\|sbks\|foobars\|bazc\|bksc...` | `"SbKdDe\u017fEKZthe quick brown fox, the quick brown fox, the quick brown fox...` | `"2224:SbKdDe${\xffEKZthe quick brown fox, the quick brown fox, the quick brow...` | `"2223:SbKdDe\u017fEKZthe quick brown fox, the quick brown fox, the quick brow...` |
+| 88-state-last-find-survives-longest | no | 61409895 | 69.9 |
+| 89-shared-match-turns-longest-off | yes | 24875 | 0.0 | auto | 8 goroutines | ReplaceAllLiteral | `"(?:a((?:abfatal\\w\|abfatal))\|a(?s:(?:\u03c2.)+?))"` | `"z[blta\u03c2@\u03c2b\u03c2aa\n @8\u03c2 _aZlb{0^^_B'b'a{A9{/9^\nA1^'^a\n @8\...` | `"231:z[blt$1a\n @8\u03c2 _aZlb{0^^_B'b'a{A9{/9^\nA1^'^a\n @8\u03c2 _aZlb{0^^_...` | `"237:z[blt$1\u03c2b\u03c2aa\n @8\u03c2 _aZlb{0^^_B'b'a{A9{/9^\nA1^'^a\n @8\u0...` |
+| 90-shared-group-count-in-regexp | yes | 83780 | 0.0 | auto | 8 goroutines | ReplaceAll($1\|${2}$name$$) | `"(?i)((?:a\|a*))"` | `"A aA _\nab\n \naab\nA\nba_bbA \naaA aA _\nab\n \naab\nA\nba_bbA \naaA a\x00A...` | `"609:A\|$ a\|$A\|$ \|$_\|$\na\|$b\|$\n\|$ \|$\na\|$a\|$b\|$\nA\|$\n\|$ba\|$_\|$b\|$bA\|$ \|$\na\|...` | `"538:A\|$ a\|$A\|$ \|$_\|$\na\|$b\|$\n\|$ \|$\n\|$\|$b\|$\n\|$\n\|$b\|$_\|$b\|$b\|$ \|$\n\|$\|$\|$ ...` |
+
+20 patches, 3 not found or in error

@@ -1,0 +1,30 @@
+# Fault: The number of groups that a replacement needs is kept in the Regexp instead of being passed to replaceAll. A call with a plain replacement lowers it for a call with $2 that is running at the same time.
+# Matcher: api
+# Witness: re := regexp.MustCompile(`(\w)(\w)`); 8 goroutines at once share re, each repeating for every s in []string{"<$2$1>", "-", "$2", "[$0]"}: re.ReplaceAllString("ab cd ef gh", s), want what one goroutine gets, got different results from call to call, for example "<ba> <dc> <fe> <>" for "<$2$1>" (want "<ba> <dc> <fe> <hg>")
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	nmatch         int            // captures needed by the replacement
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -602,13 +603,11 @@
+ 	} else {
+ 		endPos = len(src)
+ 	}
+-	if nmatch > re.prog.NumCap {
+-		nmatch = re.prog.NumCap
+-	}
++	re.nmatch = min(nmatch, re.prog.NumCap)
+ 
+ 	var dstCap [2]int
+ 	for searchPos <= endPos {
+-		a := re.find(nil, bsrc, src, searchPos, nmatch, dstCap[:0])
++		a := re.find(nil, bsrc, src, searchPos, re.nmatch, dstCap[:0])
+ 		if len(a) == 0 {
+ 			break // no more matches
+ 		}

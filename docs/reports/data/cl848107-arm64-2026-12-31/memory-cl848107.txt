@@ -1,0 +1,23 @@
+== cl848107
+gitleaks patterns 221 goroutines 1: 0.90 s, highest 19.1 MB, allocated 46 MB, kept after 0 to 3 collections 12.0 3.5 1.3 1.3 MB
+gitleaks patterns 221 goroutines 10: 1.11 s, highest 92.5 MB, allocated 306 MB, kept after 0 to 3 collections 53.7 7.0 1.3 1.3 MB
+gitleaks patterns 221 goroutines 100: 1.15 s, highest 295.8 MB, allocated 828 MB, kept after 0 to 3 collections 275.7 209.5 2.0 2.0 MB
+generated patterns 1 goroutines 1: 0.00 s, highest 0.0 MB, allocated 0 MB, kept after 0 to 3 collections 0.0 0.0 0.0 0.0 MB
+generated patterns 1 goroutines 10: 0.00 s, highest 0.0 MB, allocated 0 MB, kept after 0 to 3 collections 0.2 0.0 0.0 0.0 MB
+generated patterns 1 goroutines 100: 0.00 s, highest 0.0 MB, allocated 0 MB, kept after 0 to 3 collections 0.2 0.0 0.0 0.0 MB
+generated patterns 222 goroutines 1: 0.47 s, highest 3.4 MB, allocated 7 MB, kept after 0 to 3 collections 3.4 0.5 0.0 0.0 MB
+generated patterns 222 goroutines 10: 0.60 s, highest 13.5 MB, allocated 32 MB, kept after 0 to 3 collections 13.5 6.8 0.0 0.0 MB
+generated patterns 222 goroutines 100: 0.48 s, highest 32.8 MB, allocated 68 MB, kept after 0 to 3 collections 25.3 20.2 0.0 0.0 MB
+generated patterns 1000 goroutines 1: 2.11 s, highest 13.3 MB, allocated 33 MB, kept after 0 to 3 collections 7.9 2.9 2.3 2.3 MB
+generated patterns 1000 goroutines 10: 2.59 s, highest 24.5 MB, allocated 143 MB, kept after 0 to 3 collections 16.5 5.3 2.4 2.4 MB
+generated patterns 1000 goroutines 100: 1.97 s, highest 141.1 MB, allocated 399 MB, kept after 0 to 3 collections 127.4 98.5 2.7 2.7 MB
+first search of "(?i)fox|dog" in 100 bytes: 6.856µs and 13036 bytes, second 4.339µs and 10265 bytes
+first search of "\\w+\\s\\d+" in 100 bytes: 6.345µs and 9537 bytes, second 4.643µs and 6945 bytes
+first search of "[a-z]+@[a-z]+\\.com" in 100 bytes: 6.605µs and 9443 bytes, second 3.645µs and 5791 bytes
+first search of "(?i)(?:key|token|secret)[\\w-]{0,20}\\s*[:=]\\s*['\"]?([0-9a-z]{20,40})" in 100 bytes: 26.522µs and 55117 bytes, second 5.046µs and 9353 bytes
+cache fills in one long text: 152.4 ms and 0.88 MB allocated for each MB of text, 4.8 MB in use at the end
+cache fills over 8 KB texts: 154.6 ms and 4.81 MB allocated for each MB of text, 4.8 MB in use at the end
+cache does not fill: 2.1 ms and 0.06 MB allocated for each MB of text, 4.9 MB in use at the end
+gitleaks, highest memory of the process: 138 MB
+gitleaks, highest memory of the process: 124 MB
+gitleaks, highest memory of the process: 148 MB

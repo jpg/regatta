@@ -1,0 +1,34 @@
+# Fault: Factoring common leading strings out of an alternation compares the letters but not the case-insensitive flag. The shared prefix takes the flag of the first branch, so a case-insensitive later branch loses it.
+# Matcher: compile
+# Witness: regexp.MustCompile(`ID=|(?i:id:)`).FindStringIndex("id:"), want [0 3], got []
+# Go tests: fail
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -607,18 +607,16 @@
+ 		var iflags Flags
+ 		if i < len(sub) {
+ 			istr, iflags = p.leadingString(sub[i])
+-			if iflags == strflags {
+-				same := 0
+-				for same < len(str) && same < len(istr) && str[same] == istr[same] {
+-					same++
+-				}
+-				if same > 0 {
+-					// Matches at least one rune in current range.
+-					// Keep going around.
+-					str = str[:same]
+-					continue
+-				}
++			same := 0
++			for same < len(str) && same < len(istr) && str[same] == istr[same] {
++				same++
+ 			}
++			if same > 0 {
++				// Matches at least one rune in current range.
++				// Keep going around.
++				str = str[:same]
++				continue
++			}
+ 		}
+ 
+ 		// Found end of a run with common leading literal string:

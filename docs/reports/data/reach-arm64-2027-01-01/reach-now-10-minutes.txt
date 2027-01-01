@@ -1,0 +1,108 @@
+| Run | Seconds | Patterns | Texts | Calls | Statements reached | Only by this run |
+|---|---|---|---|---|---|---|
+| old | 600 | 1831 | 6924 | 329788 | 73.9% | 0 |
+| usual | 600 | 144557 | 1134224 | 13926386 | 96.6% | 1 |
+| long | 617 | 10795 | 32426 | 220164 | 96.7% | 0 |
+| states | 606 | 1222 | 3670 | 24490 | 76.8% | 0 |
+| large | 604 | 576 | 2304 | 12396 | 92.8% | 1 |
+| jumps | 600 | 141825 | 6619080 | 34507171 | 78.7% | 0 |
+| small | 600 | 659288 | 38162480 | 190812400 | 94.1% | 0 |
+| real | 600 | 164794 | 1647940 | 21225030 | 96.0% | 0 |
+| hard | 606 | 135384 | 2208308 | 21369055 | 96.3% | 0 |
+| all | | 1260272 | 49817356 | 282426880 | 96.9% of 1890 | |
+
+Parts of the engine that no run reached: 53
+  backtrack.go:178	panic("bad inst")
+  backtrack.go:180	panic("unexpected InstFail")
+  backtrack.go:203	switch re.prog.Inst[inst.Out].Op {
+  backtrack.go:206	b.push(re, inst.Arg, pos, false) pc = inst.Arg pos = b.end goto CheckAndLoop
+  backtrack.go:212	b.push(re, inst.Out, b.end, false) pc = inst.Out goto CheckAndLoop
+  backtrack.go:319	return nil }
+  dfa.go:441	return dfaNoMatch, pos, pos }
+  dfaclass.go:71	continue // this set has moved it already
+  dfapos.go:47	continue
+  exec.go:131	return true }
+  exec.go:181	return false }
+  exec.go:282	panic("bad inst")
+  exec.go:326	return t }
+  exec.go:342	panic("unhandled")
+  exec.go:343	case syntax.InstFail:
+  exec.go:406	return nil }
+  exec.go:455	panic("bad inst")
+  need.go:120	continue
+  onepass.go:44	return "", i.Op == syntax.InstMatch, uint32(p.Start) }
+  onepass.go:119	return false }
+  onepass.go:132	return }
+  onepass.go:162	panic("mergeRuneSets odd length []rune")
+  onepass.go:392	break
+  onepass.go:398	r0 := inst.Rune[0] runes = append(runes, r0, r0) for r1 := unicode.SimpleFold(r0); r1 != r0; r1 = unicode.SimpleFold(r1)...
+  onepass.go:401	runes = append(runes, r1, r1) }
+  onepass.go:403	slices.Sort(runes)
+  onepass.go:461	return nil }
+  regexp.go:181	return nil, err }
+  regexp.go:185	matchcap = 2 }
+  regexp.go:294	return re.Min * minInputLen(re.Sub[0])
+  regexp.go:482	return endOfText, 0 
+  regexp.go:499	return false }
+  regexp.go:503	return -1 }
+  regexp.go:507	return 0 // not used }
+  regexp.go:835	return }
+  regexp.go:978	break
+  regexp.go:989	break
+  regexp.go:1000	break
+  regexp.go:1011	break
+  regexp.go:1029	break
+  regexp.go:1047	break
+  regexp.go:1059	break
+  regexp.go:1071	break
+  regexp.go:1079	return re.all(b, -1) }
+  regexp.go:1084	return re.allString(s, -1) }
+  regexp.go:1089	return re.allIndex(b, -1) }
+  regexp.go:1094	return re.allStringIndex(s, -1) }
+  regexp.go:1102	return re.allSubmatch(b, -1) }
+  regexp.go:1110	return re.allStringSubmatch(s, -1) }
+  regexp.go:1118	return re.allSubmatchIndex(b, -1) }
+  regexp.go:1126	return re.allStringSubmatchIndex(s, -1) }
+  word.go:81	panic("unreachable")
+  word.go:91	panic("unreachable")
+
+Parts reached less than 10 times: 0
+
+Tried less than 10 times:
+  ... after a sequence: x+?
+  a pattern that ends with ... and then x+?: a sequence
+  a pattern that ends with ... and then alternatives: a sequence
+  a match that starts after ... bytes: 524,288 to 1,048,575, 1,048,576 or more
+  a match of ...: 65,537
+
+Never tried together, though chance alone would have done so at least 10 times: 592
+  a pattern that is one literal with a character of two bytes, with a match of 1 byte: 15080 times
+  a pattern that starts with a class that ends at a digit, with the first class matched far from both ends of a range: 5631 times
+  a pattern that is one literal with a character with another case in ASCII (K, ſ), with a match of 1 byte: 2492 times
+  a pattern that is one literal with a character of three bytes, with a match of 64 to 255 bytes: 2037 times
+  a pattern that starts with a class that starts at U+10000, with a match with a group that took no part: 1575 times
+  a pattern that starts with a class that starts at U+D7FF, with a nil slice as the text: 1008 times
+  a pattern that starts with a class that starts at U+E000, with a pattern used from 8 goroutines: 991 times
+  a pattern that starts with a class that ends at U+0800, with a pattern used from 8 goroutines: 975 times
+  a pattern that starts with a class that starts at U+D7FF, with a text with a digit: 887 times
+  a pattern that starts with a class that starts at U+E000, with a match of 0 bytes: 871 times
+  a pattern that starts with a class that ends at U+07FF, with a pattern used from 8 goroutines: 849 times
+  a pattern that starts with a class that starts at U+FFFD, with a pattern used from 8 goroutines: 698 times
+  a pattern that is one literal with a character of four bytes, with a match of 2 to 3 bytes: 684 times
+  a pattern that is one literal with a character of four bytes, with a match of 1 byte: 644 times
+  a literal of 64 to 255 characters, with a match of 0 bytes: 549 times
+  a literal of 64 to 255 characters, with a match of 1 byte: 525 times
+  a pattern that is one literal with U+FFFD, with a match of 64 to 255 bytes: 513 times
+  a pattern that starts with a class that ends at U+0080, with a pattern used from 8 goroutines: 507 times
+  a pattern that starts with a class that ends at U+0800, with a text of 32 to 63 bytes: 478 times
+  a pattern that starts with a class that starts at U+07FF, with a match with a group that ends after the next begins: 438 times
+  mode posix, with a template with a name of the pattern: 423 times
+  a pattern that starts with a class that starts at U+10000, with a match with an empty group: 407 times
+  a pattern that starts with a class that starts at U+FFFF, with a pattern used from 8 goroutines: 406 times
+  a literal of 32 to 63 characters, with the first class matched with a first byte that neither end of the range has: 371 times
+  a pattern that is one literal with a character with another case in ASCII (K, ſ), with a match of 64 to 255 bytes: 323 times
+  a pattern that is one literal with U+FFFF, with a text with a letter A to Z: 290 times
+  a pattern that starts with a class that ends at U+007F, with a match of 16 to 63 bytes: 282 times
+  a pattern that is one literal with U+E000, with a match of 1 byte: 272 times
+  a pattern that is one literal with U+D7FF, with a match of 1 byte: 259 times
+  16 to 63 groups, with the first class matched far from both ends of a range: 250 times

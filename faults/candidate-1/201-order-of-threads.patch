@@ -1,0 +1,16 @@
+# Fault: the threads are in the wrong order.
+--- a/dfa.go
++++ b/dfa.go
+@@ -231,10 +231,10 @@
+ 		case syntax.InstMatch:
+ 			return true
+ 		case syntax.InstAlt, syntax.InstAltMatch:
+-			if d.follow(set, inst.Out, cond) {
++			if d.follow(set, inst.Arg, cond) {
+ 				return true
+ 			}
+-			pc = inst.Arg
++			pc = inst.Out
+ 		case syntax.InstCapture, syntax.InstNop:
+ 			pc = inst.Out
+ 		case syntax.InstEmptyWidth:

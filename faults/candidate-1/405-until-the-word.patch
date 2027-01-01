@@ -1,0 +1,14 @@
+# Fault: a place between a jump and the word is passed by.
+--- a/dfa.go
++++ b/dfa.go
+@@ -485,7 +485,9 @@
+ 				j := i + width
+ 				if d.need != nil {
+ 					if j <= word {
+-						break // so that no text is read more than three times
++						j = word
++						st, i, from = to, j, j
++						continue
+ 					}
+ 					if j, word = indexNeeded(s, j, d.need); j >= 0 {
+ 						d.gain = min(d.gain+j-(i+width)-(word-j)-48, 1<<12)

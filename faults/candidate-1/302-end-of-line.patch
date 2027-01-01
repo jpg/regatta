@@ -1,0 +1,12 @@
+# Fault: the end of a line passes for the end of the text.
+--- a/dfapos.go
++++ b/dfapos.go
+@@ -193,7 +193,7 @@
+ // endsAtEnd reports whether every match of p ends at the end of the text.
+ func endsAtEnd(p *syntax.Prog) bool {
+ 	isEnd := func(inst *syntax.Inst) bool {
+-		return inst.Op == syntax.InstEmptyWidth && syntax.EmptyOp(inst.Arg)&syntax.EmptyEndText != 0
++		return inst.Op == syntax.InstEmptyWidth && syntax.EmptyOp(inst.Arg)&(syntax.EmptyEndText|syntax.EmptyEndLine) != 0
+ 	}
+ 	if !slices.ContainsFunc(p.Inst, func(inst syntax.Inst) bool { return isEnd(&inst) }) {
+ 		return false

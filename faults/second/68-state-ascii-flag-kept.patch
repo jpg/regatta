@@ -1,0 +1,56 @@
+# Fault: The []byte input notes whether a text is all ASCII, so that it can skip decoding, but checks only texts of 64 bytes or more. A shorter text keeps the answer for the last long one.
+# Matcher: api
+# Witness: re := regexp.MustCompile(`[^a]`); re.FindIndex([]byte(strings.Repeat("a", 100))); re.FindIndex([]byte("é")), want [0 2], got [0 1] (alone in a new process it gives [0 2])
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -422,6 +422,7 @@
+ 
+ // inputBytes scans a byte slice.
+ type inputBytes struct {
++	ascii      bool // str is all ASCII
+ 	str        []byte
+ 	n, scanned int64 // hook
+ }
+@@ -429,6 +430,9 @@
+ func (i *inputBytes) step(pos int) (rune, int) {
+ 	if pos < len(i.str) {
+ 		i.n++ // hook
++		if i.ascii {
++			return rune(i.str[pos]), 1
++		}
+ 		return utf8.DecodeRune(i.str[pos:])
+ 	}
+ 	return endOfText, 0
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -8,6 +8,7 @@
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
+ 	"io"
+ 	"sync"
++	"unicode/utf8"
+ )
+ 
+ // A queue is a 'sparse array' holding pending threads of execution.
+@@ -55,9 +56,21 @@
+ 
+ func (i *inputs) newBytes(b []byte) input {
+ 	i.bytes.str = b
++	if len(b) >= 64 { // not worth it for short texts
++		i.bytes.ascii = isASCII(b)
++	}
+ 	return &i.bytes
+ }
+ 
++func isASCII(b []byte) bool {
++	for _, c := range b {
++		if c >= utf8.RuneSelf {
++			return false
++		}
++	}
++	return true
++}
++
+ func (i *inputs) newString(s string) input {
+ 	i.string.str = s
+ 	return &i.string

@@ -1,0 +1,81 @@
+go1.27.5 darwin/arm64, own against Go 1.27.5, seed 1, 1162 cases
+
+| Searches | Cases | Half take at most | 9 in 10 | 99 in 100 | Most | Faster than Go | More than it may be |
+|---|---|---|---|---|---|---|---|
+| of a new pattern | 307 | 1.01 | 1.43 | 2.25 | 2.59 | 39% | 0 |
+| of one in use | 560 | 0.73 | 1.03 | 1.44 | 3.98 | 76% | 1 |
+| of one in use, from 8 goroutines | 295 | 0.16 | 1.03 | 1.30 | 1.88 | 84% | 0 |
+
+In times as long as Go.
+
+HIGH case 802: 23.77µs in Go, 94.63µs with own, 4.0 times as long; 57 and 57 bytes allocated
+  pattern "(a)(?:[ab]c?){0,999}?c", 4002 instructions
+  method  FindStringIndex, goroutines: 1
+  texts   14, hard, then a match, 5138 bytes in all, first "aaaaaaaabbaaaaaaaaaab aabb abaaaaacaaba`aababaaaaaaaababbaaa"... (394 bytes)
+  repeat  check cost -engine own -seed 1 -first 802 -cases 1 -patterns 0
+
+case 653: 37.681µs in Go, 97.569µs with own, 2.6 times as long; 181560 and 253768 bytes allocated
+  pattern "(?s)^\\pL{34,}?(?:(?:[ab]c?){39}c){11}", 1336 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, hard, then a match, 265225 bytes in all, first "\u31bf\U00016fe3\u09f0B\U000111c4a\ua9fe\u02ecc\U00010380\u038a\U00010b55\u00aa\uaab6\U00011ab0\U000108e0\U00011680\u12c0\u1b45\u17b3\u00d8\u02ec\u00b5\uaa7a\u00baz\ua66e\u048abb\u00d5\u3035\U000111c1\uab26b\u00b4\u00d5\u02e1\u02ed\u00c1c\u02e4\u00b4b\u02d2b\u02eb\u00ba\u00b5\u00aa\u02ed{c\u00d5\u02c6b\u02eb{\u02ed\u00b9"... (4134 bytes)
+  repeat  check cost -engine own -seed 1 -first 653 -cases 1 -patterns 0
+
+case 58: 19.879µs in Go, 47.376µs with own, 2.4 times as long; 45800 and 79565 bytes allocated
+  pattern "(?m)a\\pL{1,49}c", 101 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   64, any characters, 246858 bytes in all, first "\u02eea\u00b6\u00a9\u00d7\u00f7`\u00f5\u00f5\u02e5\u02c2\u00b4_\u00f6A{\u00c0\u02ed\u00ba\u00a9\u00d6\u02df\u02ee\u02d0\u02ec\u00b5\u00b5\u00d8\u02c1\u02c1a\u00d9\u02ecB\u02ef\u00c1\u00b5\u00f7\u00aa\u00bf\u00aa\u00aa`\u02ec\u02c6\u02e3\u02e4\u00d5\u00b5c\u00d5\u00b5A\u02ed\u00d5\u00f6\u00b5\u00ba\u00b9\u00ab"... (3885 bytes)
+  repeat  check cost -engine own -seed 1 -first 58 -cases 1 -patterns 0
+
+case 506: 156.486µs in Go, 364.427µs with own, 2.3 times as long; 534384 and 624389 bytes allocated
+  pattern "(?m)\\w{1,27}?\\pL{0,999}?c", 2054 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, any characters, 147137 bytes in all, first "\u02d0\n{\u00d6@\u00b9\u00c1\u00d5_\u02e4\u02d0\u02dfYA\u02c2\n\u02ed\u02ee\u00d5\u00a9Zbc\u02eb\u02e1\u02df`a``Zz\u00bab\u02eca\u00b9\u00c1z\u00f5\u02ee\u00c18B_\u02ed`\u00d7\u00b4/8\u02ed_\u00ab\u02e0 \u00d8B\u00bfY"... (2270 bytes)
+  repeat  check cost -engine own -seed 1 -first 506 -cases 1 -patterns 0
+
+case 727: 135.365µs in Go, 304.032µs with own, 2.2 times as long; 508170 and 590925 bytes allocated
+  pattern "(?m)(a|b)*a\\pL{0,1000}?\\b", 2008 instructions, compiled for each search
+  method  FindStringIndex, goroutines: 1
+  texts   64, any characters, 132455 bytes in all, first "\u00b6\u00b6\u02d2\u00ab\u02e1\u02ed\u00d5\u00b4\u00d6\u00a9\u02eda\u00f9\u00b4\u02df\u00bb\u02d2A\u02d1\u02c2\u02d0\u02ee\u00f7B\u02df\u00f6a\u00f9\u00d8 \u02edy\u00ba\u00d5\u00d7\u00aa\u02c0\u00bb\u00b4\u02c7\u00bbb\u00a9\u02e4\u00d7@\u02ebcZB\u02d0Y\u02ec\u02ed\u00a9a\u00b6\u00bb\u00bb\u02ed"... (2074 bytes)
+  repeat  check cost -engine own -seed 1 -first 727 -cases 1 -patterns 0
+
+case 754: 72.159µs in Go, 141.764µs with own, 2.0 times as long; 70576 and 137156 bytes allocated
+  pattern "(?s)\\b(?:\u5551\u52f0\u5574\u4f0c\u524c\u58b5|\u5551\u52f0\u5574\u4f0c\u524c\u58b5\u5598\u565e\u573d\u5384\u51d8\u500e\u4fd2\u521f|\u4f1f\u5100\u57b2\u5057\u51f2|\u54ef\u55ee\u598f\u5010\u4fce\u58c3|\u582e\u54ee\u581b\u52cb|\u5213\u4ed2\u5704\u4e84\u4e22\u56c2\u5298|\u51bc\u50f7\u5343"... (1702 bytes), 596 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   64, any characters, 219760 bytes in all, first "\u57da\u5437\u58c8\u5064\u5384\u51b8\u5079\u547f\u51e2\u4f1f\u514f\u581c\u54e0\u5494\u5763\u57be\u52d8\u519d\u51e2\u5086\u5086\u57b2\u5112\u5408\u4faa\u53db\u568a\u4efe\u4f0b\u4f1f\u5516\u5554a\u5824\u5580\u581b\u5345\u5816 \u5942\u5345\u536a\u4f7e\u5576\u4ed2\u4fbe\u5219\u5643\u4f72\u58b5\u581b\u5112\u5956\u5740\u5744\u4f29\u504c\u5763\u5551\u582c"... (3432 bytes)
+  repeat  check cost -engine own -seed 1 -first 754 -cases 1 -patterns 0
+
+case 241: 88.621µs in Go, 166.785µs with own, 1.9 times as long; 65 and 1347 bytes allocated
+  pattern "(?i)(a)[ab]{41}(c|\u00e9)\\pL{1,999}(c|\u00e9)", 2049 instructions
+  method  FindStringIndex, goroutines: 8
+  texts   28, hard, then a match, 14380 bytes in all, first "AAbBaABAAaBaaaAABaaAAaaaaAbABaaAAAaaAaABBAaAaaaaAAAABAaaaAAa"... (498 bytes)
+  repeat  check cost -engine own -seed 1 -first 241 -cases 1 -patterns 0
+
+case 793: 571.901µs in Go, 1.066013ms with own, 1.9 times as long; 954193 and 1296717 bytes allocated
+  pattern "(?s)[\\x{50}-\\x{54}][\\x{5A}-\\x{66}]+[\\x{4EB}-\\x{4F4}]*[\\x{1B7"... (34352 bytes), 2859 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, any characters, 402345 bytes in all, first "\u4ed5\U0001f56d\U0001f4f2\u04b23\u4e8b:e\u4f03\u0153\u00c3\U0001f41d\u04ea+\u00bc\U0001f569\u04ee\u508e\u508f*\u5155^n\U0001f381]\u043bu\u00a8\u04c96\u044a\u54e0\U0001f4ce\u00e1\u04b8\u530d\u04f0\u04fd\u0499\u5086\u00c8\u0458\U0001f5729\U0001f585\u00e7U\u4efeO!\U0001f50b\u4f02\u0105\u4fb1\u4f57\u00f6\u00ce\U0001f5aa@n"... (6309 bytes)
+  repeat  check cost -engine own -seed 1 -first 793 -cases 1 -patterns 0
+
+case 800: 395.359µs in Go, 710.774µs with own, 1.8 times as long; 640186 and 859182 bytes allocated
+  pattern "(?m)[\\x{66}-\\x{74}][\\x{435}-\\x{440}]?[\\x{6B}-\\x{71}][\\x{3E}-"... (22294 bytes), 1824 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   64, any characters, 319465 bytes in all, first "\u4fcc\U0001f4f2-\u52ff\u01c3\u04cc\u507b\U0001f59a\u04f5\U0001f3e92\u04acl\\\u4e86\u558e\u043b\u016d\u0197\U0001f4ad\U0001f42b\u0184\u5268\U0001f58f\u04b9;F>\U0001f404Q\u00d2\u0175\u0498\u00ae\u040e\U0001f39d\u4eb4k3\u53ce\U0001f5ba\u5122\u0163\u012c\U0001f489p\u048eF\u019a\U0001f32c\u4f6e\u00c1\U0001f321\u52c8\u041a\U0001f4aa\u4e10\u0119Y\u04a0"... (4904 bytes)
+  repeat  check cost -engine own -seed 1 -first 800 -cases 1 -patterns 0
+
+case 82: 138.269µs in Go, 246.741µs with own, 1.8 times as long; 191480 and 286077 bytes allocated
+  pattern "(?s)[\\x{54E7}-\\x{54F0}]?[\\x{43}-\\x{50}][\\x{1BD}-\\x{1C2}][\\x{"... (8816 bytes), 739 instructions, compiled for each search
+  method  FindStringIndex, goroutines: 1
+  texts   64, any characters, 220287 bytes in all, first "\u042d\u0483\u0135\U0001f564\u017a\u047c\u00a2\u0440@\u5150\u010d\\X\U0001f4cb\U0001f57dX\u507c\u00ee\U0001f374A\u00bd\U0001f439\u542bb\u0492\U0001f57c\U0001f44e9MC\U0001f48a\U0001f42c\U0001f5c3\u0440\u00bb3\u5510\u5590\U0001f59bU\u016c\u04d9W\u01be\u01b3TJcW\u01ba\u04d9V\u01c7\u0498P\u543b\u048a\u01bad\u04f0"... (3420 bytes)
+  repeat  check cost -engine own -seed 1 -first 82 -cases 1 -patterns 0
+
+case 757: 350.97µs in Go, 613.152µs with own, 1.7 times as long; 572262 and 762774 bytes allocated
+  pattern "[\\x{62}-\\x{63}]*[\\x{1F537}-\\x{1F544}][\\x{59}-\\x{65}]+[\\x{64}"... (20554 bytes), 1691 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, any characters, 211199 bytes in all, first "\U0001f55dW\u04a9\u55c5\u04d9H\U0001f328\u01cd26J\U0001f432\u4f5aM\U0001f415\u4eb4\u01cc\u0418\u4fff\u04fa\u0101\u522dWF\u0117a\U0001f4bd\u014e\U0001f3b8\u012f\u012c\u52ca\u0175\u0430(\U0001f376]\u5081\u5558\U0001f38c\u547cW]\u00e6i\u54ab?\u0129\u0486\U0001f3a6O\u00b4\U0001f3f0\u012a0\u0466\u0122\u4f91\U0001f495\u00fb"... (3254 bytes)
+  repeat  check cost -engine own -seed 1 -first 757 -cases 1 -patterns 0
+
+case 563: 545.48µs in Go, 947.122µs with own, 1.7 times as long; 907707 and 1246530 bytes allocated
+  pattern "(?s)[\\x{51}-\\x{60}]?[\\x{1F4A1}-\\x{1F4A4}]?[\\x{2D}-\\x{35}][\\x"... (29950 bytes), 2445 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, any characters, 295741 bytes in all, first "\u04bb,\u0430\u0157\u0127\u0192\U0001f597\U0001f36f%\U0001f3f4\u0467\u00ec\U0001f4b8\U0001f4ce\u0173\u0120\u00f2\U0001f58b\u0417\u04f8\u044d\\.\u048d\u5146\U0001f355\U0001f572\U0001f5a0[>\u51a05\u01ad\U0001f3db:\u521a\u5053\u5311\u4f33\u01a7d\U0001f328\U0001f573\u5292\u048d\u532e\u043b\u524c\U0001f335\u4f4f\U0001f48a?\u0452\U0001f476\u01b3;\u50e4\u04f4S\U0001f48b"... (4719 bytes)
+  repeat  check cost -engine own -seed 1 -first 563 -cases 1 -patterns 0

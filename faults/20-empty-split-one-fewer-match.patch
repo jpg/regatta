@@ -1,0 +1,19 @@
+# Fault: Split asks FindAllStringIndex for n-1 matches, since n pieces need n-1 separators. An empty match at the start of the text is not a separator but uses up one of them.
+# Matcher: api
+# Witness: regexp.MustCompile(`x*`).Split("abc", 2), want ["a" "bc"], got ["abc"]
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -1309,7 +1309,11 @@
+ 		return []string{""}
+ 	}
+ 
+-	matches := re.FindAllStringIndex(s, n)
++	limit := n
++	if n > 0 {
++		limit = n - 1 // n pieces have n-1 separators
++	}
++	matches := re.FindAllStringIndex(s, limit)
+ 	strings := make([]string, 0, len(matches))
+ 
+ 	beg := 0

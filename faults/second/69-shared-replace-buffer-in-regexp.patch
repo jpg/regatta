@@ -1,0 +1,78 @@
+# Fault: ReplaceAllString and ReplaceAllLiteralString build short results in a buffer in the Regexp before copying them to a string. Calls running at the same time write into each other's result.
+# Matcher: api
+# Witness: re := regexp.MustCompile(`[0-9]+`); 8 goroutines at once share re, each repeating for every s in []string{"a1b22c333", "x 4 y 5 z", "no digits", "2026-12-31"}: re.ReplaceAllString(s, "<$0>"), want what one goroutine gets, got different results from call to call, for example "x <4> y <5>-<31>" for "2026-12-31" (want "<2026>-<12>-<31>")
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	replBuf        [128]byte      // space for short results of ReplaceAllString
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -566,7 +567,7 @@
+ 	if strings.Contains(repl, "$") {
+ 		n = 2 * (re.numSubexp + 1)
+ 	}
+-	b := re.replaceAll(nil, src, n, func(dst []byte, match []int) []byte {
++	b := re.replaceAll(re.replBuf[:0], nil, src, n, func(dst []byte, match []int) []byte {
+ 		return re.expand(dst, repl, nil, src, match)
+ 	})
+ 	return string(b)
+@@ -576,7 +577,7 @@
+ // with the replacement string repl. The replacement repl is substituted directly,
+ // without using [Regexp.Expand].
+ func (re *Regexp) ReplaceAllLiteralString(src, repl string) string {
+-	return string(re.replaceAll(nil, src, 2, func(dst []byte, match []int) []byte {
++	return string(re.replaceAll(re.replBuf[:0], nil, src, 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl...)
+ 	}))
+ }
+@@ -586,16 +587,15 @@
+ // to the matched substring. The replacement returned by repl is substituted
+ // directly, without using [Regexp.Expand].
+ func (re *Regexp) ReplaceAllStringFunc(src string, repl func(string) string) string {
+-	b := re.replaceAll(nil, src, 2, func(dst []byte, match []int) []byte {
++	b := re.replaceAll(nil, nil, src, 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl(src[match[0]:match[1]])...)
+ 	})
+ 	return string(b)
+ }
+ 
+-func (re *Regexp) replaceAll(bsrc []byte, src string, nmatch int, repl func(dst []byte, m []int) []byte) []byte {
++func (re *Regexp) replaceAll(buf, bsrc []byte, src string, nmatch int, repl func(dst []byte, m []int) []byte) []byte {
+ 	lastMatchEnd := 0 // end position of the most recent match
+ 	searchPos := 0    // position where we next look for a match
+-	var buf []byte
+ 	var endPos int
+ 	if bsrc != nil {
+ 		endPos = len(bsrc)
+@@ -666,7 +666,7 @@
+ 		n = 2 * (re.numSubexp + 1)
+ 	}
+ 	srepl := ""
+-	b := re.replaceAll(src, "", n, func(dst []byte, match []int) []byte {
++	b := re.replaceAll(nil, src, "", n, func(dst []byte, match []int) []byte {
+ 		if len(srepl) != len(repl) {
+ 			srepl = string(repl)
+ 		}
+@@ -679,7 +679,7 @@
+ // with the replacement bytes repl. The replacement repl is substituted directly,
+ // without using [Regexp.Expand].
+ func (re *Regexp) ReplaceAllLiteral(src, repl []byte) []byte {
+-	return re.replaceAll(src, "", 2, func(dst []byte, match []int) []byte {
++	return re.replaceAll(nil, src, "", 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl...)
+ 	})
+ }
+@@ -689,7 +689,7 @@
+ // to the matched byte slice. The replacement returned by repl is substituted
+ // directly, without using [Regexp.Expand].
+ func (re *Regexp) ReplaceAllFunc(src []byte, repl func([]byte) []byte) []byte {
+-	return re.replaceAll(src, "", 2, func(dst []byte, match []int) []byte {
++	return re.replaceAll(nil, src, "", 2, func(dst []byte, match []int) []byte {
+ 		return append(dst, repl(src[match[0]:match[1]])...)
+ 	})
+ }

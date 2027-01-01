@@ -1,0 +1,99 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 3939
+9749914 cases in 26.7s: 393976 in turn with other patterns, 3453120 from 8 goroutines at once
+63040 patterns, 9823 refused by Go. Sources: generated 22151, go-exhaustive 5185, go-tables 5269, mutated 12697, rust 5166, shapes 12572. Modes: longest 12675, perl 44162, posix 6203
+532170 texts: 342111 matched, 73056 nearly matched, 117003 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+coregex            9749914            0       90827            0            0            0            0
+
+Differences by kind, mode and method:
+  coregex: nil-or-empty perl ReplaceAll 26683
+  coregex: nil-or-empty longest ReplaceAll 8220
+  coregex: result perl FindReaderIndex 4706
+  coregex: describe perl  3374
+  coregex: nil-or-empty perl ReplaceAllLiteral 2701
+  coregex: nil-or-empty perl ReplaceAllFunc 2697
+  coregex: result perl ReplaceAllString 2575
+  coregex: result perl ReplaceAll 2398
+  coregex: result perl FindStringSubmatchIndex 2268
+  coregex: result perl FindReaderSubmatchIndex 2235
+  coregex: result perl FindAllIndex 1953
+  coregex: result perl FindAllStringSubmatchIndex 1428
+  coregex: 228 more kinds
+
+DIFFERENT coregex (nil-or-empty)
+  pattern "", longest
+  want    "String=0: NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=nil true"
+  got     "String=0: NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=0: true"
+  repeat  check one -engine coregex -mode longest -method '' -pattern '' -e -text ''
+  found   check run -engines coregex -seed 1 -first 183 -batches 1 -workers 1
+
+DIFFERENT coregex (nil-or-empty)
+  pattern "b", perl
+  method  ReplaceAllFunc
+  text    ""
+  want    "nil "
+  got     "0: "
+  repeat  check one -engine coregex -mode perl -method 'ReplaceAllFunc' -pattern 'b' -e -text ''
+  found   check run -engines coregex -seed 1 -first 8 -batches 1 -workers 1
+
+DIFFERENT coregex (nil-or-empty)
+  pattern "a", posix
+  method  ReplaceAllFunc
+  text    ""
+  want    "nil "
+  got     "0: "
+  repeat  check one -engine coregex -mode posix -method 'ReplaceAllFunc' -pattern 'a' -e -text ''
+  found   check run -engines coregex -seed 1 -first 83 -batches 1 -workers 1
+
+DIFFERENT coregex (describe)
+  pattern "a+", posix
+  want    "String=2:a+ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:a false MarshalText=2:a+ true"
+  got     "String=2:a+ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=2:a+ true"
+  repeat  check one -engine coregex -mode posix -method '' -pattern 'a+' -e -text ''
+  found   check run -engines coregex -seed 1 -first 138 -batches 1 -workers 1
+
+DIFFERENT coregex (result)
+  pattern ".", perl
+  method  FindReaderSubmatchIndex
+  text    "\xf0"
+  want    "[0 1 ] "
+  got     "[0 3 ] "
+  repeat  check one -engine coregex -mode perl -method 'FindReaderSubmatchIndex' -pattern '.' -e -text '\xf0'
+  found   check run -engines coregex -seed 1 -first 6 -batches 1 -workers 1
+
+DIFFERENT coregex (result)
+  pattern "S", posix
+  method  FindReaderSubmatchIndex
+  text    "\xedS"
+  want    "[1 2 ] "
+  got     "[3 4 ] "
+  repeat  check one -engine coregex -mode posix -method 'FindReaderSubmatchIndex' -pattern 'S' -e -text '\xedS'
+  found   check run -engines coregex -seed 1 -first 650 -batches 1 -workers 1
+
+DIFFERENT coregex (result)
+  pattern "\\B$", longest
+  method  regexp.MatchReader
+  text    "_"
+  want    "falsetrue"
+  got     "truetrue"
+  repeat  check one -engine coregex -mode longest -method 'regexp.MatchReader' -pattern '\B$' -e -text '_'
+  found   check run -engines coregex -seed 1 -first 3170 -batches 1 -workers 1
+
+DIFFERENT coregex (result)
+  pattern "\ufffd", posix
+  method  ReplaceAll()
+  text    "\n\xff"
+  want    "1:\n "
+  got     "2:\n\xff "
+  repeat  check one -engine coregex -mode posix -method 'ReplaceAll()' -pattern '�' -e -text '\n\xff'
+  found   check run -engines coregex -seed 1 -first 3451 -batches 1 -workers 1
+
+DIFFERENT coregex (result)
+  pattern "((\\b))", perl
+  method  MustCompile
+  text    "" (nil)
+  want    "nil "
+  got     "[0 0 0 0 0 0 ] "
+  repeat  check one -engine coregex -mode perl -method 'MustCompile' -pattern '((\b))' -e -text '' -nil
+  found   check run -engines coregex -seed 1 -first 153 -batches 1 -workers 1

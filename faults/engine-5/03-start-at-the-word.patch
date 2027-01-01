@@ -1,0 +1,12 @@
+# Fault: a match is taken to start at most eight bytes before the word.
+--- a/need.go
++++ b/need.go
+@@ -137,7 +137,7 @@
+ 	if p < 0 {
+ 		return -1, -1
+ 	}
+-	for start = p; start > i && n.reads[min(s[start-1], utf8.RuneSelf)]; {
++	for start = p; start > i+1 && start > p-8 && n.reads[min(s[start-1], utf8.RuneSelf)]; {
+ 		start--
+ 	}
+ 	return start, p

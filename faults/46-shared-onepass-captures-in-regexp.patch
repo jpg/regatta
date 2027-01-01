@@ -1,0 +1,37 @@
+# Fault: The one-pass matcher records captures in a slice that belongs to the Regexp instead of to its pooled machine, so searches running at the same time overwrite each other.
+# Matcher: onepass
+# Witness: re := regexp.MustCompile(`^(\w+) (\w+)$`); 8 goroutines at once share re, each repeating for every s in []string{"a bcdefgh", "abcdefgh i", "abcd efgh", "ab cd"}: re.FindStringSubmatchIndex(s), want what one goroutine gets, got different results from call to call, for example [0 9 0 4 5 9] for "a bcdefgh" (want [0 9 0 1 2 9])
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	onepassCap     []int          // capture registers for the one-pass matcher
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -198,6 +199,7 @@
+ 		regexp.maxBitStateLen = maxBitStateLen(prog)
+ 	} else {
+ 		regexp.prefix, regexp.prefixComplete, regexp.prefixEnd = onePassPrefix(prog)
++		regexp.onepassCap = make([]int, matchcap)
+ 	}
+ 	if regexp.prefix != "" {
+ 		// TODO(rsc): Remove this allocation by adding
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -401,11 +401,7 @@
+ 	}
+ 
+ 	m := newOnePassMachine()
+-	if cap(m.matchcap) < ncap {
+-		m.matchcap = make([]int, ncap)
+-	} else {
+-		m.matchcap = m.matchcap[:ncap]
+-	}
++	m.matchcap = re.onepassCap[:ncap]
+ 
+ 	matched := false
+ 	for i := range m.matchcap {

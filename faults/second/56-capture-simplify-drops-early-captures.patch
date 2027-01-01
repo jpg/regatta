@@ -1,0 +1,44 @@
+# Fault: When x{n} is expanded, the groups are left out of every copy but the last, since a later copy overwrites them. A later copy that takes another branch does not set the group, so the earlier value is lost.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?:(a)|b){2}`).FindStringSubmatchIndex("ab"), want [0 2 0 1], got [0 2 -1 -1]
+# Go tests: fail
+--- a/hooked/regexp/syntax/simplify.go
++++ b/hooked/regexp/syntax/simplify.go
+@@ -86,9 +86,11 @@
+ 		if re.Min > 0 {
+ 			prefix = &Regexp{Op: OpConcat}
+ 			prefix.Sub = prefix.Sub0[:0]
+-			for i := 0; i < re.Min; i++ {
+-				prefix.Sub = append(prefix.Sub, sub)
++			for i := 0; i < re.Min-1; i++ {
++				// The last copy sets the groups.
++				prefix.Sub = append(prefix.Sub, withoutCaptures(sub))
+ 			}
++			prefix.Sub = append(prefix.Sub, sub)
+ 		}
+ 
+ 		// Build and attach suffix: (x(x(x)?)?)?
+@@ -116,6 +118,23 @@
+ 	return re
+ }
+ 
++// withoutCaptures returns re with its capturing groups replaced by their contents.
++func withoutCaptures(re *Regexp) *Regexp {
++	if re.MaxCap() == 0 {
++		return re
++	}
++	if re.Op == OpCapture {
++		return withoutCaptures(re.Sub[0])
++	}
++	nre := new(Regexp)
++	*nre = *re
++	nre.Sub = make([]*Regexp, len(re.Sub))
++	for i, sub := range re.Sub {
++		nre.Sub[i] = withoutCaptures(sub)
++	}
++	return nre
++}
++
+ // simplify1 implements Simplify for the unary OpStar,
+ // OpPlus, and OpQuest operators. It returns the simple regexp
+ // equivalent to

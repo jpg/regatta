@@ -1,0 +1,12 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 33, batches 0 to 152
+57719 cases in 61.1s: 15219 in turn with other patterns, 12072 from 8 goroutines at once
+2448 patterns, 219 refused by Go. Sources: many states 2448. Modes: longest 463, perl 1734, posix 251
+6687 texts: 4311 matched, 1220 nearly matched, 1156 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+dfa-full             57719            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up then skipped DFA not used  cache reset     no start
+dfa-full               64900          20969        10552            0        29833         6806            0
+
+no differences

@@ -1,0 +1,83 @@
+go1.27.5 darwin/arm64, own against Go 1.27.5, seed 1, 518 cases
+
+| Searches | Cases | Half take at most | 9 in 10 | 99 in 100 | Most | Faster than Go | More than it may be |
+|---|---|---|---|---|---|---|---|
+| of a new pattern | 129 | 1.02 | 1.25 | 1.78 | 2.41 | 27% | 0 |
+| of one in use | 204 | 0.76 | 1.02 | 1.30 | 1.57 | 76% | 0 |
+| of one in use, from 8 goroutines | 125 | 0.15 | 1.03 | 1.44 | 1.57 | 83% | 0 |
+| of 60 in turn, from 8 goroutines | 60 | 1.38 | 3.04 | 11.44 | 11.44 | 28% | 8 |
+
+In times as long as Go.
+Memory kept for the patterns used in turn: 13.3 MB, and 0.0 in Go
+
+HIGH case 36: 2.819µs in Go, 32.236µs with own, 11.4 times as long; 0 and 0 bytes allocated
+  pattern "^(?:(?:[ab]c?){0,29}c){34}(c|\u00e9)", 3984 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 14928 bytes in all, first "\u00e8\u00ea\u00eab\u00e8ccab\u00ea\u00e9b\u00e9\u00eac_ccbb\u00e9\u00e9\u00ea\u00e8dc\u00ea\u00eab`\u00e8ac\u00e9\u00ea dc\u00e9c\u00eabbd\u00e8c\nacabb\u00eab\u00e8\u00e8`\u00ea\u00e8a"... (3758 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 0: 1.18µs in Go, 11.43µs with own, 9.7 times as long; 0 and 0 bytes allocated
+  pattern "(?i)^(?:[ab]{1,76}?$){13}b", 1980 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 12000 bytes in all, first "b _BAb\na@_@CaAAaCAB\n b\naC_`bBa@BB \nB\ncbCA@A`A`aaaCA BaCBaAB\n"... (3000 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 53: 1.93µs in Go, 17.097µs with own, 8.9 times as long; 0 and 0 bytes allocated
+  pattern "^(?:(?:a|ab){38}c){9}\\n(a|b){255}$", 2147 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 12000 bytes in all, first "bbabbaaa cab_\naaba_\n`_b_cbabaaaaa_\nb\ncaacac`bbacc `a`cb \ncaa"... (3000 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 56: 81.388µs in Go, 283.361µs with own, 3.5 times as long; 0 and 0 bytes allocated
+  pattern "(?i)[\\x{64}-\\x{65}][\\x{5415}-\\x{541A}][\\x{1F544}-\\x{1F550}]["... (30345 bytes), 2516 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 26702 bytes in all, first "\u0163\u00ef\u0257\u55b4\u0461\u00ddt\u1c86\u50fa\U0001f468\u50c8T\u00e1\u0268\U0001f473q\u5059\U0001f35b*\u0452\u045br\U0001f53b*\u54a7\u0221\u4fc6\u2129g\u0180\u039d\u0254\u0420\u0156u\u04ce?\u0242:\U0001f43d\u04bf\u04ce\U0001f4e7@\u0401\u0284\u0269\u4e55\u00d0\u0448\u0430\u0253\u0263\u01b9lb\u1c85\u1c87\u1e9d\u00c0"... (6653 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 5: 74.931µs in Go, 258.236µs with own, 3.4 times as long; 0 and 0 bytes allocated
+  pattern "(?i)[\\x{1C0}-\\x{1C8}][\\x{21}-\\x{25}][\\x{5045}-\\x{5051}][\\x{4"... (26828 bytes), 2222 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 26399 bytes in all, first "\u03bb\u01dd\U0001f49e\U0001f4a2\U0001f50d\u523d\u0401\u0257\u00a2\u01f7\U0001f4b0\u0430\u1c81@\u0433\u0104\U0001f3ec\u0410\u017e\u212a\u5028\u5026\u00bf\u00dc\u0441\u01b7\u0262\u5267z\u212a\u00c2\u00ff\u00d8\u039c\u0177\u5344\U0001f419\u0261\u0268\ua7dc\U0001f35f\u212a\u01c2iT\u017fJ\u016co\u0178\U0001f390\u0401\u013a\U0001f3e9\u212a\u0434#\u00e0\U0001f3de\u5367"... (6601 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 11: 11.666µs in Go, 36.444µs with own, 3.1 times as long; 0 and 0 bytes allocated
+  pattern "(?m)[\\x{5449}-\\x{5449}]+[\\x{1F3FC}-\\x{1F3FD}][\\x{445}-\\x{453"... (6565 bytes), 545 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 28387 bytes in all, first "\U0001f396\u045d\u0150H\U0001f497n\u00e6&\"\u019d\U0001f3c5\u01334\U0001f46d\u52f1\u045b\u4ea4\u0413;\U0001f5be\u0419\u0404\u52ec\u01b3\U0001f3d8\u014b\u04ec\U0001f3b8E\u041f\u0406\U0001f489\u538dM\U0001f4df\u01a9F\U0001f5b1n\u00c4\u00d4\u0424\u0194\u04cfM,0\u01c5\U0001f43c\u04dc\u017b\U0001f35a\U0001f526\u011e\u044eg\u0104\u019b\u0177\u500f"... (7048 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 4: 12.375µs in Go, 37.639µs with own, 3.0 times as long; 0 and 0 bytes allocated
+  pattern "a(?:(?:ab?){21,}(c|\u00e9)){47}(c|\u00e9)", 3155 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 16508 bytes in all, first "\u00ea\u00e8db\u00e8bd\u00e9\u00ea\u00ea\u00ea\u00ea\n\u00e9\n\u00eab\u00e9 cc\u00eaab\u00e8\u00e9\u00e9\u00e9c\u00e8ccbdda\u00e8_d\u00eac\u00eabc\u00e9d\u00e9dd_\u00e8\u00ea \nbbda\u00e9\u00e8"... (4169 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+HIGH case 41: 86.625µs in Go, 260.819µs with own, 3.0 times as long; 0 and 0 bytes allocated
+  pattern "(?i)[\\x{C2}-\\x{CF}][\\x{14A}-\\x{153}][\\x{41C}-\\x{428}]+[\\x{1F"... (24303 bytes), 2010 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 27080 bytes in all, first "\U0001f459\u547a\u1c83\u0489B\u01cf\u013f\U0001f59dv\u043f\u0488\u04e4B\u012b\U0001f44e\u0434\u047c\U0001f309\u0258\u04e0\u0220\u04a7^\U0001f42e\u04f8\u1c85\U0001f5b9\u00d5M\U0001f50c\u040aN\u0112V\u1c86\u028bX\u04f8\u0435\u04bc@\u4fc7\u0263\U0001f50e\u0458\u212b\u0289\u4f39\u4ef5\u043f\U0001f337.\u212b\u1c82\u212a-\u041d\u0178\u00c5\u1c87"... (6721 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+case 50: 7.014µs in Go, 20.639µs with own, 2.9 times as long; 0 and 0 bytes allocated
+  pattern "(?i)[\\x{5291}-\\x{5291}][\\x{4E1A}-\\x{4E1D}][\\x{5260}-\\x{5260}"... (2123 bytes), 175 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 27225 bytes in all, first "t\u00f6\u017e\u0253\u017e\u00e8\u04bf8\u515b\U0001f412-\u4f6e\u0100sX\u00d3l\u04c0\u0424w\U0001f32c\u04ff\u4f5f\u017f\u0257\u00ee+\u04c6\u00f5H\u0447\u00bb\u00fe\u01f5\u00d0\u53ca\ua7dc\u017e\u00f1\u0180G\u00c9\u54b5\u00ab\u534d\u0271\u5342\u04cc-a\u55ddM+\u51c8f\u0244\u521d\U0001f34c\u00f5\u212a"... (6796 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+case 49: 7.819µs in Go, 22.764µs with own, 2.9 times as long; 0 and 0 bytes allocated
+  pattern "(a)\\pL{1,256}c", 517 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 21013 bytes in all, first "\u00d5\u02e0\n\u02c2\u02e4\u00bfA\u00d6Z\u00c1c\u02c2\u02df {\u00bb\u00aaB{\u02c0\u00b5\u02e4\u02c1b\u02e5\u00d8\u02d2\u00f5\u02ed\u00b9\u02c5@\u00ba\u00b5\u02ed\u02c7\u00b5\u02e0\u02ef\u00b9@\u00b4\u02eb@\u00d7\u02ee\u02ee A\u02ec\u00b4\u02c6 b\u00aa\u02df\u02ec\u02d2\u02d2\u02d0"... (5210 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+case 19: 17.166µs in Go, 47.847µs with own, 2.8 times as long; 0 and 0 bytes allocated
+  pattern "(?m)(a|b)*(?:\u03bf\u03b2\u03c7|\u03c6\u03c9\u03be\u03c9|\u03be\u03c6|\u03ba\u03b1\u03ba|\u03ba\u03b1\u03ba\u03c3\u03c2|\u03bf\u03b2\u03c7\u03bf\u03bc\u03b4\u03c6\u03c9\u03b6|\u03c4\u03c8\u03b5\u03ba|\u03bd\u03bf\u03b7\u03c5|\u03b8\u03ba\u03be|\u03c6"... (1232 bytes), 656 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 23788 bytes in all, first "\u03ba\u03b5\u03b2\u03c2\u03bc\u03bd\u03bd\u03c6\u03b3\u03be\u03c4\u03bd\u03b3\u03bd\u03b6\u03bf\u03be\u03c7\u03bc\u03b8\u03b8b\u03c9\u03b4\u03bb\u03b4\u03bd\u03bb\u03c7\u03b9\u03bd\u03b1\u03be\u03b8\u03c8\u03ba\u03b4\u03c4\u03b3\u03be\u03ba\u03c7\u03c9\u03bb\u03bb\u03b2\u03b7\u03c4\u03c6\u03b8\u03bc\u03ba\u03b2\u03c7\u03b1\u03b5\u03c9\u03c2\u03b7\u03c6"... (5948 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60
+
+case 38: 9.083µs in Go, 25.166µs with own, 2.8 times as long; 0 and 0 bytes allocated
+  pattern "(bcaccbbbacdbd|dcbca|dcbcadddbdadb|aaadadddbbdc|dcbcadddbdad"... (1044 bytes), 996 instructions, used in turn with 59 others
+  method  MatchString, goroutines: 8
+  texts   4, any characters, 12000 bytes in all, first "baabbbbcadbcacbdbbabbdaaaaacdaacadabdabccabbbbbcaacaabdacddd"... (3000 bytes)
+  repeat  check cost -engine own -seed 1 -cases 1 -patterns 60

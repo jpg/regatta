@@ -1,0 +1,12 @@
+# Fault: the place where a search began passes for the start of the text.
+--- a/dfapos.go
++++ b/dfapos.go
+@@ -141,7 +141,7 @@
+ 	for st != dead {
+ 		class, width := uint32(0), 1
+ 		if i == pos {
+-			class = uint32(len(d.classes.rep)) + contextBefore(s, i)
++			class = uint32(len(d.classes.rep)) + textStart
+ 		} else if c := s[i-1]; c < utf8.RuneSelf {
+ 			class = uint32(ascii[c])
+ 		} else {

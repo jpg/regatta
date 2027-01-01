@@ -1,0 +1,21 @@
+--- a/dfaclass.go
++++ b/dfaclass.go
+@@ -88,16 +88,9 @@
+ 		}
+ 	}
+ 
+-	// Splitting leaves unused numbers. Number the classes again.
+-	c.moved = slices.Grow(c.moved[:0], int(n))[:n]
+-	clear(c.moved)
+-	c.rep = c.rep[:0]
++	c.rep = slices.Grow(c.rep[:0], int(n))[:n]
+ 	for i, k := range c.class {
+-		if c.moved[k] == 0 {
+-			c.rep = append(c.rep, c.lo[i])
+-			c.moved[k] = uint32(len(c.rep))
+-		}
+-		c.class[i] = c.moved[k] - 1
++		c.rep[k] = c.lo[i]
+ 	}
+ 	i := 0
+ 	for r := range rune(utf8.RuneSelf) {

@@ -1,0 +1,12 @@
+# Fault: a word that ends with the text is missed.
+--- a/word.go
++++ b/word.go
+@@ -49,7 +49,7 @@
+ 		}
+ 		k += j
+ 		at := k - rare
+-		if len(s)-at < len(word) {
++		if len(s)-at <= len(word) {
+ 			return -1
+ 		}
+ 		if string(s[at:at+len(word)]) == word {

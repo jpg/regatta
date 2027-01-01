@@ -1,0 +1,11 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -377,7 +377,7 @@
+ 		return 0
+ 	}
+ 	// The slices and the index may hold twice what is used.
+-	used := d.used + 2*4*(int(d.stride)+len(threads)+8)
++	used := d.used + 2*(int(d.stride)+len(threads)+8)
+ 	if more := d.base + used - d.size; more > 0 {
+ 		if used > d.limit || !d.worker.reserve(more) {
+ 			return 0

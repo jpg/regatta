@@ -1,0 +1,117 @@
+# Fault: Finds the end of a match from its last byte, then looks back for the start. An alternative that starts earlier and ends later is lost.
+# Matcher: nfa
+# Witness: MustCompile(`.abb|b`).FindStringIndex("zabb") with the NFA forced, want [0 4], got [2 3]
+# Source: the same reasoning as Rust regex before 1.13.1, see rust-lang/regex pull 1364. Written new for this copy, not copied
+--- a/hooked/regexp/exec.go	2026-12-31 13:17:37
++++ b/hooked/regexp/exec.go	2026-12-31 13:17:37
+@@ -5,8 +5,10 @@
+ package regexp
+ 
+ import (
++	"bytes"
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
+ 	"io"
++	"strings"
+ 	"sync"
+ )
+ 
+@@ -545,6 +547,41 @@
+ 
+ // runNFA is the rest of Go's find.
+ func (re *Regexp) runNFA(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int { // hook
++	if r == nil && re.suffix >= 0 {
++		// Jump to the end of the first match, and look back for its start.
++		if pos = re.startBeforeSuffix(b, s, pos); pos < 0 {
++			return nil
++		}
++	}
++	return re.search(r, b, s, pos, ncap, dstCap)
++}
++
++// startBeforeSuffix returns the start of the match that ends first, or -1.
++func (re *Regexp) startBeforeSuffix(b []byte, s string, pos int) int {
++	for end := pos; ; {
++		var k int
++		if b != nil {
++			k = bytes.IndexByte(b[end:], byte(re.suffix))
++		} else {
++			k = strings.IndexByte(s[end:], byte(re.suffix))
++		}
++		if k < 0 {
++			return -1
++		}
++		end += k + 1
++		var m []int
++		if b != nil {
++			m = re.search(nil, b[:end], "", pos, 2, nil)
++		} else {
++			m = re.search(nil, nil, s[:end], pos, 2, nil)
++		}
++		if m != nil {
++			return m[0]
++		}
++	}
++}
++
++func (re *Regexp) search(r io.RuneReader, b []byte, s string, pos int, ncap int, dstCap []int) []int {
+ 	m := re.get()
+ 	i, _ := m.inputs.init(r, b, s)
+ 
+--- a/hooked/regexp/regexp.go	2026-12-31 13:17:37
++++ b/hooked/regexp/regexp.go	2026-12-31 13:17:37
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	suffix         int            // byte that ends every match, or -1
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -192,6 +193,7 @@
+ 		longest:     longest,
+ 		matchcap:    matchcap,
+ 		minInputLen: minInputLen(re),
++		suffix:      suffixByte(re, prog),
+ 	}
+ 	if regexp.onepass == nil {
+ 		regexp.prefix, regexp.prefixComplete = prog.Prefix()
+@@ -264,6 +266,39 @@
+ 	m.p = nil
+ 	m.inputs.clear()
+ 	matchPool[re.mpool].Put(m)
++}
++
++// suffixByte returns the byte that ends every match, or -1 if there is none
++// or the program looks at the text around a match.
++func suffixByte(re *syntax.Regexp, prog *syntax.Prog) int {
++	for _, i := range prog.Inst {
++		if i.Op == syntax.InstEmptyWidth {
++			return -1
++		}
++	}
++	return lastByte(re)
++}
++
++func lastByte(re *syntax.Regexp) int {
++	switch re.Op {
++	case syntax.OpLiteral:
++		if r := re.Rune[len(re.Rune)-1]; re.Flags&syntax.FoldCase == 0 && r < utf8.RuneSelf {
++			return int(r)
++		}
++	case syntax.OpCapture, syntax.OpPlus:
++		return lastByte(re.Sub[0])
++	case syntax.OpConcat:
++		return lastByte(re.Sub[len(re.Sub)-1])
++	case syntax.OpAlternate:
++		c := lastByte(re.Sub[0])
++		for _, sub := range re.Sub[1:] {
++			if lastByte(sub) != c {
++				return -1
++			}
++		}
++		return c
++	}
++	return -1
+ }
+ 
+ // minInputLen walks the regexp to find the minimum length of any matchable input.

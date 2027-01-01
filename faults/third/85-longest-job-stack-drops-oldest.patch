@@ -1,0 +1,26 @@
+# Fault: In leftmost-longest mode the backtracker keeps at most 2048 jobs and drops the oldest ones, since they are the least preferred. Preference does not count in this mode, and one of them may lead to the longest match.
+# Matcher: backtrack
+# Witness: regexp.MustCompilePOSIX(`a*|[ab]*`).FindStringIndex(strings.Repeat("a", 3000) + "b"), want [0 3001], got [0 3000]
+# Needs: more than 2048 open choices in one attempt, so a repeat over at least 2 KB of text
+# Go tests: pass
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -31,6 +31,7 @@
+ 	visitedBits        = 32
+ 	maxBacktrackProg   = 500        // len(prog.Inst) <= max
+ 	maxBacktrackVector = 256 * 1024 // bit vector size <= max (bits)
++	maxJobs            = 2048       // job stack size <= max, for leftmost-longest
+ )
+ 
+ // bitState holds state for the backtracker.
+@@ -130,6 +131,10 @@
+ 	// Only check shouldVisit when arg is false.
+ 	// When arg is true, we are continuing a previous visit.
+ 	if re.prog.Inst[pc].Op != syntax.InstFail && (arg || b.shouldVisit(pc, pos)) {
++		if re.longest && len(b.jobs) >= maxJobs {
++			// Drop the oldest jobs, which have the lowest priority.
++			b.jobs = b.jobs[:copy(b.jobs, b.jobs[maxJobs/4:])]
++		}
+ 		b.jobs = append(b.jobs, job{pc: pc, arg: arg, pos: pos})
+ 	}
+ }

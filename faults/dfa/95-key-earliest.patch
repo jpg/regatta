@@ -1,0 +1,38 @@
+# Fault: when only a yes or no is wanted, the state after a match drops its threads. The transition to it is cached, and later searches that need the end of the match use it and stop too early.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile("[ab]+c*")
+#	re.MatchString("xabb")
+#	re.FindStringIndex("xabb") // right: [1 4], wrong: [1 2]
+# Needs: MatchString or Match before a Find call with the same Regexp, on a transition not cached before
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -54,6 +54,7 @@
+ 	prog    *syntax.Prog
+ 	forward bool           // unanchored leftmost-first if true, anchored leftmost-longest otherwise
+ 	cond    syntax.EmptyOp // empty-width conditions required at start of match
++	first   bool           // the search stops at the first match, wherever it ends
+ }
+ 
+ type dfaProg struct {
+@@ -262,6 +263,10 @@
+ 	if d.forward && (f&dfaMatch != 0 || st.flags&dfaMatchSeen != 0) {
+ 		f |= dfaMatchSeen
+ 	}
++	if d.first && f&dfaMatch != 0 {
++		// The search ends here, so no thread is worth a state.
++		c.kernel = c.kernel[:0]
++	}
+ 	if len(c.kernel) == 0 {
+ 		if d.forward && f&dfaMatchSeen == 0 && d.cond&syntax.EmptyBeginText == 0 {
+ 			f |= dfaIdle
+@@ -486,7 +491,7 @@
+ 		re.hook.or().Skipped.Add(1) // hook
+ 		return -1, -1, false
+ 	}
+-	fwd := dfa{prog: re.prog, forward: true, cond: re.cond}
++	fwd := dfa{prog: re.prog, forward: true, cond: re.cond, first: earliest}
+ 	rev := dfa{prog: p.rev}
+ 	m := p.get(re.prog)
+ 	m.fwd.hook, m.rev.hook = re.hook, re.hook // hook

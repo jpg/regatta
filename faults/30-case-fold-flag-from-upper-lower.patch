@@ -1,0 +1,15 @@
+# Fault: The compiler drops the case-insensitive flag from a letter whose upper and lower case are the same. U+00DF has no simple upper case but still folds to U+1E9E.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?i)ß`).FindStringIndex("\u1e9e"), want [0 3], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/compile.go
++++ b/hooked/regexp/syntax/compile.go
+@@ -275,7 +275,7 @@
+ 	i := &c.p.Inst[f.i]
+ 	i.Rune = r
+ 	flags &= FoldCase // only relevant flag is FoldCase
+-	if len(r) != 1 || unicode.SimpleFold(r[0]) == r[0] {
++	if len(r) != 1 || unicode.ToUpper(r[0]) == unicode.ToLower(r[0]) {
+ 		// and sometimes not even that
+ 		flags &^= FoldCase
+ 	}

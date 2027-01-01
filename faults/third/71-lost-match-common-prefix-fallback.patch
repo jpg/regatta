@@ -1,0 +1,40 @@
+# Fault: After 1024 failed candidates the backtracker gives up the prefix search and looks for the first byte only. It starts that search one byte after pos, although the loop has already moved pos on, so every candidate next to a failed one is passed over.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`a[bc]`).FindStringIndex(strings.Repeat("a", 2001) + "b"), want [2000 2002], got []
+# Needs: more than 1024 places in one search where the literal prefix is found and the match fails, so at least 1 KB of text
+# Go tests: pass
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -15,7 +15,9 @@
+ package regexp
+ 
+ import (
++	"bytes"
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
++	"strings"
+ 	"sync"
+ )
+ 
+@@ -335,8 +337,21 @@
+ 		// but we are not clearing visited between calls to TrySearch,
+ 		// so no work is duplicated and it ends up still being linear.
+ 		width := -1
++		tries := 0 // candidates found by the prefix search
+ 		for ; pos <= end && width != 0; pos += width {
+-			if len(re.prefix) > 0 {
++			if tries++; tries > 1024 && len(re.prefix) > 0 && pos < end {
++				// The prefix is too common to be worth a full search.
++				var k int
++				if ib != nil {
++					k = bytes.IndexByte(ib[pos+1:], re.prefix[0])
++				} else {
++					k = strings.IndexByte(is[pos+1:], re.prefix[0])
++				}
++				if k < 0 {
++					break
++				}
++				pos += 1 + k
++			} else if len(re.prefix) > 0 {
+ 				// Match requires literal prefix; fast search for it.
+ 				advance := i.index(re, pos)
+ 				if advance < 0 {

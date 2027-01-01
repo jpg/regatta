@@ -1,0 +1,23 @@
+--- a/dfaclass.go
++++ b/dfaclass.go
+@@ -34,7 +34,7 @@
+ 
+ type recentClass struct {
+ 	r     rune
+-	class uint32
++	class uint8
+ }
+ 
+ // init sets c to the classes of p, reusing c's memory.
+@@ -160,9 +160,9 @@
+ 	}
+ 	e := &c.recent[uint(r)%256]
+ 	if e.r != r {
+-		*e = recentClass{r, c.find(r)}
++		*e = recentClass{r, uint8(c.find(r))}
+ 	}
+-	return e.class
++	return uint32(e.class)
+ }
+ 
+ // find returns the class of r, which is not ASCII.

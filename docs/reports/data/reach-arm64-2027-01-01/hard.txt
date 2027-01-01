@@ -1,0 +1,23 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 1879
+26418065 cases in 16.8s: 935960 in turn with other patterns, 8753840 from 8 goroutines at once
+30096 patterns, 5907 refused by Go, 0 left out for its known fault. Sources: att 6711, go-tables 3000, icu 1980, old failures 27, pcre2 9906, perl 3789, python 909, rust 3774. Modes: longest 10032, perl 10032, posix 10032
+365299 texts: 216157 matched, 26764 nearly matched, 122378 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                5283613            0           0            0            0            0            0
+own-all            5283613            0           0            0            0            0            0
+own-pause          5283613            0           0            0            0            0            0
+own-tiny           5283613            0           0            0            0            0            0
+own-evict          5283613            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   978725          61915            2       284410      9313914            8         2953
+own-all              4249130         578420          257          104      6931485          380        86313
+own-pause            4003021         578211          146         2373      6239177          257        79881
+own-tiny             4249375         578421            6          109      6931485       822095        86792
+own-evict            4230210         567854         5160        24687      6931485        12211       106561
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: own. Different: own-all, own-pause, own-tiny, own-evict.
+
+no differences

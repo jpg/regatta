@@ -1,0 +1,23 @@
+--- a/dfamem.go
++++ b/dfamem.go
+@@ -89,6 +89,8 @@
+ 	dfas map[*syntax.Prog]*dfa
+ 	last *dfa           // the one used last
+ 	cold map[uint64]int // bytes read for patterns without a DFA, by their hash
++
++	match []int // the last match, so that there is no need to allocate one
+ 
+ 	// Used by all its DFAs to make a state, so as large as the largest program.
+ 	set, after threadSet
+--- a/regexp.go
++++ b/regexp.go
+@@ -792,7 +792,8 @@
+ 			if w == nil {
+ 				matches = re.find(nil, b, s, pos, ncap, matches[:0])
+ 			} else {
+-				matches = re.findNext(w, b, s, pos, ncap, matches[:0], near)
++				w.match = re.findNext(w, b, s, pos, ncap, w.match[:0], near)
++				matches = w.match
+ 			}
+ 			if len(matches) == 0 {
+ 				break

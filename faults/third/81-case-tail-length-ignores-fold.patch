@@ -1,0 +1,94 @@
+# Fault: For a pattern of limited length that ends in $, the backtracker starts just far enough from the end. The limit uses the length of the letters in the pattern, but with (?i) the text can hold longer forms, such as U+212A for k.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`(?i)sk$`).FindStringIndex("\u017f\u212a"), want [0 5], got []
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	tailLen        int            // for patterns ending in $: maximum match length in bytes, or -1
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -196,6 +197,10 @@
+ 	if regexp.onepass == nil {
+ 		regexp.prefix, regexp.prefixComplete = prog.Prefix()
+ 		regexp.maxBitStateLen = maxBitStateLen(prog)
++		regexp.tailLen = -1
++		if re.Op == syntax.OpConcat && re.Sub[len(re.Sub)-1].Op == syntax.OpEndText {
++			regexp.tailLen = maxInputLen(re)
++		}
+ 	} else {
+ 		regexp.prefix, regexp.prefixComplete, regexp.prefixEnd = onePassPrefix(prog)
+ 	}
+@@ -215,6 +220,37 @@
+ 	regexp.hook = DefaultHook // hook
+ 
+ 	return regexp, nil
++}
++
++// maxInputLen returns the maximum length of a match in bytes, or -1 if there is none.
++func maxInputLen(re *syntax.Regexp) int {
++	switch re.Op {
++	default:
++		return -1
++	case syntax.OpEmptyMatch, syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,
++		syntax.OpWordBoundary, syntax.OpNoWordBoundary:
++		return 0
++	case syntax.OpAnyChar, syntax.OpAnyCharNotNL, syntax.OpCharClass:
++		return utf8.UTFMax
++	case syntax.OpLiteral:
++		return len(string(re.Rune))
++	case syntax.OpCapture, syntax.OpQuest:
++		return maxInputLen(re.Sub[0])
++	case syntax.OpConcat, syntax.OpAlternate:
++		l := 0
++		for _, sub := range re.Sub {
++			n := maxInputLen(sub)
++			if n < 0 {
++				return -1
++			}
++			if re.Op == syntax.OpConcat {
++				l += n
++			} else {
++				l = max(l, n)
++			}
++		}
++		return l
++	}
+ }
+ 
+ // Pools of *machine for use during (*Regexp).find,
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -17,6 +17,7 @@
+ import (
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
+ 	"sync"
++	"unicode/utf8"
+ )
+ 
+ // A job is an entry on the backtracker's job stack. It holds
+@@ -334,6 +335,20 @@
+ 		// This looks like it's quadratic in the size of the text,
+ 		// but we are not clearing visited between calls to TrySearch,
+ 		// so no work is duplicated and it ends up still being linear.
++		if n := re.tailLen; n >= 0 && end-pos > n {
++			// The match must end at end, so it cannot start before end-n.
++			if from := end - n; ib != nil {
++				for from > pos && from < end && !utf8.RuneStart(ib[from]) {
++					from--
++				}
++				pos = from
++			} else {
++				for from > pos && from < end && !utf8.RuneStart(is[from]) {
++					from--
++				}
++				pos = from
++			}
++		}
+ 		width := -1
+ 		for ; pos <= end && width != 0; pos += width {
+ 			if len(re.prefix) > 0 {

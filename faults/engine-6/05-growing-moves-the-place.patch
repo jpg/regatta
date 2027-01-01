@@ -1,0 +1,13 @@
+# Fault: after the table grew, a byte is passed by.
+--- a/dfa.go
++++ b/dfa.go
+@@ -465,6 +465,9 @@
+ 					if st = d.makeRoom(st, i-begin, len(s)-i); st == unknownRow {
+ 						return dfaGaveUp, from, i
+ 					}
++					if d.limit > dfaEachLimit {
++						i++
++					}
+ 					begin = i
+ 					next = d.next
+ 					continue

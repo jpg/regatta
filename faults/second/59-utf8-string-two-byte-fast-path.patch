@@ -1,0 +1,17 @@
+# Fault: The string input decodes two-byte characters itself and does not check that the second byte is a continuation byte. In damaged text it swallows the character after the bad byte. The []byte input is right.
+# Matcher: api
+# Witness: regexp.MustCompile(`.`).FindStringIndex("\xc3a"), want [0 1], got [0 2]
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -388,6 +388,10 @@
+ func (i *inputString) step(pos int) (rune, int) {
+ 	if pos < len(i.str) {
+ 		i.n++ // hook
++		if c := i.str[pos]; c&0xE0 == 0xC0 && pos+1 < len(i.str) {
++			// Two-byte character, common in European text.
++			return rune(c&0x1F)<<6 | rune(i.str[pos+1]&0x3F), 2
++		}
+ 		return utf8.DecodeRuneInString(i.str[pos:])
+ 	}
+ 	return endOfText, 0

@@ -1,0 +1,26 @@
+# Fault: when the text is too long for the backtracker but the match ends early, the text is cut at the end of the match and the backtracker finds the groups. At the cut, $, \z and \b see the end of the text instead of the next rune.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile(`(\w+)$|(\w+)`)
+#	s := "error " + strings.Repeat("x ", 30000)
+#	re.FindStringSubmatchIndex(s) // right: [0 5 -1 -1 0 5], wrong: [0 5 0 5 -1 -1]
+# Needs: a text of at least maxBitStateLen bytes (tens of KB for a small pattern), a match that ends before that, and a call that asks for groups
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -470,6 +470,15 @@
+ 		return append(dstCap, start, end), pos, true
+ 	}
+ 	re.hook.or().Started.Add(1) // hook
++	if n := len(b) + len(s); re.onepass == nil && n >= re.maxBitStateLen && end < re.maxBitStateLen {
++		// The text is too long for the backtracker, but the match is not.
++		if b != nil {
++			b = b[:end]
++		} else {
++			s = s[:end]
++		}
++		return re.backtrack(b, s, start, ncap, dstCap), start, true
++	}
+ 	return dstCap, start, false
+ }
+ 

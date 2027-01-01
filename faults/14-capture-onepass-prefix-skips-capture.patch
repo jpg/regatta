@@ -1,0 +1,15 @@
+# Fault: onePassPrefix steps over capture instructions before the literal, as Prog.Prefix does. The one-pass matcher jumps to the end of the prefix, so the start of that group is never recorded.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`^(ab)c`).FindStringSubmatchIndex("abc"), want [0 3 0 2], got [0 3 -1 2]
+# Go tests: fail
+--- a/hooked/regexp/onepass.go
++++ b/hooked/regexp/onepass.go
+@@ -45,7 +45,7 @@
+ 	}
+ 	pc = i.Out
+ 	i = &p.Inst[pc]
+-	for i.Op == syntax.InstNop {
++	for i.Op == syntax.InstNop || i.Op == syntax.InstCapture {
+ 		pc = i.Out
+ 		i = &p.Inst[pc]
+ 	}

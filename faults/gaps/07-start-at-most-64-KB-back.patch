@@ -1,0 +1,11 @@
+--- a/dfapos.go
++++ b/dfapos.go
+@@ -138,7 +138,7 @@
+ 	i, begin, start := end, end, -1
+ 	dead := deadRow * d.stride
+ 	next, ascii := d.next, &d.classes.ascii
+-	for st != dead {
++	for st != dead && end-i < 1<<16 {
+ 		class, width := uint32(0), 1
+ 		if i == pos {
+ 			class = uint32(len(d.classes.rep)) + contextBefore(s, i)

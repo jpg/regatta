@@ -1,0 +1,17 @@
+# Fault: appendFoldedRange adds a range as it is when it covers A to z, since both cases of every ASCII letter are in it. U+017F and U+212A also fold to letters in the range and are left out.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?i)[0-z]+`).FindStringIndex("\u212a"), want [0 3], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -2019,8 +2019,8 @@
+ // and its case folding-equivalent runes to the class r.
+ func appendFoldedRange(r []rune, lo, hi rune) []rune {
+ 	// Optimizations.
+-	if lo <= minFold && hi >= maxFold {
+-		// Range is full: folding can't add more.
++	if lo <= 'A' && hi >= 'z' {
++		// Range has both cases: folding can't add more.
+ 		return appendRange(r, lo, hi)
+ 	}
+ 	if hi < minFold || lo > maxFold {

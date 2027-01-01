@@ -1,0 +1,191 @@
+| Run | Seconds | Patterns | Texts | Calls | Statements reached | Only by this run |
+|---|---|---|---|---|---|---|
+| old | 60 | 198 | 747 | 35564 | 73.7% | 0 |
+| usual | 61 | 19065 | 112953 | 1358039 | 96.6% | 1 |
+| long | 61 | 1105 | 3319 | 22574 | 96.0% | 0 |
+| states | 61 | 177 | 531 | 3564 | 76.5% | 0 |
+| large | 66 | 160 | 640 | 3410 | 91.3% | 1 |
+| jumps | 60 | 14704 | 685400 | 3573877 | 78.7% | 0 |
+| small | 60 | 68032 | 3940400 | 19702000 | 93.8% | 0 |
+| real | 60 | 16742 | 167420 | 2157885 | 96.0% | 0 |
+| hard | 62 | 15283 | 250548 | 2418779 | 96.3% | 0 |
+| all | | 135466 | 5161958 | 29275692 | 96.9% of 1890 | |
+
+Parts of the engine that no run reached: 53
+  backtrack.go:178	panic("bad inst")
+  backtrack.go:180	panic("unexpected InstFail")
+  backtrack.go:203	switch re.prog.Inst[inst.Out].Op {
+  backtrack.go:206	b.push(re, inst.Arg, pos, false) pc = inst.Arg pos = b.end goto CheckAndLoop
+  backtrack.go:212	b.push(re, inst.Out, b.end, false) pc = inst.Out goto CheckAndLoop
+  backtrack.go:319	return nil }
+  dfa.go:441	return dfaNoMatch, pos, pos }
+  dfaclass.go:71	continue // this set has moved it already
+  dfapos.go:47	continue
+  exec.go:131	return true }
+  exec.go:181	return false }
+  exec.go:282	panic("bad inst")
+  exec.go:326	return t }
+  exec.go:342	panic("unhandled")
+  exec.go:343	case syntax.InstFail:
+  exec.go:406	return nil }
+  exec.go:455	panic("bad inst")
+  need.go:120	continue
+  onepass.go:44	return "", i.Op == syntax.InstMatch, uint32(p.Start) }
+  onepass.go:119	return false }
+  onepass.go:132	return }
+  onepass.go:162	panic("mergeRuneSets odd length []rune")
+  onepass.go:392	break
+  onepass.go:398	r0 := inst.Rune[0] runes = append(runes, r0, r0) for r1 := unicode.SimpleFold(r0); r1 != r0; r1 = unicode.SimpleFold(r1)...
+  onepass.go:401	runes = append(runes, r1, r1) }
+  onepass.go:403	slices.Sort(runes)
+  onepass.go:461	return nil }
+  regexp.go:181	return nil, err }
+  regexp.go:185	matchcap = 2 }
+  regexp.go:294	return re.Min * minInputLen(re.Sub[0])
+  regexp.go:482	return endOfText, 0 
+  regexp.go:499	return false }
+  regexp.go:503	return -1 }
+  regexp.go:507	return 0 // not used }
+  regexp.go:835	return }
+  regexp.go:978	break
+  regexp.go:989	break
+  regexp.go:1000	break
+  regexp.go:1011	break
+  regexp.go:1029	break
+  regexp.go:1047	break
+  regexp.go:1059	break
+  regexp.go:1071	break
+  regexp.go:1079	return re.all(b, -1) }
+  regexp.go:1084	return re.allString(s, -1) }
+  regexp.go:1089	return re.allIndex(b, -1) }
+  regexp.go:1094	return re.allStringIndex(s, -1) }
+  regexp.go:1102	return re.allSubmatch(b, -1) }
+  regexp.go:1110	return re.allStringSubmatch(s, -1) }
+  regexp.go:1118	return re.allSubmatchIndex(b, -1) }
+  regexp.go:1126	return re.allStringSubmatchIndex(s, -1) }
+  word.go:81	panic("unreachable")
+  word.go:91	panic("unreachable")
+
+Parts reached less than 10 times: 1
+  dfamem.go:291	clear(w.cold) }
+
+Never tried, and not in those patterns:
+  ... in x*: \B
+  ... after (?:): (?m:^)
+  ... after a class that nothing matches: a class that nothing matches, \A
+  ... after \z: (?m:$)
+  ... after x*?: (?s:.)
+  ... after x+?: (?s:.), (?m:^)
+  a pattern that starts with a class that starts at ...: U+FFFF, a character with four cases
+  ... instructions: 65,536 or more
+  a pattern that begins with (?:) and then ...: (?m:^), \z, \b, \B, x*, x+?, x{n}?
+  a pattern that begins with a class that nothing matches and then ...: a class that nothing matches, \A, x*?, x+?
+  a pattern that begins with . and then ...: \A
+  a pattern that begins with (?s:.) and then ...: (?s:.), \b, x*?, x+?, x??
+  a pattern that begins with (?m:$) and then ...: (?:), a literal in either case
+  a pattern that begins with \z and then ...: (?:), (?s:.), (?m:$), x??, x{n}?
+  a pattern that begins with \b and then ...: (?s:.), (?m:^)
+  a pattern that begins with \B and then ...: (?s:.), (?m:^), (?m:$), x?
+  a pattern that begins with x* and then ...: (?:), a class that nothing matches, x??
+  a pattern that begins with x*? and then ...: (?:), (?s:.), x{n}?
+  a pattern that begins with x+? and then ...: ., (?s:.), (?m:^), x??
+  a pattern that begins with x{n} and then ...: a class that nothing matches
+  a pattern that begins with x{n}? and then ...: (?m:$), x??
+  a pattern that ends with ... and then a class that nothing matches: a class that nothing matches, (?m:$), \b, \B, x+?
+  a pattern that ends with ... and then .: (?:), a class that nothing matches, x+?
+  a pattern that ends with ... and then (?s:.): (?:), (?s:.), (?m:^), \z, \b, \B, x*?, x+, x+?
+  a pattern that ends with ... and then (?m:^): (?:), a class that nothing matches, \b, x+?, x?, alternatives
+  a pattern that ends with ... and then (?m:$): \z
+  a pattern that ends with ... and then \A: a class that nothing matches, (?m:$)
+  a pattern that ends with ... and then \B: a class that nothing matches
+  a pattern that ends with ... and then x+: x{n}?
+  a pattern that ends with ... and then x+?: (?s:.)
+  a pattern that ends with ... and then x?: \B
+  a pattern that ends with ... and then x??: \B, x*
+  a pattern that ends with ... and then x{n}?: (?:), \z, x*?
+  a match that starts after ... bytes: 524,288 to 1,048,575, 1,048,576 or more
+  a match of ...: 8,191
+
+Tried less than 10 times:
+  ... in x*?: a class that nothing matches, (?m:$)
+  ... in x+: \B
+  ... in x+?: (?:)
+  ... in x?: (?m:$)
+  ... in x??: \z
+  ... after (?:): x{n}?
+  ... after a class that nothing matches: ., (?s:.), \B, x+?, x{n}?
+  ... after (?m:$): (?:), a class that nothing matches, \B, x??
+  ... after \z: (?m:^)
+  ... after \B: a class that nothing matches, (?s:.)
+  ... after x*?: (?:)
+  ... after a sequence: a literal, x?, x??, alternatives
+  a pattern that is one literal with ...: U+10FFFF
+  a pattern that begins with (?:) and then ...: a class, (?s:.), x?
+  a pattern that begins with a class that nothing matches and then ...: ., (?s:.), \b, \B, x{n}?
+  a pattern that begins with . and then ...: x+?, a sequence
+  a pattern that begins with (?s:.) and then ...: a class that nothing matches, x*
+  a pattern that begins with (?m:^) and then ...: a class that nothing matches
+  a pattern that begins with (?m:$) and then ...: a class that nothing matches, \B, x+, x??
+  a pattern that begins with \z and then ...: ., (?m:^), x*?
+  a pattern that begins with \b and then ...: \B, x*?
+  a pattern that begins with \B and then ...: a class that nothing matches, \A, x+?
+  a pattern that begins with a group and then ...: (?:)
+  a pattern that begins with x*? and then ...: ., (?m:^), \B
+  a pattern that begins with x+ and then ...: (?s:.), (?m:^), x*?, x{n}?
+  a pattern that begins with x? and then ...: (?m:^)
+  a pattern that begins with x?? and then ...: (?m:$), x*?, x?, alternatives
+  a pattern that begins with x{n} and then ...: (?:)
+  a pattern that begins with x{n}? and then ...: (?s:.), x+
+  a pattern that ends with ... and then (?:): a literal in either case, (?m:$), x*, x*?, x??, x{n}
+  a pattern that ends with ... and then a literal: a sequence
+  a pattern that ends with ... and then .: x*?
+  a pattern that ends with ... and then (?s:.): a class, a class that nothing matches, .
+  a pattern that ends with ... and then (?m:^): \z, x*?
+  a pattern that ends with ... and then (?m:$): a class that nothing matches, (?s:.)
+  a pattern that ends with ... and then \A: (?m:^), x{n}?
+  a pattern that ends with ... and then \b: (?m:$), x*?
+  a pattern that ends with ... and then \B: (?m:$)
+  a pattern that ends with ... and then a group: (?s:.)
+  a pattern that ends with ... and then x*: (?s:.)
+  a pattern that ends with ... and then x*?: \z, x+, x??
+  a pattern that ends with ... and then x+?: a class, a class that nothing matches, (?m:^), \B
+  a pattern that ends with ... and then x?: (?:), \b (0.021%), x??
+  a pattern that ends with ... and then x??: (?m:$), x*?, x??, a sequence
+  a pattern that ends with ... and then x{n}?: a class that nothing matches
+  a pattern that ends with ... and then alternatives: a sequence
+  a text of ... bytes: 524,288 to 1,048,575, 1,048,576 to 2,097,151, 2,097,152 or more
+  a match that starts after ... bytes: 131,072 to 524,287
+  a match of ...: 2,048, 2,049, 4,095, 4,096, 4,097, 8,192, 8,193, 16,383, 16,384, 16,385, 32,767, 32,768, 32,769, 65,535, 65,536, 65,537
+  a match with a character that lies across a multiple of ... bytes: 65,536
+
+Never tried together, though chance alone would have done so at least 10 times: 557
+  a pattern that is one literal with a character of two bytes, with a match of 1 byte: 1534 times
+  a class with a range that starts at U+07FF, with an empty slice as the text: 1050 times
+  a pattern that starts with a surrogate, with a match of 1 byte: 867 times
+  a literal with a surrogate, with a match of 16 to 63 bytes: 780 times
+  a pattern that starts with a class that starts at U+10000, with a text with _: 723 times
+  a pattern that starts with a class that starts at U+07FF, with an empty slice as the text: 694 times
+  a pattern that starts with a class that starts at U+10000, with an empty slice as the text: 685 times
+  a pattern that starts with a class that starts at U+10000, with a nil slice as the text: 683 times
+  a pattern that starts with a class that ends at a digit, with the first class matched far from both ends of a range: 611 times
+  a pattern that starts with a class that starts at a surrogate, with a match with a group that took no part: 440 times
+  a pattern that starts with a class that ends at a surrogate, with a match of 16 to 63 bytes: 397 times
+  a class with a range that starts at U+D7FF, with a pattern used from 8 goroutines: 347 times
+  a literal with a surrogate, with the first class matched far from both ends of a range: 346 times
+  a literal with a surrogate, with a match of 64 to 255 bytes: 320 times
+  a pattern that is one literal with a character with another case in ASCII (K, ſ), with a match of 1 byte: 275 times
+  a pattern that starts with a class that starts at U+10000, with a match of 16 to 63 bytes: 273 times
+  a pattern that starts with a class that ends at U+E000, with a match of 0 bytes: 272 times
+  a pattern that starts with a surrogate, with a match of 16 to 63 bytes: 261 times
+  a class with a range that starts at U+E000, with a match of 0 bytes: 253 times
+  a pattern that starts with a class that starts at U+007F, with a text with a letter A to Z: 236 times
+  a pattern that starts with a class that starts at a character of four bytes, with the first class matched with a first byte that neither end of the range has: 236 times
+  a pattern that starts with a class that starts at U+10000, with the first class matched with a first byte that neither end of the range has: 225 times
+  a class with a range that starts at U+D7FF, with a nil slice as the text: 220 times
+  a pattern that is one literal with a character with another case in ASCII (K, ſ), with a nil slice as the text: 206 times
+  a pattern that starts with a class that starts at U+10000, with a text of 0 bytes: 204 times
+  a pattern that starts with a class that starts at a character of four bytes, with a match with a group that took no part: 203 times
+  a class with a range that ends at U+0800, with a pattern used from 8 goroutines: 202 times
+  a pattern that starts with a class that ends at a character with another case in ASCII (K, ſ), with the first class matched far from both ends of a range: 198 times
+  a pattern that starts with a class that starts at U+07FF, with a match with a group that took no part: 196 times
+  a pattern that starts with a class that starts at U+10000, with a match with a group that took no part: 194 times

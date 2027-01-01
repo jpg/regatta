@@ -1,0 +1,65 @@
+# Fault: a full cache is cleared in the middle of the forward pass and the current state is made again, but without dfaMatchSeen. New threads then start although a match was found, and a later match replaces the leftmost one.
+# Shows with: default limits | All
+# Witness:
+#	r := rand.New(rand.NewPCG(1, 2)) // math/rand/v2
+#	b := make([]byte, 2600)
+#	for i := range b {
+#		b[i] = "ab"[r.IntN(2)]
+#	}
+#	s := "x" + strings.Repeat("b", 5000) + string(b) + "xb"
+#	re := regexp.MustCompile("x(?:[abx]*a[ab]{12}y)?")
+#	re.FindStringIndex(s) // right: [0 1], wrong: [7601 7602]
+# Needs: a text over 4 KB in which the cache fills more than 4,096 bytes after the start of the search, after a match was found and while a thread is still alive. If the cache fills again within 4,096 bytes, the search gives up and the answer is right
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -31,6 +31,10 @@
+ // Past it, they are recomputed on each use.
+ const dfaMaxOther = 256
+ 
++// dfaMinClear is the number of bytes a full cache must have served
++// before it is worth clearing it in the middle of a search.
++const dfaMinClear = 4096
++
+ // dfaBackoff is the number of searches left to the other engines after the DFA gives up.
+ const dfaBackoff = 64
+ 
+@@ -185,6 +189,16 @@
+ 	c.hook.or().Resets.Add(1) // hook
+ 	clear(c.states)
+ 	c.starts = [4]*dfaState{}
++}
++
++// resume clears a full cache and returns st as a state of the new one.
++func (c *dfaCache) resume(st *dfaState) *dfaState {
++	c.reset()
++	var f uint8
++	if len(st.insts) == 0 {
++		f = dfaIdle
++	}
++	return c.intern(st.insts, st.prev, f)
+ }
+ 
+ func (c *dfaCache) intern(insts []uint32, prev rune, flags uint8) *dfaState {
+@@ -327,6 +341,7 @@
+ 	if st == nil {
+ 		return -1, false
+ 	}
++	cleared := pos
+ 	for i := pos; ; {
+ 		if st.flags&dfaIdle != 0 && index != nil {
+ 			j := index(i)
+@@ -363,7 +378,12 @@
+ 			nx = c.next(d, st, r)
+ 		}
+ 		if nx == nil {
+-			return -1, false
++			if i-cleared < dfaMinClear {
++				return -1, false
++			}
++			cleared = i
++			st = c.resume(st)
++			continue
+ 		}
+ 		st = nx
+ 		if st.flags&(dfaMatch|dfaDead) != 0 {

@@ -1,0 +1,26 @@
+# Fault: FindAllStringSubmatchIndex cuts its results from a block of 4096 integers instead of copying each one. When the block is full it starts again at the front of the same block and overwrites the first results.
+# Matcher: api
+# Witness: regexp.MustCompile(`(a)`).FindAllStringSubmatchIndex(strings.Repeat("a", 1500), -1)[0], want [0 1 0 1], got [1024 1025 1024 1025]
+# Needs: more than 4096 integers of results from one call, here 1024 matches with one group, so at least 1 KB of text
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -1031,8 +1031,17 @@
+ // including submatch locations.
+ func (re *Regexp) allStringSubmatchIndex(s string, n int) iter.Seq[[]int] {
+ 	return func(yield func([]int) bool) {
++		var block []int
+ 		for m := range re.matches(s, nil, n, re.prog.NumCap) {
+-			if !yield(slices.Clone(m)) {
++			if block == nil {
++				block = make([]int, 0, max(4096, len(m)))
++			}
++			if len(block)+len(m) > cap(block) {
++				block = block[:0]
++			}
++			k := len(block)
++			block = append(block, m...)
++			if !yield(block[k:len(block):len(block)]) {
+ 				break
+ 			}
+ 		}

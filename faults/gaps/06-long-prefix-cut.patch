@@ -1,0 +1,11 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -202,7 +202,7 @@
+ 		regexp.prefix, regexp.prefixComplete, regexp.prefixEnd = onePassPrefix(prog)
+ 	}
+ 	regexp.atEnd = regexp.cond&syntax.EmptyBeginText == 0 && endsAtEnd(prog)
+-	if regexp.prefix != "" {
++	if regexp.prefix = regexp.prefix[:min(len(regexp.prefix), 255)]; regexp.prefix != "" {
+ 		// TODO(rsc): Remove this allocation by adding
+ 		// IndexString to package bytes.
+ 		regexp.prefixBytes = []byte(regexp.prefix)

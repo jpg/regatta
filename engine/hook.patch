@@ -1,0 +1,117 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -194,6 +194,9 @@
+ 
+ // clear forgets all states and keeps their memory.
+ func (d *dfa) clear() {
++	if len(d.states) > 0 { // hook
++		hookCounts.clears.Add(1)
++	}
+ 	d.next = addZeros(d.next[:0], int(firstRow*d.stride))
+ 	d.states = addZeros(d.states[:0], firstRow)
+ 	d.pcs = d.pcs[:0]
+@@ -364,6 +367,9 @@
+ 			return st
+ 		}
+ 	}
++	if len(d.states) >= firstRow+hookMaxStates { // hook
++		return 0
++	}
+ 	// The slices and the index may hold twice what is used.
+ 	used := d.used + 2*4*(int(d.stride)+len(threads)+8)
+ 	if more := d.base + used - d.size; more > 0 {
+@@ -395,7 +401,8 @@
+ 		d.read += read
+ 		return st
+ 	}
+-	if d.read+read < len(d.states)*dfaBytesPerState {
++	if d.read+read < len(d.states)*dfaBytesPerState || d.read+read == 0 { // hook: with no such limit it could go on for ever
++		hookCounts.gaveUp.Add(1) // hook
+ 		// Each time in a row the rest is longer, as making large states can
+ 		// take as long as hundreds of searches.
+ 		d.skip = max(dfaSkip, min(2*d.rest, dfaMaxSkip))
+--- a/dfamem.go
++++ b/dfamem.go
+@@ -269,6 +269,7 @@
+ // drop drops all DFAs.
+ func (w *dfaWorker) drop() {
+ 	w.credit -= w.used / dfaDropCost
++	hookCounts.evicted.Add(int64(len(w.dfas))) // hook
+ 	clear(w.dfas)
+ 	clear(w.cold) // a pattern no longer used should not get a DFA again
+ 	w.last, w.used, w.full = nil, 0, false
+--- a/exec.go
++++ b/exec.go
+@@ -534,10 +534,11 @@
+ 		return nil
+ 	}
+ 
+-	if re.onepass != nil {
++	if re.onepass != nil && !(hookAll && r == nil && !re.longest) { // hook
++		hookCounts.others.Add(1)
+ 		return re.doOnePass(r, b, s, pos, ncap, dstCap)
+ 	}
+-	if re.oneWord && r == nil && ncap <= 2 {
++	if re.oneWord && r == nil && ncap <= 2 && hookWord { // hook
+ 		// The pattern is one word.
+ 		if b != nil {
+ 			pos = indexWord(b, pos, re.prefix, int(re.prefixRare))
+@@ -554,6 +555,7 @@
+ 	}
+ 	if r == nil && re.useDFA(len(b)+len(s)-pos, ncap) {
+ 		result, start, end := re.findDFA(nil, b, s, pos, ncap)
++		hookCount(result, ncap > 2) // hook
+ 		switch {
+ 		case result == dfaNoMatch:
+ 			return nil
+@@ -564,8 +566,13 @@
+ 		case result == dfaMatch:
+ 			return re.findGroups(b, s, start, end, ncap, dstCap)
+ 		}
++	} else { // hook
++		hookCounts.others.Add(1)
+ 	}
+-	if r == nil && len(b)+len(s) < re.maxBitStateLen {
++	if re.onepass != nil { // hook
++		return re.doOnePass(r, b, s, pos, ncap, dstCap)
++	}
++	if r == nil && len(b)+len(s) < re.maxBitStateLen && !hookNFA { // hook
+ 		// As findNoDFA does, with one call less, which short texts notice.
+ 		return re.backtrack(b, s, pos, -1, ncap, dstCap)
+ 	}
+@@ -579,13 +586,16 @@
+ func (re *Regexp) findNext(w *dfaWorker, b []byte, s string, pos int, ncap int, dstCap []int, near int) []int {
+ 	if near < dfaNear && ncap > 2 && re.onepass == nil {
+ 		if len(re.prog.Inst) <= dfaNearProg && len(b)+len(s) < re.maxBitStateLen {
++			hookCounts.others.Add(1) // hook
+ 			return re.findNoDFA(nil, b, s, pos, ncap, dstCap)
+ 		}
+ 	}
+ 	if w == nil {
+ 		return re.find(nil, b, s, pos, ncap, dstCap)
+ 	}
+-	switch result, start, end := re.findDFA(w, b, s, pos, ncap); {
++	result, start, end := re.findDFA(w, b, s, pos, ncap)
++	hookCount(result, ncap > 2) // hook
++	switch {
+ 	case result == dfaNoMatch:
+ 		return nil
+ 	case result == dfaMatch && ncap == 2:
+@@ -598,7 +608,7 @@
+ 
+ // findGroups is find for a match that is known to be from start to end.
+ func (re *Regexp) findGroups(b []byte, s string, start, end, ncap int, dstCap []int) []int {
+-	if end-start < re.maxBitStateLen {
++	if end-start < re.maxBitStateLen && !hookNFA { // hook
+ 		return re.backtrack(b, s, start, end, ncap, dstCap)
+ 	}
+ 	m := re.get()
+@@ -648,7 +658,7 @@
+ 	if n < least && n*len(re.prog.Inst) < least*dfaSmallProg {
+ 		return false
+ 	}
+-	return !re.longest && !re.prefixComplete && re.cond != ^syntax.EmptyOp(0) // impossible
++	return !re.longest && (hookAll || !re.prefixComplete) && re.cond != ^syntax.EmptyOp(0) // impossible
+ }
+ 
+ // arrayNoInts is returned by find match if nil dstCap is passed

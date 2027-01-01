@@ -1,0 +1,45 @@
+# Fault: The empty-width flags of an NFA search escape to the heap because their address is passed on, so they were moved into the Regexp to save the allocation. Searches running at the same time then see each other's \b, ^ and $.
+# Matcher: nfa
+# Witness: re := regexp.MustCompile(`\b\w+\b`); 8 goroutines at once share re, each repeating for every s in []string{"  abc de", "abcdef", "- - - x", "ab, cd"}: re.FindReaderIndex(strings.NewReader(s)), want what one goroutine gets, got different results from call to call, for example [6 8] for "  abc de" (want [2 5])
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	flag           lazyFlag       // current empty-width flags of the NFA
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -188,11 +188,11 @@
+ 	if r != endOfText {
+ 		r1, width1 = i.step(pos + width)
+ 	}
+-	var flag lazyFlag
++	flag := &m.re.flag
+ 	if pos == 0 {
+-		flag = newLazyFlag(-1, r)
++		*flag = newLazyFlag(-1, r)
+ 	} else {
+-		flag = i.context(pos)
++		*flag = i.context(pos)
+ 	}
+ 	for {
+ 		if len(runq.dense) == 0 {
+@@ -219,10 +219,10 @@
+ 			if len(m.matchcap) > 0 {
+ 				m.matchcap[0] = pos
+ 			}
+-			m.add(runq, uint32(m.p.Start), pos, m.matchcap, &flag, nil)
++			m.add(runq, uint32(m.p.Start), pos, m.matchcap, flag, nil)
+ 		}
+-		flag = newLazyFlag(r, r1)
+-		m.step(runq, nextq, pos, pos+width, r, &flag)
++		*flag = newLazyFlag(r, r1)
++		m.step(runq, nextq, pos, pos+width, r, flag)
+ 		if width == 0 {
+ 			break
+ 		}

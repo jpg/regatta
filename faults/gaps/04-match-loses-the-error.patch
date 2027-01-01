@@ -1,0 +1,11 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -560,7 +560,7 @@
+ func Match(pattern string, b []byte) (matched bool, err error) {
+ 	re, err := Compile(pattern)
+ 	if err != nil {
+-		return false, err
++		return false, nil
+ 	}
+ 	return re.Match(b), nil
+ }

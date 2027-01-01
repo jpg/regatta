@@ -1,0 +1,12 @@
+# Fault: a table that grows goes on from the first state.
+--- a/dfa.go
++++ b/dfa.go
+@@ -393,7 +393,7 @@
+ 		// states again does.
+ 		d.limit *= 2
+ 		d.read += read
+-		return st
++		return firstRow * d.stride
+ 	}
+ 	if d.read+read < len(d.states)*dfaBytesPerState {
+ 		// Each time in a row the rest is longer, as making large states can

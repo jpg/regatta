@@ -1,0 +1,15 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -368,8 +368,10 @@
+ 	mask := uint32(len(d.index) - 1)
+ 	i := h & mask
+ 	for ; d.index[i] != 0; i = (i + 1) & mask {
+-		st := d.index[i]
+-		if s := d.states[st/d.stride]; s.hash == h && s.context == context && slices.Equal(d.pcs[s.start:s.end], threads) {
++	}
++	for n := firstRow; n < len(d.states); n++ {
++		st := uint32(n) * d.stride
++		if s := d.states[n]; s.context == context && slices.Equal(d.pcs[s.start:s.end], threads) {
+ 			return st
+ 		}
+ 	}

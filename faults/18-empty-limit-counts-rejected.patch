@@ -1,0 +1,27 @@
+# Fault: The FindAll limit is counted down for every match found, before the test that drops an empty match right after another match, so dropped matches use up the limit.
+# Matcher: api
+# Witness: regexp.MustCompile(`a*`).FindAllStringIndex("baab", 3), want [[0 0] [1 3] [4 4]], got [[0 0] [1 3]]
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -801,15 +801,13 @@
+ 			}
+ 			prevMatchEnd = matches[1]
+ 
+-			if accept {
+-				if !yield(re.pad(matches)) {
++			if accept && !yield(re.pad(matches)) {
++				return
++			}
++			if max > 0 {
++				if max--; max == 0 {
+ 					return
+ 				}
+-				if max > 0 {
+-					if max--; max == 0 {
+-						return
+-					}
+-				}
+ 			}
+ 		}
+ 	}

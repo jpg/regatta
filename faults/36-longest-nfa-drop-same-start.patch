@@ -1,0 +1,15 @@
+# Fault: In leftmost-longest mode the NFA drops threads that start at the same place as the match it has, not only those that start later, so it cannot find a longer match.
+# Matcher: nfa
+# Witness: regexp.MustCompilePOSIX(`a+`).FindReaderIndex(strings.NewReader("aaa")), want [0 3], got [0 1]
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -265,7 +265,7 @@
+ 		if t == nil {
+ 			continue
+ 		}
+-		if longest && m.matched && len(t.cap) > 0 && m.matchcap[0] < t.cap[0] {
++		if longest && m.matched && len(t.cap) > 0 && m.matchcap[0] <= t.cap[0] {
+ 			m.pool = append(m.pool, t)
+ 			continue
+ 		}

@@ -1,0 +1,15 @@
+# Fault: When x{n,m}? is expanded into nested x?, only the innermost one keeps the non-greedy flag. Ranges with m = n+1 have a single x? and stay right.
+# Matcher: compile
+# Witness: regexp.MustCompile(`a{1,3}?`).FindStringIndex("aaa"), want [0 1], got [0 2]
+# Go tests: fail
+--- a/hooked/regexp/syntax/simplify.go
++++ b/hooked/regexp/syntax/simplify.go
+@@ -97,7 +97,7 @@
+ 			for i := re.Min + 1; i < re.Max; i++ {
+ 				nre2 := &Regexp{Op: OpConcat}
+ 				nre2.Sub = append(nre2.Sub0[:0], sub, suffix)
+-				suffix = simplify1(OpQuest, re.Flags, nre2, nil)
++				suffix = simplify1(OpQuest, sub.Flags, nre2, nil)
+ 			}
+ 			if prefix == nil {
+ 				return suffix

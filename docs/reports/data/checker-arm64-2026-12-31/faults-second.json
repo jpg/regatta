@@ -1,0 +1,1749 @@
+[
+ {
+  "Name": "none",
+  "Err": "",
+  "Summary": {
+   "Cases": 65458345,
+   "Seconds": 216.451855333,
+   "Hang": "",
+   "Found": null
+  },
+  "Repeats": false,
+  "Long": true
+ },
+ {
+  "Name": "51-lost-match-onepass-touching-ranges",
+  "Err": "",
+  "Summary": {
+   "Cases": 2225,
+   "Seconds": 0.001619084,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"^(?:(?:(?:a{3,}){1,}))$\"",
+     "Text": "\"\"",
+     "Want": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Got": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=3:aaa false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"^(?:(?:(?:a{3,}){1,}))$\"",
+     "Text": "\"\"",
+     "Want": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Got": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=3:aaa false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"^(?:(?:(?:a{3,}){1,}))$\"",
+     "Text": "\"\"",
+     "Want": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Got": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=3:aaa false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"^(?:(?:(?:a{3,}){1,}))$\"",
+     "Text": "\"\"",
+     "Want": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Got": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=3:aaa false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"^(?:(?:(?:a{3,}){1,}))$\"",
+     "Text": "\"\"",
+     "Want": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Got": "\"String=23:^(?:(?:(?:a{3,}){1,}))$ NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=3:aaa false MarshalText=23:^(?:(?:(?:a{3,}){1,}))$ true\"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "52-lost-match-dot-or-class-newline",
+  "Err": "",
+  "Summary": {
+   "Cases": 1168285,
+   "Seconds": 0.77941875,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(.|[^a]))\"",
+     "Text": "\"\\n\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 96,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(.|[^a]))\"",
+     "Text": "\"\\n\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 96,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(.|[^a]))\"",
+     "Text": "\"\\n\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 96,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(.|[^a]))\"",
+     "Text": "\"\\n\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 96,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(.|[^a]))\"",
+     "Text": "\"\\n\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 96,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "53-position-simplify-nested-repeat",
+  "Err": "",
+  "Summary": {
+   "Cases": 159355,
+   "Seconds": 0.131364125,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(((?:c{4,5}){2}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=4:cccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Got": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=8:cccccccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Batch": 13,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(((?:c{4,5}){2}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=4:cccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Got": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=8:cccccccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Batch": 13,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(((?:c{4,5}){2}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=4:cccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Got": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=8:cccccccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Batch": 13,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(((?:c{4,5}){2}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=4:cccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Got": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=8:cccccccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Batch": 13,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(((?:c{4,5}){2}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=4:cccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Got": "\"String=17:(((?:c{4,5}){2})) NumSubexp=2 SubexpNames=[0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=8:cccccccc false MarshalText=17:(((?:c{4,5}){2})) true\"",
+     "Batch": 13,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "54-position-compile-keeps-last-empty",
+  "Err": "",
+  "Summary": {
+   "Cases": 129045,
+   "Seconds": 0.067469,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(?:(){0}|(?:(()){0}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Got": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Batch": 10,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(?:(){0}|(?:(()){0}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Got": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Batch": 10,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(?:(){0}|(?:(()){0}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Got": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Batch": 10,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(?:(){0}|(?:(()){0}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Got": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Batch": 10,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"(?:(){0}|(?:(()){0}))\"",
+     "Text": "\"\"",
+     "Want": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Got": "\"String=21:(?:(){0}|(?:(()){0})) NumSubexp=3 SubexpNames=[0: 0: 0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=21:(?:(){0}|(?:(()){0})) true\"",
+     "Batch": 10,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "55-capture-replace-one-digit-group",
+  "Err": "",
+  "Summary": {
+   "Cases": 10031555,
+   "Seconds": 6.464181334,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "ReplaceAllString($11}$12_$1})",
+     "Pattern": "\"(?i)()()()(())(\\\\S)()(())([a])([s])\"",
+     "Text": "\"AAS\"",
+     "Want": "\"3:S}} \"",
+     "Got": "\"2:}} \"",
+     "Batch": 815,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "ReplaceAllString($11}$12_$1})",
+     "Pattern": "\"(?i)()()()(())(\\\\S)()(())([a])([s])\"",
+     "Text": "\"AAS\"",
+     "Want": "\"3:S}} \"",
+     "Got": "\"2:}} \"",
+     "Batch": 815,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "ReplaceAllString($11}$12_$1})",
+     "Pattern": "\"(?i)()()()(())(\\\\S)()(())([a])([s])\"",
+     "Text": "\"AAS\"",
+     "Want": "\"3:S}} \"",
+     "Got": "\"2:}} \"",
+     "Batch": 815,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "ReplaceAllString($11}$12_$1})",
+     "Pattern": "\"(?i)()()()(())(\\\\S)()(())([a])([s])\"",
+     "Text": "\"AAS\"",
+     "Want": "\"3:S}} \"",
+     "Got": "\"2:}} \"",
+     "Batch": 815,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "ReplaceAllString($11}$12_$1})",
+     "Pattern": "\"(?i)()()()(())(\\\\S)()(())([a])([s])\"",
+     "Text": "\"AAS\"",
+     "Want": "\"3:S}} \"",
+     "Got": "\"2:}} \"",
+     "Batch": 815,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "56-capture-simplify-drops-early-captures",
+  "Err": "",
+  "Summary": {
+   "Cases": 98860,
+   "Seconds": 0.05426625,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatch(-1)",
+     "Pattern": "\"((.)|){2}\"",
+     "Text": "\" \"",
+     "Want": "\"[[1:  0: 1:  ] ] \"",
+     "Got": "\"[[1:  0: 0: ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatch(-1)",
+     "Pattern": "\"((.)|){2}\"",
+     "Text": "\" \"",
+     "Want": "\"[[1:  0: 1:  ] ] \"",
+     "Got": "\"[[1:  0: 0: ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatch(-1)",
+     "Pattern": "\"((.)|){2}\"",
+     "Text": "\" \"",
+     "Want": "\"[[1:  0: 1:  ] ] \"",
+     "Got": "\"[[1:  0: 0: ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatch(-1)",
+     "Pattern": "\"((.)|){2}\"",
+     "Text": "\" \"",
+     "Want": "\"[[1:  0: 1:  ] ] \"",
+     "Got": "\"[[1:  0: 0: ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatch(-1)",
+     "Pattern": "\"((.)|){2}\"",
+     "Text": "\" \"",
+     "Want": "\"[[1:  0: 1:  ] ] \"",
+     "Got": "\"[[1:  0: 0: ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "57-empty-replace-step-old-width",
+  "Err": "",
+  "Summary": {
+   "Cases": 396220,
+   "Seconds": 0.276918792,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "ReplaceAll($1|${2}$name$$)",
+     "Pattern": "\"((?m:^)|(.(())){2})\"",
+     "Text": "\"\\x96\\u4e16\\n_\\x96\\x96\"",
+     "Want": "\"15:|$\\x96\\u4e16\\n|$_\\x96\\x96|\\x96$ \"",
+     "Got": "\"12:|$\\x96\\u4e16\\n|$_\\x96\\x96 \"",
+     "Batch": 33,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "ReplaceAll($1|${2}$name$$)",
+     "Pattern": "\"((?m:^)|(.(())){2})\"",
+     "Text": "\"\\x96\\u4e16\\n_\\x96\\x96\"",
+     "Want": "\"15:|$\\x96\\u4e16\\n|$_\\x96\\x96|\\x96$ \"",
+     "Got": "\"12:|$\\x96\\u4e16\\n|$_\\x96\\x96 \"",
+     "Batch": 33,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "ReplaceAll($1|${2}$name$$)",
+     "Pattern": "\"((?m:^)|(.(())){2})\"",
+     "Text": "\"\\x96\\u4e16\\n_\\x96\\x96\"",
+     "Want": "\"15:|$\\x96\\u4e16\\n|$_\\x96\\x96|\\x96$ \"",
+     "Got": "\"12:|$\\x96\\u4e16\\n|$_\\x96\\x96 \"",
+     "Batch": 33,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "ReplaceAll($1|${2}$name$$)",
+     "Pattern": "\"((?m:^)|(.(())){2})\"",
+     "Text": "\"\\x96\\u4e16\\n_\\x96\\x96\"",
+     "Want": "\"15:|$\\x96\\u4e16\\n|$_\\x96\\x96|\\x96$ \"",
+     "Got": "\"12:|$\\x96\\u4e16\\n|$_\\x96\\x96 \"",
+     "Batch": 33,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "ReplaceAll($1|${2}$name$$)",
+     "Pattern": "\"((?m:^)|(.(())){2})\"",
+     "Text": "\"\\x96\\u4e16\\n_\\x96\\x96\"",
+     "Want": "\"15:|$\\x96\\u4e16\\n|$_\\x96\\x96|\\x96$ \"",
+     "Got": "\"12:|$\\x96\\u4e16\\n|$_\\x96\\x96 \"",
+     "Batch": 33,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "58-empty-star-drops-empty-branch",
+  "Err": "",
+  "Summary": {
+   "Cases": 4150985,
+   "Seconds": 2.566377,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(?:|(a)))*[[:alpha:]](())\"",
+     "Text": "\"aE\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"[[0 2 ] ] \"",
+     "Batch": 337,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(?:|(a)))*[[:alpha:]](())\"",
+     "Text": "\"aE\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"[[0 2 ] ] \"",
+     "Batch": 337,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(?:|(a)))*[[:alpha:]](())\"",
+     "Text": "\"aE\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"[[0 2 ] ] \"",
+     "Batch": 337,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(?:|(a)))*[[:alpha:]](())\"",
+     "Text": "\"aE\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"[[0 2 ] ] \"",
+     "Batch": 337,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(1)",
+     "Pattern": "\"(?:(?:|(a)))*[[:alpha:]](())\"",
+     "Text": "\"aE\"",
+     "Want": "\"[[0 1 ] ] \"",
+     "Got": "\"[[0 2 ] ] \"",
+     "Batch": 337,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "59-utf8-string-two-byte-fast-path",
+  "Err": "",
+  "Summary": {
+   "Cases": 3335,
+   "Seconds": 0.002922125,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllStringIndex(1)",
+     "Pattern": "\"(?i:b{0}(?:\\\\W\\u00e5){3})\"",
+     "Text": "\"\\xc2\\u00e5\\x12\\u00c5\\xb4\\u00c5\"",
+     "Want": "\"[[0 9 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllStringIndex(1)",
+     "Pattern": "\"(?i:b{0}(?:\\\\W\\u00e5){3})\"",
+     "Text": "\"\\xc2\\u00e5\\x12\\u00c5\\xb4\\u00c5\"",
+     "Want": "\"[[0 9 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllStringIndex(1)",
+     "Pattern": "\"(?i:b{0}(?:\\\\W\\u00e5){3})\"",
+     "Text": "\"\\xc2\\u00e5\\x12\\u00c5\\xb4\\u00c5\"",
+     "Want": "\"[[0 9 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllStringIndex(1)",
+     "Pattern": "\"(?i:b{0}(?:\\\\W\\u00e5){3})\"",
+     "Text": "\"\\xc2\\u00e5\\x12\\u00c5\\xb4\\u00c5\"",
+     "Want": "\"[[0 9 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllStringIndex(1)",
+     "Pattern": "\"(?i:b{0}(?:\\\\W\\u00e5){3})\"",
+     "Text": "\"\\xc2\\u00e5\\x12\\u00c5\\xb4\\u00c5\"",
+     "Want": "\"[[0 9 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "60-utf8-class-min-length",
+  "Err": "",
+  "Summary": {
+   "Cases": 130125,
+   "Seconds": 0.074656625,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAll(-1)",
+     "Pattern": "\"[\\\\x{E9}-\\\\x{1A9F9}]\"",
+     "Text": "\"\\xe9\"",
+     "Want": "\"[1:\\xe9 ] \"",
+     "Got": "\"nil \"",
+     "Batch": 11,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAll(-1)",
+     "Pattern": "\"[\\\\x{E9}-\\\\x{1A9F9}]\"",
+     "Text": "\"\\xe9\"",
+     "Want": "\"[1:\\xe9 ] \"",
+     "Got": "\"nil \"",
+     "Batch": 11,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAll(-1)",
+     "Pattern": "\"[\\\\x{E9}-\\\\x{1A9F9}]\"",
+     "Text": "\"\\xe9\"",
+     "Want": "\"[1:\\xe9 ] \"",
+     "Got": "\"nil \"",
+     "Batch": 11,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "61-case-factor-ignores-fold-flag",
+  "Err": "",
+  "Summary": {
+   "Cases": 5037885,
+   "Seconds": 3.149071084,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"0A|0[aA]\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:0 false MarshalText=8:0A|0[aA] true\"",
+     "Got": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=2:0A true MarshalText=8:0A|0[aA] true\"",
+     "Batch": 410,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"0A|0[aA]\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:0 false MarshalText=8:0A|0[aA] true\"",
+     "Got": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=2:0A true MarshalText=8:0A|0[aA] true\"",
+     "Batch": 410,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"0A|0[aA]\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:0 false MarshalText=8:0A|0[aA] true\"",
+     "Got": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=2:0A true MarshalText=8:0A|0[aA] true\"",
+     "Batch": 410,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"0A|0[aA]\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:0 false MarshalText=8:0A|0[aA] true\"",
+     "Got": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=2:0A true MarshalText=8:0A|0[aA] true\"",
+     "Batch": 410,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "describe",
+     "Mode": "longest",
+     "Method": "",
+     "Pattern": "\"0A|0[aA]\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:0 false MarshalText=8:0A|0[aA] true\"",
+     "Got": "\"String=8:0A|0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=2:0A true MarshalText=8:0A|0[aA] true\"",
+     "Batch": 410,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "62-case-backtrack-three-form-fold",
+  "Err": "",
+  "Summary": {
+   "Cases": 1769225,
+   "Seconds": 1.130370208,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllSubmatch(-1)",
+     "Pattern": "\"(?i)()(\\u0399)([a])\"",
+     "Text": "\"\\u03b9A\"",
+     "Want": "\"[[3:\\u03b9A 0: 2:\\u03b9 1:A ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 141,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllSubmatch(-1)",
+     "Pattern": "\"(?i)()(\\u0399)([a])\"",
+     "Text": "\"\\u03b9A\"",
+     "Want": "\"[[3:\\u03b9A 0: 2:\\u03b9 1:A ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 141,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllSubmatch(-1)",
+     "Pattern": "\"(?i)()(\\u0399)([a])\"",
+     "Text": "\"\\u03b9A\"",
+     "Want": "\"[[3:\\u03b9A 0: 2:\\u03b9 1:A ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 141,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "63-boundary-word-table-truncates",
+  "Err": "",
+  "Summary": {
+   "Cases": 83445,
+   "Seconds": 0.049785542,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"\\\\b\"",
+     "Text": "\"\\U0001d454\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[0 0 ] [4 4 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"\\\\b\"",
+     "Text": "\"\\U0001d454\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[0 0 ] [4 4 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"\\\\b\"",
+     "Text": "\"\\U0001d454\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[0 0 ] [4 4 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"\\\\b\"",
+     "Text": "\"\\U0001d454\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[0 0 ] [4 4 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"\\\\b\"",
+     "Text": "\"\\U0001d454\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[0 0 ] [4 4 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "64-boundary-find-all-cuts-context",
+  "Err": "",
+  "Summary": {
+   "Cases": 109245,
+   "Seconds": 0.056697583,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(-1)",
+     "Pattern": "\"(?:\\\\B|.)\"",
+     "Text": "\"b \"",
+     "Want": "\"[[0 1 ] [1 2 ] ] \"",
+     "Got": "\"[[0 1 ] [2 2 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(-1)",
+     "Pattern": "\"(?:\\\\B|.)\"",
+     "Text": "\"b \"",
+     "Want": "\"[[0 1 ] [1 2 ] ] \"",
+     "Got": "\"[[0 1 ] [2 2 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(-1)",
+     "Pattern": "\"(?:\\\\B|.)\"",
+     "Text": "\"b \"",
+     "Want": "\"[[0 1 ] [1 2 ] ] \"",
+     "Got": "\"[[0 1 ] [2 2 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(-1)",
+     "Pattern": "\"(?:\\\\B|.)\"",
+     "Text": "\"b \"",
+     "Want": "\"[[0 1 ] [1 2 ] ] \"",
+     "Got": "\"[[0 1 ] [2 2 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllIndex(-1)",
+     "Pattern": "\"(?:\\\\B|.)\"",
+     "Text": "\"b \"",
+     "Want": "\"[[0 1 ] [1 2 ] ] \"",
+     "Got": "\"[[0 1 ] [2 2 ] ] \"",
+     "Batch": 7,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "65-longest-drop-lazy-tail",
+  "Err": "",
+  "Summary": {
+   "Cases": 221010,
+   "Seconds": 0.125052041,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "describe",
+     "Mode": "perl",
+     "Method": "",
+     "Pattern": "\"(){1,3}?\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=8:(){1,3}? true\"",
+     "Got": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=8:(){1,3}? true\"",
+     "Batch": 18,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "describe",
+     "Mode": "perl",
+     "Method": "",
+     "Pattern": "\"(){1,3}?\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=8:(){1,3}? true\"",
+     "Got": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=8:(){1,3}? true\"",
+     "Batch": 18,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "describe",
+     "Mode": "perl",
+     "Method": "",
+     "Pattern": "\"(){1,3}?\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=8:(){1,3}? true\"",
+     "Got": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=8:(){1,3}? true\"",
+     "Batch": 18,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "describe",
+     "Mode": "perl",
+     "Method": "",
+     "Pattern": "\"(){1,3}?\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=8:(){1,3}? true\"",
+     "Got": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=8:(){1,3}? true\"",
+     "Batch": 18,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "describe",
+     "Mode": "perl",
+     "Method": "",
+     "Pattern": "\"(){1,3}?\"",
+     "Text": "\"\"",
+     "Want": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=8:(){1,3}? true\"",
+     "Got": "\"String=8:(){1,3}? NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: true MarshalText=8:(){1,3}? true\"",
+     "Batch": 18,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "66-longest-nfa-moves-end-only",
+  "Err": "",
+  "Summary": {
+   "Cases": 11040,
+   "Seconds": 0.012569875,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindReaderSubmatchIndex",
+     "Pattern": "\".*[a]()f[i]\"",
+     "Text": "\"afiafi\"",
+     "Want": "\"[0 6 4 4 ] \"",
+     "Got": "\"[0 6 1 1 ] \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindReaderSubmatchIndex",
+     "Pattern": "\".*[a]()f[i]\"",
+     "Text": "\"afiafi\"",
+     "Want": "\"[0 6 4 4 ] \"",
+     "Got": "\"[0 6 1 1 ] \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatchIndex(-1)",
+     "Pattern": "\".*[a]()f[i]\"",
+     "Text": "\"afiafi\"",
+     "Want": "\"[[0 6 4 4 ] ] \"",
+     "Got": "\"[[0 6 1 1 ] ] \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindReaderSubmatchIndex",
+     "Pattern": "\".*[a]()f[i]\"",
+     "Text": "\"afiafi\"",
+     "Want": "\"[0 6 4 4 ] \"",
+     "Got": "\"[0 6 1 1 ] \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "FindAllStringSubmatchIndex(-1)",
+     "Pattern": "\".*()[a](]?)f[i]\"",
+     "Text": "\"oamer GetafiKadafi\"",
+     "Want": "\"[[0 18 15 15 16 16 ] ] \"",
+     "Got": "\"[[0 18 9 9 10 10 ] ] \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": true,
+     "Alone": true,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "67-state-backtrack-jobs-left",
+  "Err": "",
+  "Summary": {
+   "Cases": 3335,
+   "Seconds": 0.004964166,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "Expand($0٣)",
+     "Pattern": "\"^((?:(a{3,}){1}))\"",
+     "Text": "\"aa_\"",
+     "Want": "\"\"",
+     "Got": "\"1:^ nil \"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:a{3,4}){1,}))$\"",
+       "Mode": "longest",
+       "Method": "FindAll(-1)",
+       "Text": "\"aaaaaaaaaaaaaaaaa\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "Expand($0٣)",
+     "Pattern": "\"^((?:(?){))\"",
+     "Text": "\"\"",
+     "Want": "\"\"",
+     "Got": "\"panic: runtime error: index out of range [7] with length 6\"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:a{3,4}){1,}))$\"",
+       "Mode": "longest",
+       "Method": "FindAll(-1)",
+       "Text": "\"aaaaaaaaaaaaaaaaa\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "regexp.Match",
+     "Pattern": "\"(?:(?:(?:a{3,4}){1,}))$\"",
+     "Text": "\"aaaaa\"",
+     "Want": "\"truetrue\"",
+     "Got": "\"panic: runtime error: index out of range [2] with length 2\"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:a{3,4}){1,}))$\"",
+       "Mode": "longest",
+       "Method": "UnmarshalText",
+       "Text": "\"aaaaaaaaaaaaaaaaaaaa\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "Expand($0٣)",
+     "Pattern": "\"^((?:(a{3,}){1}))\"",
+     "Text": "\"aa_\"",
+     "Want": "\"\"",
+     "Got": "\"1:^ nil \"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:a{3,4}){1,}))$\"",
+       "Mode": "longest",
+       "Method": "FindAll(-1)",
+       "Text": "\"aaaaaaaaaaaaaaaaa\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "longest",
+     "Method": "Expand($0٣)",
+     "Pattern": "\"^((?:(a{3,}){1}))\"",
+     "Text": "\"aa_\"",
+     "Want": "\"\"",
+     "Got": "\"1:^ nil \"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:a{3,4}){1,}))$\"",
+       "Mode": "longest",
+       "Method": "FindAll(-1)",
+       "Text": "\"aaaaaaaaaaaaaaaaa\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "68-state-ascii-flag-kept",
+  "Err": "",
+  "Summary": {
+   "Cases": 16035,
+   "Seconds": 0.00852325,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "Expand($11})",
+     "Pattern": "\"[\\u65e5]\"",
+     "Text": "\"\\u65e5\"",
+     "Want": "\"2:^} 1:} \"",
+     "Got": "\"\"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:b(?:aa)))$)(?:^|a)+\"",
+       "Mode": "perl",
+       "Method": "ReplaceAll(x)",
+       "Text": "\"the quick brown fox, the quick brown fox, tbaaaabaabaaaa\\nahe quick brown fox, the quick brown fox,\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "Expand($11})",
+     "Pattern": "\"[\\u65e5]\"",
+     "Text": "\"\\u65e5\"",
+     "Want": "\"2:^} 1:} \"",
+     "Got": "\"\"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:b(?:aa)))$)(?:^|a)+\"",
+       "Mode": "perl",
+       "Method": "ReplaceAll(x)",
+       "Text": "\"the quick brown fox, the quick brown fox, tbaaaabaabaaaa\\nahe quick brown fox, the quick brown fox,\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllSubmatchIndex(1)",
+     "Pattern": "\"[\\u65e5]\"",
+     "Text": "\"\\u65e5\"",
+     "Want": "\"[[0 3 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:b(?:aa)))$)(?:^|a)+\"",
+       "Mode": "perl",
+       "Method": "ReplaceAll(x)",
+       "Text": "\"the quick brown fox, the quick brown fox, tbaaaabaabaaaa\\nahe quick brown fox, the quick brown fox,\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "Expand($11})",
+     "Pattern": "\"[\\u65e5]\"",
+     "Text": "\"\\u65e5\"",
+     "Want": "\"2:^} 1:} \"",
+     "Got": "\"\"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"^(?:(?:(?:b(?:aa)))$)(?:^|a)+\"",
+       "Mode": "perl",
+       "Method": "ReplaceAll(x)",
+       "Text": "\"the quick brown fox, the quick brown fox, tbaaaabaabaaaa\\nahe quick brown fox, the quick brown fox,\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "result",
+     "Mode": "perl",
+     "Method": "FindAllSubmatchIndex(1)",
+     "Pattern": "\"[\\u65e5]\"",
+     "Text": "\"\\u65e5\"",
+     "Want": "\"[[0 3 ] ] \"",
+     "Got": "\"nil \"",
+     "Batch": 2,
+     "Before": [
+      {
+       "Pattern": "\"M[ou]'?am+[ae]r .*([AEae]l[- ])?[GKQ]h?[aeu]+([dtz][dhz]?)+af[iy]\"",
+       "Mode": "longest",
+       "Method": "Longest(used)",
+       "Text": "\"Muammer DyGeadddzafiMoammar vjtAl GaaedddtdafiMoamar uAl Gaddtafi\"",
+       "Nil": false
+      }
+     ],
+     "Shrunk": true,
+     "Alone": false,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "69-shared-replace-buffer-in-regexp",
+  "Err": "",
+  "Summary": {
+   "Cases": 31615,
+   "Seconds": 0.017443042,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-auto",
+     "Kind": "concurrent",
+     "Mode": "perl",
+     "Method": "ReplaceAllString(\u003c$0\u003e)",
+     "Pattern": "\"(?m)[^\\\\x{6C}-\\\\x{7FB70}]\"",
+     "Text": "\"kj_\\x00\\n\\x00\\U0010ffff\\U0010fffek\"",
+     "Want": "\"33:\u003ck\u003e\u003cj\u003e\u003c_\u003e\u003c\\x00\u003e\u003c\\n\u003e\u003c\\x00\u003e\u003c\\U0010ffff\u003e\u003c\\U0010fffe\u003e\u003ck\u003e \"",
+     "Got": "\"33:xx\u003e\u003cj\u003e\u003c_\u003e\u003c\\x00\u003e\u003c\\n\u003e\u003c\\x00\u003e\u003c\\U0010ffff\u003e\u003c\\U0010fffe\u003e\u003ck\u003e \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-backtrack",
+     "Kind": "concurrent",
+     "Mode": "perl",
+     "Method": "ReplaceAllString($1|${2}$name$$)",
+     "Pattern": "\"(?m)[^\\\\x{6C}-\\\\x{7FB70}]\"",
+     "Text": "\"k\\U0007fb71\\U0007fb71(\\U0007fb82\"",
+     "Want": "\"10:|$|$|$|$|$ \"",
+     "Got": "\"10: $|$|$|$|$ \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-nfa",
+     "Kind": "concurrent",
+     "Mode": "perl",
+     "Method": "ReplaceAllString($1|${2}$name$$)",
+     "Pattern": "\"(?m)[^\\\\x{6C}-\\\\x{7FB70}]\"",
+     "Text": "\"\\x1a\\x15\"",
+     "Want": "\"4:|$|$ \"",
+     "Got": "\"4:\u003c$|$ \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-onepass",
+     "Kind": "concurrent",
+     "Mode": "perl",
+     "Method": "ReplaceAllString(${9}$0_999999999$_ )",
+     "Pattern": "\"(?m)[^\\\\x{6C}-\\\\x{7FB70}]\"",
+     "Text": "\"k\\U0007fb71\\U0007fb71(\\U0007fb82\"",
+     "Want": "\"5:      \"",
+     "Got": "\"5:\u003c     \"",
+     "Batch": 1,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "concurrent",
+     "Mode": "longest",
+     "Method": "ReplaceAllLiteralString",
+     "Pattern": "\"M[ou]'?am+[ae]r .*([AEae]l[- ])?[GKQ]h?[aeu]+([dtz][dhz]?)+af[iy]\"",
+     "Text": "\"Moammmar hgGaazdafi\\nBMo'ammmar upjGhaaddafiMu'amar ofBKaazdhafy\"",
+     "Want": "\"6:$1\\nB$1 \"",
+     "Got": "\"6:$\\n\\nB$1 \"",
+     "Batch": 2,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ },
+ {
+  "Name": "70-shared-nfa-flag-in-regexp",
+  "Err": "",
+  "Summary": {
+   "Cases": 43185,
+   "Seconds": 0.024249167,
+   "Hang": "",
+   "Found": [
+    {
+     "Engine": "go-nfa",
+     "Kind": "concurrent",
+     "Mode": "longest",
+     "Method": "FindStringSubmatchIndex",
+     "Pattern": "\"(?s)(\\\\A)((?:|a))(\\u043c\\u0438\\u0440)(a)(0)?()?(\\u2126)|(k)(^)?([\\\\x{6FF}-\\\\x{8642C}\\\\x{57}-\\\\x{65}])?(a*?)(\\\\B)($)\"",
+     "Text": "\"\\u0438_\\U0008642b\\U0008642ce\\u2126aaWk_X0\\u043c\\xdb\\U0008642c\\u0438ka\\xffak]a\\xbe0b\\u06ffa\\U0008642c \\U0008642c\\u0700\\u0438_\\U0008642b\\U0008642ce\\u2126aaWk_X0\\u043c\\u06fe0b\\u06ffa\\U0008642c \\xf2\\x86\\x90\"",
+     "Want": "\"nil \"",
+     "Got": "\"[73 74 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 73 74 -1 -1 -1 -1 74 74 74 74 74 74 ] \"",
+     "Batch": 0,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    },
+    {
+     "Engine": "go-tiny",
+     "Kind": "concurrent",
+     "Mode": "longest",
+     "Method": "FindAllIndex(3)",
+     "Pattern": "\"(?s)(\\\\A)((?:|a))(\\u043c\\u0438\\u0440)(a)(0)?()?(\\u2126)|(k)(^)?([\\\\x{6FF}-\\\\x{8642C}\\\\x{57}-\\\\x{65}])?(a*?)(\\\\B)($)\"",
+     "Text": "\"Xk[aaa\\u043c\\u0438\\u0440a\\u2126ka d\"",
+     "Want": "\"nil \"",
+     "Got": "\"[[1 4 ] ] \"",
+     "Batch": 0,
+     "Before": null,
+     "Shrunk": false,
+     "Alone": false,
+     "Nil": false
+    }
+   ]
+  },
+  "Repeats": true,
+  "Long": false
+ }
+]

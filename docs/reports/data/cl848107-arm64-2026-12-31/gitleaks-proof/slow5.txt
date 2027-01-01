@@ -1,0 +1,100 @@
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5910407541 ns/op
+BenchmarkOneProcessor/net 1 2752159416 ns/op
+BenchmarkScanWall 1 981356792 ns/op
+BenchmarkScanCPU 1 7079250000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5662220333 ns/op
+BenchmarkOneProcessor/net 1 2741019417 ns/op
+BenchmarkScanWall 1 922261291 ns/op
+BenchmarkScanCPU 1 6607906000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5737284250 ns/op
+BenchmarkOneProcessor/net 1 2766119208 ns/op
+BenchmarkScanWall 1 948934542 ns/op
+BenchmarkScanCPU 1 6775037000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5656234417 ns/op
+BenchmarkOneProcessor/net 1 2768966083 ns/op
+BenchmarkScanWall 1 943961917 ns/op
+BenchmarkScanCPU 1 6755945000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5690567709 ns/op
+BenchmarkOneProcessor/net 1 2773665417 ns/op
+BenchmarkScanWall 1 946938583 ns/op
+BenchmarkScanCPU 1 6780807000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5656648792 ns/op
+BenchmarkOneProcessor/net 1 2756241583 ns/op
+BenchmarkScanWall 1 972516000 ns/op
+BenchmarkScanCPU 1 7044135000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5686820708 ns/op
+BenchmarkOneProcessor/net 1 2760761125 ns/op
+BenchmarkScanWall 1 928841417 ns/op
+BenchmarkScanCPU 1 6584223000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5668670334 ns/op
+BenchmarkOneProcessor/net 1 2748219459 ns/op
+BenchmarkScanWall 1 980397375 ns/op
+BenchmarkScanCPU 1 7069625000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5656762625 ns/op
+BenchmarkOneProcessor/net 1 2759816791 ns/op
+BenchmarkScanWall 1 950879458 ns/op
+BenchmarkScanCPU 1 6861895000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5693304333 ns/op
+BenchmarkOneProcessor/net 1 2745593875 ns/op
+BenchmarkScanWall 1 1000257000 ns/op
+BenchmarkScanCPU 1 7284377000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5651383792 ns/op
+BenchmarkOneProcessor/net 1 2753391084 ns/op
+BenchmarkScanWall 1 948574041 ns/op
+BenchmarkScanCPU 1 6749475000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5685909625 ns/op
+BenchmarkOneProcessor/net 1 2764412792 ns/op
+BenchmarkScanWall 1 950971750 ns/op
+BenchmarkScanCPU 1 6743726000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5691742583 ns/op
+BenchmarkOneProcessor/net 1 2776257792 ns/op
+BenchmarkScanWall 1 996410583 ns/op
+BenchmarkScanCPU 1 7299292000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5685396792 ns/op
+BenchmarkOneProcessor/net 1 2766693208 ns/op
+BenchmarkScanWall 1 932511125 ns/op
+BenchmarkScanCPU 1 6605357000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5687394167 ns/op
+BenchmarkOneProcessor/net 1 2773450083 ns/op
+BenchmarkScanWall 1 925639625 ns/op
+BenchmarkScanCPU 1 6626160000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5654416125 ns/op
+BenchmarkOneProcessor/net 1 2768636417 ns/op
+BenchmarkScanWall 1 957854417 ns/op
+BenchmarkScanCPU 1 6875162000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5658807250 ns/op
+BenchmarkOneProcessor/net 1 2751132542 ns/op
+BenchmarkScanWall 1 934798584 ns/op
+BenchmarkScanCPU 1 6680148000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5651133084 ns/op
+BenchmarkOneProcessor/net 1 2742891000 ns/op
+BenchmarkScanWall 1 943364625 ns/op
+BenchmarkScanCPU 1 6758791000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5693499042 ns/op
+BenchmarkOneProcessor/net 1 2766289458 ns/op
+BenchmarkScanWall 1 953587208 ns/op
+BenchmarkScanCPU 1 6773626000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 5687564042 ns/op
+BenchmarkOneProcessor/net 1 2750599583 ns/op
+BenchmarkScanWall 1 963553875 ns/op
+BenchmarkScanCPU 1 6835813000 ns/op

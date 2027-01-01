@@ -1,0 +1,13 @@
+# Fault: after a match that began at once, the next place is passed by.
+--- a/exec.go
++++ b/exec.go
+@@ -576,6 +576,9 @@
+ // the backtracker alone then finds it faster, unless the text or the program is
+ // large. If the caller holds a worker, its DFAs are used, and ncap is at least 2.
+ func (re *Regexp) findNext(w *dfaWorker, b []byte, s string, pos int, ncap int, dstCap []int, near int) []int {
++	if w != nil && near == 0 && pos+1 < len(b)+len(s) {
++		pos++
++	}
+ 	if near < dfaNear && ncap > 2 && re.onepass == nil {
+ 		if len(re.prog.Inst) <= dfaNearProg && len(b)+len(s) < re.maxBitStateLen {
+ 			return re.findNoDFA(nil, b, s, pos, ncap, dstCap)

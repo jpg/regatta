@@ -1,0 +1,12 @@
+# Fault: the backtracker meets marks that an earlier search left.
+--- a/backtrack.go
++++ b/backtrack.go
+@@ -97,7 +97,7 @@
+ 		b.visited = make([]uint32, visitedSize, maxBacktrackVector/visitedBits)
+ 	} else {
+ 		b.visited = b.visited[:visitedSize]
+-		clear(b.visited)
++		clear(b.visited[min(1, len(b.visited)):])
+ 	}
+ 
+ 	if cap(b.cap) < ncap {

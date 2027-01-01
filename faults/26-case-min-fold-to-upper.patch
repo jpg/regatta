@@ -1,0 +1,20 @@
+# Fault: minFoldRune returns the upper-case letter, taken to be the smallest of its case variants. U+212A (Kelvin sign) is its own upper case, so (?i) with it needs three bytes of text and k is rejected as too short.
+# Matcher: compile
+# Witness: regexp.MustCompile("(?i)\u212a").FindStringIndex("k"), want [0 1], got []
+# Go tests: fail
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -381,12 +381,7 @@
+ 	if r < minFold || r > maxFold {
+ 		return r
+ 	}
+-	m := r
+-	r0 := r
+-	for r = unicode.SimpleFold(r); r != r0; r = unicode.SimpleFold(r) {
+-		m = min(m, r)
+-	}
+-	return m
++	return unicode.ToUpper(r)
+ }
+ 
+ // op pushes a regexp with the given op onto the stack

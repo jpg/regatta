@@ -1,0 +1,39 @@
+$ bin/check run -small -engines cl848107
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 26752
+418165312 cases in 132.3s: 0 in turn with other patterns, 0 from 8 goroutines at once
+428048 patterns, 44400 refused by Go. Sources: go-exhaustive 428048. Modes: longest 214024, perl 214024
+20822656 texts: 5970906 matched, 0 nearly matched, 14851750 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+dfa              104541328            0           0            0            0            0            0
+dfa-all          104541328            0           0            0            0            0            0
+dfa-pause        104541328            0           0            0            0            0            0
+dfa-tiny         104541328            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+dfa                 46503660              0            0            0     61882166            0            0
+dfa-all             53301577         448271            0            0     54635978            0            0
+dfa-pause           53301577         448271            0            0     54635978            0            0
+dfa-tiny            53114416         436380       199052            0     54635978       388096            0
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+no differences
+      117.02 real       256.50 user         5.43 sys
+            93978624  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5960  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+              100631  signals received
+               33678  voluntary context switches
+              686092  involuntary context switches
+       1333838083430  instructions retired
+        453118826242  cycles elapsed
+            79364672  peak memory footprint
+exit 0

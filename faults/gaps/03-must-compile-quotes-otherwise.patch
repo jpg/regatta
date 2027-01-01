@@ -1,0 +1,11 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -317,7 +317,7 @@
+ func MustCompile(str string) *Regexp {
+ 	regexp, err := Compile(str)
+ 	if err != nil {
+-		panic(`regexp: Compile(` + quote(str) + `): ` + err.Error())
++		panic(`regexp: Compile(` + strconv.Quote(str) + `): ` + err.Error())
+ 	}
+ 	return regexp
+ }

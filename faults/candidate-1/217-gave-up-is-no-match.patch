@@ -1,0 +1,12 @@
+# Fault: when the DFA gives up between two matches, the rest have none.
+--- a/exec.go
++++ b/exec.go
+@@ -593,7 +593,7 @@
+ 	case result == dfaMatch:
+ 		return re.findGroups(b, s, start, end, ncap, dstCap)
+ 	}
+-	return re.findNoDFA(nil, b, s, pos, ncap, dstCap)
++	return nil
+ }
+ 
+ // findGroups is find for a match that is known to be from start to end.

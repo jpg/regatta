@@ -1,0 +1,107 @@
+# Fault: when all matches have the same length in bytes, the start is computed from the end without the reverse pass. The length of a literal that ignores case is taken from its own runes, but a rune that folds to one of them can be longer: the Kelvin sign for k, the long s for s.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile("(?i)key[0-9]")
+#	re.FindStringIndex("a \u212aey7") // right: [2 8], wrong: [4 8]
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -54,11 +54,13 @@
+ 	prog    *syntax.Prog
+ 	forward bool           // unanchored leftmost-first if true, anchored leftmost-longest otherwise
+ 	cond    syntax.EmptyOp // empty-width conditions required at start of match
++	size    int            // length in bytes of every match, or -1
+ }
+ 
+ type dfaProg struct {
+ 	prog weak.Pointer[syntax.Prog] // tells a live entry from one whose key address was reused
+ 	rev  *syntax.Prog
++	size int          // length in bytes of every match, or -1
+ 	pool sync.Pool    // of *dfaMachine
+ 	skip atomic.Int32 // searches left to the other engines, see dfaBackoff
+ }
+@@ -93,11 +95,12 @@
+ 	if err != nil {
+ 		panic("regexp: recompiling " + re.expr + ": " + err.Error())
+ 	}
+-	rev, err := syntax.Compile(reverseRegexp(syn.Simplify()))
++	syn = syn.Simplify()
++	rev, err := syntax.Compile(reverseRegexp(syn))
+ 	if err != nil {
+ 		panic("regexp: recompiling " + re.expr + ": " + err.Error())
+ 	}
+-	p := &dfaProg{prog: weak.Make(re.prog), rev: rev}
++	p := &dfaProg{prog: weak.Make(re.prog), rev: rev, size: matchSizeOf(syn)}
+ 	dfaProgs.Store(k, p)
+ 	runtime.AddCleanup(re.prog, func(p *dfaProg) { dfaProgs.CompareAndDelete(k, p) }, p)
+ 	return p
+@@ -140,6 +143,50 @@
+ 		slices.Reverse(r.Sub)
+ 	}
+ 	return &r
++}
++
++// matchSizeOf returns the length in bytes of the strings that re matches,
++// or -1 if they can differ in length.
++func matchSizeOf(re *syntax.Regexp) int {
++	switch re.Op {
++	case syntax.OpEmptyMatch, syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,
++		syntax.OpWordBoundary, syntax.OpNoWordBoundary:
++		return 0
++	case syntax.OpLiteral:
++		n := 0
++		for _, r := range re.Rune {
++			if r == utf8.RuneError {
++				return -1 // also matches an invalid byte
++			}
++			n += utf8.RuneLen(r)
++		}
++		return n
++	case syntax.OpCharClass:
++		if n := len(re.Rune); n > 0 && re.Rune[n-1] < utf8.RuneSelf {
++			return 1
++		}
++	case syntax.OpCapture:
++		return matchSizeOf(re.Sub[0])
++	case syntax.OpConcat:
++		n := 0
++		for _, sub := range re.Sub {
++			m := matchSizeOf(sub)
++			if m < 0 {
++				return -1
++			}
++			n += m
++		}
++		return n
++	case syntax.OpAlternate:
++		n := matchSizeOf(re.Sub[0])
++		for _, sub := range re.Sub[1:] {
++			if matchSizeOf(sub) != n {
++				return -1
++			}
++		}
++		return n
++	}
++	return -1
+ }
+ 
+ // dfaContext reduces r to the only properties syntax.EmptyOpContext looks at.
+@@ -421,6 +468,9 @@
+ 	end, ok = dfaForward(&m.fwd, fwd, s, pos, earliest, index)
+ 	if !ok || end < 0 || earliest {
+ 		return -1, end, ok
++	}
++	if rev.size >= 0 {
++		return end - rev.size, end, true
+ 	}
+ 	start, ok = dfaReverse(&m.rev, rev, s, pos, end)
+ 	if start < 0 {
+@@ -487,7 +537,7 @@
+ 		return -1, -1, false
+ 	}
+ 	fwd := dfa{prog: re.prog, forward: true, cond: re.cond}
+-	rev := dfa{prog: p.rev}
++	rev := dfa{prog: p.rev, size: p.size}
+ 	m := p.get(re.prog)
+ 	m.fwd.hook, m.rev.hook = re.hook, re.hook // hook
+ 	usePrefix := re.prefix != "" && re.onepass == nil

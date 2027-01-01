@@ -1,0 +1,41 @@
+# Fault: the threads of all states share one slice, which reset uses again from the start, but the start states are kept because they do not depend on the text. They and the states they lead to then have the threads of newer states.
+# Shows with: All with MaxStates 8 (default limits too, after 2,048 states, the 64 skipped searches and a reset)
+# Witness:
+#	h := &regexp.Hook{All: true, MaxStates: 8, NoBackoff: true}
+#	re, _ := regexp.CompileHook(`.\b.+`, false, h)
+#	re.FindStringIndex("éa")
+#	re.FindStringIndex("bcbbé")
+#	re.FindStringIndex("aécab")
+#	re.FindStringIndex("aé") // right: [0 3], wrong: [1 3]
+# Needs: a full cache and earlier searches with the same Regexp
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -79,6 +79,7 @@
+ 	stack   []uint32
+ 	leaves  []uint32
+ 	kernel  []uint32
++	insts   []uint32 // backing store of the insts of all states
+ 	key     []byte
+ 	hook    *Hook // hook
+ }
+@@ -184,7 +185,7 @@
+ func (c *dfaCache) reset() {
+ 	c.hook.or().Resets.Add(1) // hook
+ 	clear(c.states)
+-	c.starts = [4]*dfaState{}
++	c.insts = c.insts[:0]
+ }
+ 
+ func (c *dfaCache) intern(insts []uint32, prev rune, flags uint8) *dfaState {
+@@ -198,7 +199,9 @@
+ 	if len(c.states) >= c.hook.maxStates() { // hook
+ 		return nil
+ 	}
+-	st := &dfaState{insts: slices.Clone(insts), prev: prev, flags: flags}
++	n := len(c.insts)
++	c.insts = append(c.insts, insts...)
++	st := &dfaState{insts: c.insts[n:len(c.insts):len(c.insts)], prev: prev, flags: flags}
+ 	c.states[string(c.key)] = st
+ 	return st
+ }

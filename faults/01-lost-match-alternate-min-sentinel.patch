@@ -1,0 +1,23 @@
+# Fault: minInputLen was rewritten as one loop that uses 0 as "no length yet". An empty branch also has length 0, so a later longer branch replaces it and short texts are rejected as too short.
+# Matcher: api
+# Witness: regexp.MustCompile(`x(?:|abc)`).FindStringIndex("x"), want [0 1], got []
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -294,12 +294,10 @@
+ 		}
+ 		return l
+ 	case syntax.OpAlternate:
+-		l := minInputLen(re.Sub[0])
+-		var lnext int
+-		for _, sub := range re.Sub[1:] {
+-			lnext = minInputLen(sub)
+-			if lnext < l {
+-				l = lnext
++		l := 0
++		for _, sub := range re.Sub {
++			if n := minInputLen(sub); l == 0 || n < l {
++				l = n
+ 			}
+ 		}
+ 		return l

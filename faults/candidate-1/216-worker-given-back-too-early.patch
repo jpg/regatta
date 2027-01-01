@@ -1,0 +1,12 @@
+# Fault: two searches at once can use the same DFA.
+--- a/regexp.go
++++ b/regexp.go
+@@ -784,7 +784,7 @@
+ 		var w *dfaWorker
+ 		if re.onepass == nil && re.useDFA(end, ncap) {
+ 			w = getDFAWorker()
+-			dfaWorkers.pool.Put(w) // nobody gets it while it is busy
++			putDFAWorker(w)
+ 		}
+ 		var matches []int
+ 		near := math.MaxInt // bytes before the last match

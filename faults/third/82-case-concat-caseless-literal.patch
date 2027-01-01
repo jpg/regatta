@@ -1,0 +1,37 @@
+# Fault: The parser now joins neighbouring literals with different case flags when one of them has no letters. The joined literal takes the flag of the left one, so letters after a digit or a dash lose (?i).
+# Matcher: compile
+# Witness: regexp.MustCompile(`1(?i:a)`).FindStringIndex("1a"), want [0 2], got []
+# Go tests: fail
+--- a/hooked/regexp/syntax/parse.go
++++ b/hooked/regexp/syntax/parse.go
+@@ -344,9 +344,12 @@
+ 
+ 	re1 := p.stack[n-1]
+ 	re2 := p.stack[n-2]
+-	if re1.Op != OpLiteral || re2.Op != OpLiteral || re1.Flags&FoldCase != re2.Flags&FoldCase {
++	if re1.Op != OpLiteral || re2.Op != OpLiteral {
+ 		return false
+ 	}
++	if re1.Flags&FoldCase != re2.Flags&FoldCase && !caseless(re1.Rune) && !caseless(re2.Rune) {
++		return false
++	}
+ 
+ 	// Push re1 into re2.
+ 	re2.Rune = append(re2.Rune, re1.Rune...)
+@@ -364,6 +367,16 @@
+ 	return false // did not push r
+ }
+ 
++// caseless reports whether case folding makes no difference to s.
++func caseless(s []rune) bool {
++	for _, r := range s {
++		if unicode.SimpleFold(r) != r {
++			return false
++		}
++	}
++	return true
++}
++
+ // literal pushes a literal regexp for the rune r on the stack.
+ func (p *parser) literal(r rune) {
+ 	re := p.newRegexp(OpLiteral)

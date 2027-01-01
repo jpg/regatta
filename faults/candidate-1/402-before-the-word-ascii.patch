@@ -1,0 +1,12 @@
+# Fault: the part before the word is thought to read ASCII only.
+--- a/need.go
++++ b/need.go
+@@ -82,7 +82,7 @@
+ 		}
+ 		rs := inst.Rune
+ 		n.reads[utf8.RuneSelf] = n.reads[utf8.RuneSelf] || inst.Op == syntax.InstRuneAny || inst.Op == syntax.InstRuneAnyNotNL ||
+-			len(rs) > 0 && rs[len(rs)-1] >= utf8.RuneSelf || len(rs) == 1 && syntax.Flags(inst.Arg)&syntax.FoldCase != 0
++			len(rs) == 1 && syntax.Flags(inst.Arg)&syntax.FoldCase != 0
+ 	}
+ 	for _, r := range n.reads {
+ 		all = all && r

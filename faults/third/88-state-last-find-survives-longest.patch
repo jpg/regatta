@@ -1,0 +1,48 @@
+# Fault: FindStringIndex remembers its last text and result, for callers that ask twice. Longest does not drop them, so the same text still gets the leftmost-first answer.
+# Matcher: api
+# Witness: re := regexp.MustCompile(`a|ab`); re.FindStringIndex("ab"); re.Longest(); re.FindStringIndex("ab"), want [0 2], got [0 1] (alone in a new process it gives [0 2])
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -69,6 +69,7 @@
+ 	"strconv"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"unicode"
+ 	"unicode/utf8"
+ )
+@@ -93,6 +94,8 @@
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
+ 
++	lastFind atomic.Pointer[lastFind] // last result of FindStringIndex
++
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+ 	longest bool // whether regexp prefers leftmost-longest match
+@@ -217,6 +220,12 @@
+ 	return regexp, nil
+ }
+ 
++// lastFind is a text and where the match in it is, or nil.
++type lastFind struct {
++	s   string
++	loc []int
++}
++
+ // Pools of *machine for use during (*Regexp).find,
+ // split up by the size of the execution queues.
+ // matchPool[i] machines have queue size matchSize[i].
+@@ -853,7 +862,11 @@
+ // The match itself is at s[m[0]:m[1]].
+ // The return value is nil for no match.
+ func (re *Regexp) FindStringIndex(s string) (m []int) {
++	if l := re.lastFind.Load(); l != nil && l.s == s {
++		return slices.Clone(l.loc)
++	}
+ 	m = re.find(nil, nil, s, 0, 2, nil)
++	re.lastFind.Store(&lastFind{s, slices.Clone(m)})
+ 	if m == nil {
+ 		return nil
+ 	}

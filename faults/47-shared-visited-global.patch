@@ -1,0 +1,21 @@
+# Fault: The visited table of the backtracker is one table for the whole package instead of one per pooled state, to save memory. Searches running at the same time mark or clear each other's positions.
+# Matcher: backtrack
+# Witness: re := regexp.MustCompile(`(\w+)-(\w+)`); 8 goroutines at once share re, each repeating for every s in []string{"abcdefgh-ijkl", "  abc-defghijk", "abcdefghijkl", "a-b"}: re.FindStringIndex(s), want what one goroutine gets, got different results from call to call, for example [] for "abcdefgh-ijkl" (want [0 13])
+# Go tests: pass
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -46,10 +46,13 @@
+ 
+ var bitStatePool sync.Pool
+ 
++// visitedTable is large enough for any search that uses the backtracker.
++var visitedTable [maxBacktrackVector / visitedBits]uint32
++
+ func newBitState() *bitState {
+ 	b, ok := bitStatePool.Get().(*bitState)
+ 	if !ok {
+-		b = new(bitState)
++		b = &bitState{visited: visitedTable[:]}
+ 	}
+ 	return b
+ }

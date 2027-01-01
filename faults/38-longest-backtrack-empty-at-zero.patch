@@ -1,0 +1,15 @@
+# Fault: After a leftmost-longest attempt the backtracker checks that the match end is greater than 0 instead of at least 0, so an empty match at the start of the text is not seen.
+# Matcher: backtrack
+# Witness: regexp.MustCompilePOSIX(`a*`).FindStringIndex("ba"), want [0 0], got [1 2]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -298,7 +298,7 @@
+ 		}
+ 	}
+ 
+-	return longest && len(b.matchcap) > 1 && b.matchcap[1] >= 0
++	return longest && len(b.matchcap) > 1 && b.matchcap[1] > 0
+ }
+ 
+ // backtrack runs a backtracking search of prog on the input starting at pos.

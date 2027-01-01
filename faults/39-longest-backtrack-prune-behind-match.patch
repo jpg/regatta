@@ -1,0 +1,16 @@
+# Fault: In leftmost-longest mode the backtracker skips the second side of an alternation when it starts before the end of the best match so far. That side can still reach further.
+# Matcher: backtrack
+# Witness: regexp.MustCompilePOSIX(`[ab]|abc`).FindStringIndex("abcd"), want [0 3], got [0 1]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -179,6 +179,9 @@
+ 			// later.
+ 			if arg {
+ 				// Finished inst.Out; try inst.Arg.
++				if longest && len(b.matchcap) > 1 && pos < b.matchcap[1] {
++					continue // already have a match past here
++				}
+ 				arg = false
+ 				pc = inst.Arg
+ 				goto CheckAndLoop

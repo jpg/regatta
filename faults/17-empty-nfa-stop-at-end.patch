@@ -1,0 +1,16 @@
+# Fault: The NFA stops as soon as the text is used up and no threads are left. It still has to try a match that starts at the end of the text, which can only be an empty one.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`b*$`).FindReaderIndex(strings.NewReader("ba")), want [2 2], got []
+# Go tests: fail
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -237,6 +237,9 @@
+ 			r1, width1 = i.step(pos + width)
+ 		}
+ 		runq, nextq = nextq, runq
++		if width == 0 && len(runq.dense) == 0 {
++			break // no text and no threads left
++		}
+ 	}
+ 	m.clear(nextq)
+ 	return m.matched

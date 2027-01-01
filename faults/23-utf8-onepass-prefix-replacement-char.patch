@@ -1,0 +1,23 @@
+# Fault: onePassPrefix lets U+FFFD into the literal prefix. The prefix is compared as bytes, so it no longer matches invalid UTF-8 in the text.
+# Matcher: onepass
+# Witness: regexp.MustCompile(`^a\x{FFFD}`).FindStringIndex("a\xffbc"), want [0 2], got []
+# Go tests: pass
+--- a/hooked/regexp/onepass.go
++++ b/hooked/regexp/onepass.go
+@@ -9,7 +9,6 @@
+ 	"slices"
+ 	"strings"
+ 	"unicode"
+-	"unicode/utf8"
+ )
+ 
+ // "One-pass" regexp execution.
+@@ -56,7 +55,7 @@
+ 
+ 	// Have prefix; gather characters.
+ 	var buf strings.Builder
+-	for iop(i) == syntax.InstRune && len(i.Rune) == 1 && syntax.Flags(i.Arg)&syntax.FoldCase == 0 && i.Rune[0] != utf8.RuneError {
++	for iop(i) == syntax.InstRune && len(i.Rune) == 1 && syntax.Flags(i.Arg)&syntax.FoldCase == 0 {
+ 		buf.WriteRune(i.Rune[0])
+ 		pc, i = i.Out, &p.Inst[i.Out]
+ 	}

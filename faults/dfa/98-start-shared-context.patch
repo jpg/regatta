@@ -1,0 +1,20 @@
+# Fault: if the program has no condition at the very start (cond is 0), searches that do not start at the beginning of the text share one start state, as if a space came before. A condition inside an alternation still looks at the rune before.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile(`a|\Bb`)
+#	re.FindAllStringIndex("ab", -1) // right: [[0 1] [1 2]], wrong: [[0 1]]
+# Needs: a search that starts after a word character or a newline, as the second one of FindAll does
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -168,6 +168,10 @@
+ // start returns the state before the first rune, given the rune r before it.
+ func (c *dfaCache) start(d *dfa, r rune) *dfaState {
+ 	ctx := dfaContext(r)
++	if d.forward && d.cond == 0 && ctx >= 0 {
++		// No condition at the start of the match looks at the rune before it.
++		ctx = ' '
++	}
+ 	if st := c.starts[dfaContextIndex(ctx)]; st != nil {
+ 		return st
+ 	}

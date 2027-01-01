@@ -1,0 +1,34 @@
+# Fault: The NFA machine keeps its own copy of the longest flag, but sets it only when the machine is allocated. A pooled machine keeps the mode of the pattern that used it first.
+# Matcher: nfa
+# Witness: regexp.MustCompile(`a|ab`).FindReaderIndex(strings.NewReader("ab")); regexp.MustCompilePOSIX(`a|ab`).FindReaderIndex(strings.NewReader("ab")), want [0 2], got [0 1] (alone in a new process it gives [0 2])
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -41,6 +41,7 @@
+ 	q0, q1   queue        // two queues for runq, nextq
+ 	pool     []*thread    // pool of available threads
+ 	matched  bool         // whether a match was found
++	longest  bool         // whether to look for the leftmost-longest match
+ 	matchcap []int        // capture information for the match
+ 
+ 	inputs inputs
+@@ -258,7 +259,7 @@
+ // which starts at position pos and ends at nextPos.
+ // nextCond gives the setting for the empty-width flags after c.
+ func (m *machine) step(runq, nextq *queue, pos, nextPos int, c rune, nextCond *lazyFlag) {
+-	longest := m.re.longest
++	longest := m.longest
+ 	for j := 0; j < len(runq.dense); j++ {
+ 		d := &runq.dense[j]
+ 		t := d.t
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -234,7 +234,7 @@
+ func (re *Regexp) get() *machine {
+ 	m, ok := matchPool[re.mpool].Get().(*machine)
+ 	if !ok {
+-		m = new(machine)
++		m = &machine{longest: re.longest}
+ 	}
+ 	m.re = re
+ 	m.p = re.prog

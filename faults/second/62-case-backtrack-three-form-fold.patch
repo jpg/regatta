@@ -1,0 +1,29 @@
+# Fault: The backtracker compares a case-insensitive letter by one folding step in each direction. That covers letters with two or three forms, but not those with four, such as theta.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`(?i)Θ`).FindStringIndex("\u03d1"), want [0 2], got []
+# Go tests: pass
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -17,6 +17,7 @@
+ import (
+ 	"github.com/jpg/regatta/hooked/regexp/syntax"
+ 	"sync"
++	"unicode"
+ )
+ 
+ // A job is an entry on the backtracker's job stack. It holds
+@@ -205,7 +206,13 @@
+ 
+ 		case syntax.InstRune:
+ 			r, width := i.step(pos)
+-			if !inst.MatchRune(r) {
++			if len(inst.Rune) == 1 {
++				// Case-insensitive literal.
++				r0 := inst.Rune[0]
++				if r != r0 && unicode.SimpleFold(r0) != r && unicode.SimpleFold(r) != r0 {
++					continue
++				}
++			} else if !inst.MatchRune(r) {
+ 				continue
+ 			}
+ 			pos += width

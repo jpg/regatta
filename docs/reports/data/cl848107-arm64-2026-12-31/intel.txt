@@ -1,0 +1,23 @@
+Run at commit c7eb0cf in a Linux container on an Intel(R) Xeon(R) Processor @ 2.10GHz, 4 virtual CPUs, linux/amd64, go1.27.5.
+Copied from the summary of the run, not from the raw output files.
+
+bin/check run -engines cl848107 -seed 2000 -cases 1000000000 -hang 2m
+1000026788 cases in 1054.6s: 40600372 in turn with other patterns, 355949440 from 8 goroutines at once
+Each of dfa, dfa-all, dfa-pause, dfa-tiny: 250006697 cases, 0 declined, 0 different
+Searches: DFA answered, DFA + groups, DFA gave up, then skipped, DFA not used, cache reset, no start
+dfa 238542917 130900 0 0 275893823 0 0
+dfa-all 322409891 63980294 0 0 128177455 0 0
+dfa-pause 321851188 63777649 14366 746982 128177455 8459 0
+dfa-tiny 294824976 54592301 36972908 0 128177455 66278581 0
+
+bin/check run -engines cl848107 -long -seed 2000 -for 5m -hang 2m
+9014232 cases in 300.2s: 2453664 in turn with other patterns, 1995456 from 8 goroutines at once
+Each of the four: 2253558 cases, 0 different
+dfa 76089773 321656 68 1731 72019742 11 0
+dfa-all 91886250 21648570 81 2608 34895461 14 0
+dfa-pause 91818788 21611795 1994 104932 34895461 1756 0
+dfa-tiny 89849260 20742942 2945307 0 34895461 8127674 0
+
+The full-cache run again, on the same Intel container, at commit 8702164:
+bin/check run -engines dfa-full -states -seed 2100 -for 60s -hang 2m
+60934 cases, 11464 gave up, 7447 cache resets, no differences

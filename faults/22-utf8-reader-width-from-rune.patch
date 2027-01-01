@@ -1,0 +1,14 @@
+# Fault: The reader input takes the width from the rune instead of from ReadRune. An invalid byte is read as U+FFFD with width 1, but U+FFFD is three bytes long, so later positions are too large.
+# Matcher: api
+# Witness: regexp.MustCompile(`b`).FindReaderIndex(strings.NewReader("\xffb")), want [1 2], got [3 4]
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -479,6 +479,7 @@
+ 		i.atEOT = true
+ 		return endOfText, 0
+ 	}
++	w = utf8.RuneLen(r)
+ 	i.pos += w
+ 	i.n++ // hook
+ 	return r, w

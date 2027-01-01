@@ -1,0 +1,12 @@
+# Fault: the start is one byte early after a run of the same state.
+--- a/dfapos.go
++++ b/dfapos.go
+@@ -177,7 +177,7 @@
+ 		if to == st {
+ 			for i > pos && s[i-1] < utf8.RuneSelf && next[st+uint32(ascii[s[i-1]])] == step {
+ 				if i--; step&hit != 0 {
+-					start = i + 1
++					start = i
+ 				}
+ 			}
+ 		}

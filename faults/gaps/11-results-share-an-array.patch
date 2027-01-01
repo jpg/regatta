@@ -1,0 +1,14 @@
+--- a/regexp.go
++++ b/regexp.go
+@@ -995,8 +995,10 @@
+ // allIndex returns the locations of at most n matches for re in b.
+ func (re *Regexp) allIndex(b []byte, n int) iter.Seq[[]int] {
+ 	return func(yield func([]int) bool) {
++		var all []int
+ 		for m := range re.matches("", b, n, 2) {
+-			if !yield([]int{m[0], m[1]}) {
++			all = append(all, m[0], m[1])
++			if !yield(all[len(all)-2:]) {
+ 				break
+ 			}
+ 		}

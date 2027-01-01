@@ -1,0 +1,14 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -382,9 +382,9 @@
+ 	st := uint32(len(d.next))
+ 	d.index[i] = st
+ 	d.next = addZeros(d.next, int(d.stride))
+-	start := uint32(len(d.pcs))
++	start := uint32(uint16(len(d.pcs)))
+ 	d.pcs = append(d.pcs, threads...)
+-	d.states = append(d.states, dfaState{context, start, uint32(len(d.pcs)), h})
++	d.states = append(d.states, dfaState{context, start, start + uint32(len(threads)), h})
+ 	return st
+ }
+ 

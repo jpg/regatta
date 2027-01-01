@@ -1,0 +1,66 @@
+
+## at-most-nine-groups | never 704 | parts new 1
+    ... groups : 10 to 15
+    part onepass.go:368 onePassRunes[pc] = []rune{} inst.Next = []uint32{inst.Out} break
+    pair: a literal with a character with four cases, with a pattern used from 8 goroutines: 256 times
+    pair: nested 10 to 99 deep, with a pattern used from 8 goroutines: 136 times
+
+## jumps-without-B-and-word-boundaries | never 1772 | parts new 0
+    ... : \B
+    pair: a pattern that is one literal with a character whose other case takes more or fewer bytes, with a match of 64 to 255 bytes: 1071 times
+
+## no-callbacks-that-search | never 526 | parts new 0
+
+## no-character-at-an-edge-of-UTF-8 | never 847 | parts new 1
+    a class with a range that ends at ... : U+007F, U+0080, U+10000, U+D7FF, U+E000, U+FFFF
+    a class with a range that starts at ... : U+07FF, U+10000, U+D7FF, U+E000
+    a literal with ... : NUL, U+007F, U+0080, U+07FF, U+0800, U+10000, U+10FFFF, U+D7FF, U+E000, U+FFFF, a surrogate
+    a pattern that starts with ... : NUL, U+0800, U+D7FF, U+E000, U+FFFF, a surrogate
+    a text with ... : U+D7FF, U+E000
+    part onepass.go:368 onePassRunes[pc] = []rune{} inst.Next = []uint32{inst.Out} break
+
+## no-character-with-a-case-outside-its-script | never 811 | parts new 0
+    a literal with ... : a character with another case in ASCII (K, a character with four cases, ſ)
+    a pattern that starts with ... : a character with another case in ASCII (K, a character with four cases, ſ)
+    pair: a class with a range that starts at U+0800, with a pattern used from 8 goroutines: 311 times
+
+## no-invalid-bytes-in-texts | never 695 | parts new 1
+    part onepass.go:368 onePassRunes[pc] = []rune{} inst.Next = []uint32{inst.Out} break
+    pair: a pattern that starts with a control character, with a pattern used from 8 goroutines: 237 times
+    pair: matches of at least 64 to 999 characters, with a pattern used from 8 goroutines: 219 times
+
+## no-long-words-lists-nesting-or-counts | never 465 | parts new 0
+    ... choices inside one another before the first character : 100 to 499
+    a literal of ... characters : 16 to 31, 32 to 63, 64 to 255
+    a literal prefix of ... bytes : 64 to 255
+    a repeat of up to ... : 100 to 254, 255 to 499, 50 to 99
+    a sequence of ... parts : 50 to 499
+    nested ... deep : 100 to 499
+    pair: a literal with U+10000, with a pattern used from 8 goroutines: 137 times
+    pair: a pattern that starts with a character with four cases, with a pattern used from 8 goroutines: 117 times
+
+## package-functions-never-called | never 546 | parts new 23
+    ... : Copy, Longest(used), MustCompile, MustCompilePOSIX, UnmarshalText, UnmarshalText(used), regexp.Match, regexp.MatchReader, regexp.MatchString
+    part onepass.go:268 patch = true p_B_Alt, p_B_Other = p_B_Other, p_B_Alt }
+    part regexp.go:119 re2 := *re return &re2 }
+    part regexp.go:1392 newRE, err := Compile(string(text)) if err != nil {
+    part regexp.go:1394 return err }
+    pair: a pattern that is one literal with a digit, with a pattern used from 8 goroutines: 231 times
+    pair: a pattern that starts with a class that ends at a newline, with a pattern used from 8 goroutines: 183 times
+
+## templates-from-a-fixed-list | never 532 | parts new 5
+    a template with ... : $ at the end, ${ and no }, ${}, a leading zero, a letter or digit outside ASCII next to a name, an invalid byte, two digits
+    part regexp.go:1242 dst = append(dst, '$') continue
+    part regexp.go:1276 return }
+    part regexp.go:1293 return }
+    part regexp.go:1299 return }
+    pair: 2 to 3 groups, with a template with a number above the groups: 4367 times
+    pair: 10 to 15 groups, with a template with a number above the groups: 691 times
+    pair: 4 to 9 groups, with a template with a number above the groups: 583 times
+
+## wide-classes-met-only-at-their-ends | never 859 | parts new 1
+    part onepass.go:368 onePassRunes[pc] = []rune{} inst.Next = []uint32{inst.Out} break
+    pair: a class that nothing matches, with a pattern used from 8 goroutines: 291 times
+    pair: a class with a range that starts at a character with four cases, with a pattern used from 8 goroutines: 213 times
+    pair: a class with a range that ends at a character with four cases, with a pattern used from 8 goroutines: 213 times
+    pair: a pattern that holds only at the start and the end of the text, with a match with a group that ends after the next begins: 176 times

@@ -1,0 +1,15 @@
+# Fault: The compiler marks an alternation as able to match the empty string only from its left side. A star over it is then compiled as a simple loop, which gives the wrong priority to the empty match.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?:a|b*?)*`).FindStringIndex("b"), want [0 0], got [0 1]
+# Go tests: pass
+--- a/hooked/regexp/syntax/compile.go
++++ b/hooked/regexp/syntax/compile.go
+@@ -212,7 +212,7 @@
+ 	i.Out = f1.i
+ 	i.Arg = f2.i
+ 	f.out = f1.out.append(c.p, f2.out)
+-	f.nullable = f1.nullable || f2.nullable
++	f.nullable = f1.nullable
+ 	return f
+ }
+ 

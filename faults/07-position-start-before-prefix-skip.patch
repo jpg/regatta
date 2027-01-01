@@ -1,0 +1,26 @@
+# Fault: The start of the match is recorded before the prefix search moves pos, so a match found by the prefix search starts too early.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`ab+`).FindStringIndex("xxabb"), want [2 5], got [0 5]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -336,6 +336,9 @@
+ 		// so no work is duplicated and it ends up still being linear.
+ 		width := -1
+ 		for ; pos <= end && width != 0; pos += width {
++			if len(b.cap) > 0 {
++				b.cap[0] = pos
++			}
+ 			if len(re.prefix) > 0 {
+ 				// Match requires literal prefix; fast search for it.
+ 				advance := i.index(re, pos)
+@@ -347,9 +350,6 @@
+ 				pos += advance
+ 			}
+ 
+-			if len(b.cap) > 0 {
+-				b.cap[0] = pos
+-			}
+ 			if re.tryBacktrack(b, i, uint32(re.prog.Start), pos) {
+ 				// Match must be leftmost; done.
+ 				goto Match

@@ -1,0 +1,24 @@
+# Fault: The backtracker moves its start position by one byte instead of one character. It can start inside a multi-byte character, where the rest of it reads as U+FFFD.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`[^é]`).FindStringIndex("é"), want [], got [1 2]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -334,8 +334,7 @@
+ 		// This looks like it's quadratic in the size of the text,
+ 		// but we are not clearing visited between calls to TrySearch,
+ 		// so no work is duplicated and it ends up still being linear.
+-		width := -1
+-		for ; pos <= end && width != 0; pos += width {
++		for ; pos <= end; pos++ {
+ 			if len(re.prefix) > 0 {
+ 				// Match requires literal prefix; fast search for it.
+ 				advance := i.index(re, pos)
+@@ -354,7 +353,6 @@
+ 				// Match must be leftmost; done.
+ 				goto Match
+ 			}
+-			_, width = i.step(pos)
+ 		}
+ 		b.inputs.count(re, Backtrack) // hook
+ 		freeBitState(b)

@@ -1,0 +1,12 @@
+# Fault: the word can hold U+FFFD, though an invalid byte matches that too.
+--- a/need.go
++++ b/need.go
+@@ -51,7 +51,7 @@
+ 		var word []byte
+ 		for i := uint32(pc); p.Inst[i].Op == syntax.InstRune1 && len(word) < 64; i = skipNops(p, p.Inst[i].Out) {
+ 			word = utf8.AppendRune(word, p.Inst[i].Rune[0])
+-			if p.Inst[i].Rune[0] == utf8.RuneError {
++			if false {
+ 				word = nil // an invalid byte matches too
+ 				break
+ 			}

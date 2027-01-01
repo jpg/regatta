@@ -1,0 +1,17 @@
+# Fault: The test that drops threads starting after the current match was removed as redundant. In leftmost-longest mode a longer match that starts later then replaces the leftmost one.
+# Matcher: nfa
+# Witness: regexp.MustCompilePOSIX(`ab|bcd`).FindReaderIndex(strings.NewReader("abcd")), want [0 2], got [1 4]
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -263,10 +263,6 @@
+ 		d := &runq.dense[j]
+ 		t := d.t
+ 		if t == nil {
+-			continue
+-		}
+-		if longest && m.matched && len(t.cap) > 0 && m.matchcap[0] < t.cap[0] {
+-			m.pool = append(m.pool, t)
+ 			continue
+ 		}
+ 		i := t.inst

@@ -1,0 +1,25 @@
+| Fault | Found | Cases | Seconds | Matcher | How | Method | Pattern | Text | Go | Got |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | no | 65131525 | 221.5 |
+| 71-lost-match-common-prefix-fallback | yes, long texts | 60046295 | 41.3 | auto | one call | FindAllStringIndex(1) | `"(?:(b[a-]))"` | `"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...` | `"[[1024 1026 ] ]"` | `"nil"` |
+| 72-lost-match-first-byte-set-ends-only | yes | 348870 | 0.2 | auto | one call | FindAllIndex(3) | `"(?:(?<e>[}-\\x{DC60}](()())))"` | `"\u4e16"` | `"[[0 3 ] ]"` | `"nil"` |
+| 73-position-nfa-first-window | yes | 10603690 | 6.2 | auto | one call | ReplaceAll(${name$11 ${x${-1}) | `"(?i)bkc\|b\|s\|b\|k\|kss\|s\|bkcc\|dcd\|ks\|bck\|abcdk\|cbcd\|kk\|bckc\|ksc\|thedcd\|kdcb\|sf\|...` | `"the quick brown fox, the quick brown fox, the quick brown fox, the quick bro...` | `"6203:the qui${name ${x${-1}${name ${x${-1} ${name ${x${-1}rown fox, the qui$...` | `"6233:the qui${name ${x${-1}${name ${x${-1} ${name ${x${-1}rown fox, the qui$...` |
+| 74-position-submatch-index-arena | yes | 1956410 | 1.6 | auto | one call | FindAllStringSubmatchIndex(-1) | `"()()()()()()()()(())()()()"` | `"k brown fox, the quick brown fox, the quick brown fox, the quick brown fox, ...` | `"[[0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ] [1 1 1 1 1 1 1 1...` | `"[[146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 14...` |
+| 75-capture-groups-in-second-pass | yes, long texts | 60261095 | 55.4 | auto | one call | FindStringSubmatchIndex | `"()()()()(\u00e9)\|(\\b)\|()?()()()()\|()()\|"` | `"ABBF9BE9:c\u00c9/SB/@_b_g8a\U0010ffff9_9ABBF9BE9:c\u00c9/\U0010fffeB\u00c9\u...` | `"[0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -...` | `"[0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 0 0 0 0 0 0 0 -1 -1 -1 -1 ]"` |
+| 76-capture-onepass-group-set-once | yes | 566345 | 0.4 | auto | one call | FindStringSubmatchIndex | `"^((.))*$"` | `"__"` | `"[0 2 1 2 1 2 ]"` | `"[0 2 0 1 0 1 ]"` |
+| 77-empty-empty-text-shortcut | yes | 5000 | 0.0 | auto | one call | FindAllIndex(1) | `"\\b"` | `""` | `"nil"` | `"[[0 0 ] ]"` |
+| 78-empty-replace-nil-means-unchanged | yes | 2225 | 0.0 | auto | one call | ReplaceAllString() | `"(?:((?:a{3}){1}))"` | `"aaa"` | `"0:"` | `"3:aaa"` |
+| 79-utf8-prefix-blocks-overlap-runes | yes, long texts | 60703845 | 60.3 | auto | one call | FindAllSubmatchIndex(1) | `"(?)\U0001f600b"` | `"a_a \U0001f600aaa__ \n   \n_ \U0001f600 \U0001f600\U0001f600a  \n\U0001f600\...` | `"[[16381 16386 ] ]"` | `"nil"` |
+| 80-utf8-reader-invalid-is-end | yes | 13850 | 0.0 | auto | one call | FindReaderSubmatchIndex | `"$"` | `"\xcb"` | `"[1 1 ]"` | `"[0 0 ]"` |
+| 81-case-tail-length-ignores-fold | yes | 8132535 | 4.8 | auto | one call | Find | `"(?i)ss$"` | `"\u017f\u017f"` | `"4:\u017f\u017f"` | `"nil"` |
+| 82-case-concat-caseless-literal | yes | 3862050 | 2.2 | auto | one call |  | `"0[aA]"` | `""` | `"String=5:0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPre...` | `"String=5:0[aA] NumSubexp=0 SubexpNames=[0: ] SubexpIndex=-1 -1 -1 LiteralPre...` |
+| 83-boundary-nfa-skips-long-lines | yes, long texts | 60885440 | 71.7 | auto | one call | Expand | `"(?:(?m)^X(.?){7,}Y)+?"` | `"\nXYY YXb__bYY X Y aaxY_bb Yb  YaXxbxxY bXXXYYXaXYxYbaX_XX a_aXXxXXYbbxb_XaY...` | `"7488:^XYY YXb__bYY X Y aaxY_bb Yb  YaXxbxxY bXXXYYXaXYxYbaX_XX a_aXXxXXYbbxb...` | `""` |
+| 84-boundary-prefix-behind-assertion | yes | 33285 | 0.0 | nfa | one call | FindAllStringSubmatchIndex(1) | `"\\b{"` | `"d}{"` | `"nil"` | `"[[2 3 ] ]"` |
+| 85-longest-job-stack-drops-oldest | yes | 3437775 | 2.1 | backtrack | one call | FindAllStringSubmatchIndex(2) | `".*[a]()"` | `"mar {@LGhaeadzdzdafixMegdegdegdegdegdegdegdegdegdegdegdegdegdegdegdegdegdegd...` | `"[[0 18 18 18 ] ]"` | `"nil"` |
+| 86-longest-unmarshal-keeps-mode | yes | 89555 | 0.0 | auto | one call | UnmarshalText(used) | `"(?:(.))+?"` | `"XV"` | `"[0 1 0 1 ]"` | `"[0 2 1 2 ]"` |
+| 87-state-visited-dirty-mark | yes | 1200200 | 0.8 | auto | after 2 calls | FindStringSubmatchIndex | `"ab\|\u6771\u4eac\|abc\|pass\|\U0001f600b\|pass"` | `" ass\u6771sssab\n ass\u6771sssab\n ass\u6771sssab\n ass\u6771sssab\n ass\u67...` | `"[10 12 ]"` | `"nil"` |
+| 88-state-last-find-survives-longest | yes | 159355 | 0.1 | auto | one call | Longest(used) | `"([c]*?)"` | `"c"` | `"true[0 0 ] [0 0 ] [0 0 0 0 ] true[0 1 ] [0 1 ] [0 1 0 1 ]"` | `"true[0 0 ] [0 0 ] [0 0 0 0 ] true[0 0 ] [0 1 ] [0 1 0 1 ]"` |
+| 89-shared-match-turns-longest-off | yes | 115255 | 0.1 | auto | 8 goroutines | Split(3) | `"a*?b\|a*?a"` | `"Abaaaaa a"` | `"[1:A 0: 2: a ]"` | `"[1:A 0: 6:aaaa a ]"` |
+| 90-shared-group-count-in-regexp | yes | 33285 | 0.0 | auto | 8 goroutines | ReplaceAll($1\|${2}$name$$) | `"M[ou]'?am+[ae]r .*([AEae]l[- ])?[GKQ]h?[aeu]+([dtz][dhz]?)+af[iy]"` | `"D{smeMoamer szGadddafi-Moamar Al GaddafyGe\nMo'ammmer vyEl Qaatdddafi_ "` | `"18:D{sme\|dd$Ge\n\|dd$_"` | `"16:D{sme\|dd$Ge\n\|$_"` |
+
+20 patches, 0 not found or in error

@@ -1,0 +1,21 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 11, batches 0 to 299
+624280 cases in 175.6s: 125240 in turn with other patterns, 91040 from 8 goroutines at once
+4800 patterns, 0 refused by Go. Sources: long lists 1618, long repeats 1643, many kinds of character 1539. Modes: longest 943, perl 3857
+19200 texts: 10809 matched, 2962 nearly matched, 5429 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own                 124856            0           0            0            0            0            0
+own-all             124856            0           0            0            0            0            0
+own-pause           124856            0           0            0            0            0            0
+own-tiny            124856            0           0            0            0            0            0
+own-evict           124856            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                    66268           1834         2474        47465        94481         2677         5055
+own-all               121303          28132        13044         4241        45802        13814        17967
+own-pause              96721          25105         8466        36428        45802         8939        15719
+own-tiny              132310          29197           49         5164        45802      3729346        17515
+own-evict              15259           3673        17054       130734        45802        18328        14679
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+no differences

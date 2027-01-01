@@ -1,0 +1,20 @@
+# Fault: Simplify multiplies out a repeat of a repeat, so (?:x{3}){1,2} becomes x{3,6}. That also allows the counts in between, here 4 and 5.
+# Matcher: compile
+# Witness: regexp.MustCompile(`(?:a{3}){1,2}`).FindStringIndex("aaaa"), want [0 3], got [0 4]
+# Go tests: fail
+--- a/hooked/regexp/syntax/simplify.go
++++ b/hooked/regexp/syntax/simplify.go
+@@ -45,6 +45,13 @@
+ 			return &Regexp{Op: OpEmptyMatch}
+ 		}
+ 
++		// Special case: (x{a,b}){n,m} is x{a*n,b*m}.
++		if in := re.Sub[0]; in.Op == OpRepeat && in.Max > 0 && re.Max > 0 && in.Flags&NonGreedy == re.Flags&NonGreedy {
++			nre := &Regexp{Op: OpRepeat, Flags: re.Flags, Min: in.Min * re.Min, Max: in.Max * re.Max}
++			nre.Sub = append(nre.Sub0[:0], in.Sub[0])
++			return nre.Simplify()
++		}
++
+ 		// The fun begins.
+ 		sub := re.Sub[0].Simplify()
+ 

@@ -1,0 +1,41 @@
+$ bin/check run -small -engines engine
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 26752
+522706640 cases in 89.2s: 0 in turn with other patterns, 0 from 8 goroutines at once
+428048 patterns, 44400 refused by Go. Sources: go-exhaustive 428048. Modes: longest 214024, perl 214024
+20822656 texts: 5970906 matched, 0 nearly matched, 14851750 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+own              104541328            0           0            0            0            0            0
+own-all          104541328            0           0            0            0            0            0
+own-pause        104541328            0           0            0            0            0            0
+own-tiny         104541328            0           0            0            0            0            0
+own-evict        104541328            0           0            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   783431           5619            0       858860    108243166            0         2916
+own-all             54305386         457346            0            0     55128344            0       529190
+own-pause           54305386         457346            0            0     55128344            0       529108
+own-tiny            54305386         457346            0            0     55128344       319875       528816
+own-evict           54305386         457346            0            0     55128344            0       542447
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+no differences
+       91.77 real       332.62 user         3.61 sys
+           286851072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               17774  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+               65169  signals received
+               35721  voluntary context switches
+              252768  involuntary context switches
+       2374129427403  instructions retired
+        942432900861  cycles elapsed
+           262521480  peak memory footprint
+exit 0

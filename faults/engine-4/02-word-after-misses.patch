@@ -1,0 +1,12 @@
+# Fault: after too many misses the search goes on behind the rare byte, not behind the place tried.
+--- a/word.go
++++ b/word.go
+@@ -57,7 +57,7 @@
+ 		}
+ 		k++
+ 		if misses++; misses > 4+(k-i)>>5 {
+-			j := index(s[at+1:], word)
++			j := index(s[k:], word)
+ 			if j < 0 {
+ 				return -1
+ 			}

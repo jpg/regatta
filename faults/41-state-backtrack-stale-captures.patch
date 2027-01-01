@@ -1,0 +1,22 @@
+# Fault: The capture registers are set to -1 only when they are allocated, since the search puts old values back on the way out. It does not do so after a match, so a later search can report a group from an earlier one.
+# Matcher: backtrack
+# Witness: re := regexp.MustCompile(`(a)|(b)`); re.FindStringSubmatchIndex("a"); re.FindStringSubmatchIndex("b"), want [0 1 -1 -1 0 1], got [0 1 0 1 0 1] (alone in a new process it gives [0 1 -1 -1 0 1])
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -96,12 +96,12 @@
+ 
+ 	if cap(b.cap) < ncap {
+ 		b.cap = make([]int, ncap)
++		for i := range b.cap {
++			b.cap[i] = -1
++		}
+ 	} else {
+ 		b.cap = b.cap[:ncap]
+ 	}
+-	for i := range b.cap {
+-		b.cap[i] = -1
+-	}
+ 
+ 	if cap(b.matchcap) < ncap {
+ 		b.matchcap = make([]int, ncap)

@@ -1,0 +1,518 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+                     │  base.txt   │           base-again.txt           │            cl848107.txt            │
+                     │   sec/op    │   sec/op     vs base               │   sec/op     vs base               │
+BuiltinMatch-10        1.385µ ± 0%   1.384µ ± 0%       ~ (p=0.952 n=20)   1.393µ ± 0%  +0.61% (p=0.000 n=20)
+BuiltinSplitRegex-10   40.84µ ± 1%   40.64µ ± 1%       ~ (p=0.114 n=20)   40.62µ ± 1%       ~ (p=0.192 n=20)
+BuiltinGsub-10         7.576µ ± 1%   7.564µ ± 0%       ~ (p=0.499 n=20)   7.595µ ± 1%       ~ (p=0.441 n=20)
+RegexMatch-10          552.9n ± 0%   553.1n ± 0%       ~ (p=0.425 n=20)   553.8n ± 0%       ~ (p=0.417 n=20)
+geomean                3.923µ        3.917µ       -0.16%                  3.928µ       +0.13%
+
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+                                       │   base.txt    │            base-again.txt            │            cl848107.txt             │
+                                       │    sec/op     │    sec/op      vs base               │   sec/op     vs base                │
+CRSPrefilterVsRegex/regex_only/SQLi-10   20869.5µ ± 0%   20855.8µ ± 0%       ~ (p=0.157 n=20)   915.7µ ± 1%  -95.61% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/XSS-10     2225.1µ ± 0%    2224.0µ ± 0%       ~ (p=0.512 n=20)   254.5µ ± 0%  -88.56% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/RCE-10    20422.7µ ± 0%   20407.9µ ± 0%       ~ (p=0.231 n=20)   605.4µ ± 1%  -97.04% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/PHP-10     4002.6µ ± 0%    4000.7µ ± 0%       ~ (p=0.738 n=20)   249.8µ ± 1%  -93.76% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/LFI-10     269.06µ ± 0%    268.85µ ± 0%       ~ (p=0.355 n=20)   23.98µ ± 2%  -91.09% (p=0.000 n=20)
+geomean                                    3.998m          3.995m       -0.06%                  242.9µ       -93.92%
+
+                                       │   base.txt    │            base-again.txt             │             cl848107.txt             │
+                                       │     B/op      │      B/op       vs base               │     B/op      vs base                │
+CRSPrefilterVsRegex/regex_only/SQLi-10    57.06Ki ± 0%    57.06Ki ± 98%       ~ (p=0.148 n=20)   53.82Ki ± 4%   -5.68% (p=0.001 n=20)
+CRSPrefilterVsRegex/regex_only/XSS-10    30.602Ki ± 0%   30.602Ki ±  0%       ~ (p=0.964 n=20)   3.676Ki ± 6%  -87.99% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/RCE-10    258.47Ki ± 0%   258.47Ki ±  0%       ~ (p=0.890 n=20)   36.00Ki ± 8%  -86.07% (p=0.002 n=20)
+CRSPrefilterVsRegex/regex_only/PHP-10    51.017Ki ± 6%   51.017Ki ±  8%       ~ (p=0.073 n=20)   5.733Ki ± 3%  -88.76% (p=0.000 n=20)
+CRSPrefilterVsRegex/regex_only/LFI-10      558.00 ± 1%     558.00 ±  1%       ~ (p=0.460 n=20)     19.00 ± 5%  -96.59% (p=0.002 n=20)
+geomean                                   26.29Ki         26.29Ki        +0.00%                  3.766Ki       -85.67%
+
+                                       │   base.txt    │            base-again.txt             │              cl848107.txt              │
+                                       │   allocs/op   │  allocs/op    vs base                 │  allocs/op   vs base                   │
+CRSPrefilterVsRegex/regex_only/SQLi-10    43.00 ± 0%      43.00 ± 95%       ~ (p=0.107 n=20)     146.00 ± 4%  +239.53% (p=0.001 n=20)
+CRSPrefilterVsRegex/regex_only/XSS-10     6.000 ± 0%      6.000 ±  0%       ~ (p=1.000 n=20)      9.000 ± 0%   +50.00% (p=0.001 n=20)
+CRSPrefilterVsRegex/regex_only/RCE-10    143.00 ± 0%     143.00 ±  0%       ~ (p=0.986 n=20)      75.00 ± 8%   -47.55% (p=0.023 n=20)
+CRSPrefilterVsRegex/regex_only/PHP-10     7.000 ± 0%      7.000 ± 14%       ~ (p=0.134 n=20)     14.000 ± 0%  +100.00% (p=0.004 n=20)
+CRSPrefilterVsRegex/regex_only/LFI-10     0.000 ± 0%      0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+geomean                                              ²                 +0.00%                ²                 +39.81%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+                                        │   base.txt   │           base-again.txt            │            cl848107.txt             │
+                                        │    sec/op    │    sec/op     vs base               │   sec/op     vs base                │
+CRSSimpleGET-10                            1.323m ± 2%    1.335m ± 2%       ~ (p=0.289 n=20)   1.290m ± 4%   -2.48% (p=0.006 n=20)
+CRSSimplePOST-10                          1825.1µ ± 0%   1822.5µ ± 0%       ~ (p=0.620 n=20)   941.2µ ± 2%  -48.43% (p=0.000 n=20)
+CRSPrefilter/Benign/APICall-10            1560.0µ ± 0%   1559.8µ ± 1%       ~ (p=0.862 n=20)   815.6µ ± 1%  -47.72% (p=0.000 n=20)
+CRSPrefilter/Benign/FormSubmission-10      2.950m ± 0%    2.948m ± 0%       ~ (p=0.221 n=20)   1.320m ± 2%  -55.24% (p=0.000 n=20)
+CRSPrefilter/Benign/FileUpload-10         1855.1µ ± 1%   1855.8µ ± 0%       ~ (p=0.635 n=20)   942.8µ ± 1%  -49.18% (p=0.000 n=20)
+CRSPrefilter/Benign/StaticAsset-10        1032.3µ ± 0%   1030.4µ ± 0%       ~ (p=0.231 n=20)   523.6µ ± 1%  -49.28% (p=0.000 n=20)
+CRSPrefilter/Benign/GraphQL-10            2473.1µ ± 1%   2479.8µ ± 0%       ~ (p=0.947 n=20)   967.0µ ± 1%  -60.90% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_QueryString-10   1861.4µ ± 0%   1865.0µ ± 0%       ~ (p=0.355 n=20)   865.4µ ± 1%  -53.51% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Body-10          2295.8µ ± 0%   2302.4µ ± 0%       ~ (p=0.231 n=20)   996.7µ ± 1%  -56.59% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Header-10        1728.8µ ± 0%   1733.2µ ± 0%       ~ (p=0.056 n=20)   788.3µ ± 1%  -54.40% (p=0.000 n=20)
+CRSPrefilter/Attack/XSS_QueryString-10    1589.4µ ± 0%   1592.9µ ± 0%       ~ (p=0.277 n=20)   791.3µ ± 4%  -50.22% (p=0.000 n=20)
+CRSPrefilter/Attack/XSS_Body-10           1765.8µ ± 1%   1766.0µ ± 0%       ~ (p=0.758 n=20)   840.4µ ± 5%  -52.41% (p=0.000 n=20)
+CRSPrefilter/Attack/PathTraversal-10      1367.7µ ± 0%   1365.0µ ± 0%       ~ (p=0.512 n=20)   693.6µ ± 1%  -49.29% (p=0.000 n=20)
+CRSPrefilter/Attack/CMDi_Body-10          1823.4µ ± 0%   1824.6µ ± 0%       ~ (p=1.000 n=20)   796.8µ ± 5%  -56.30% (p=0.000 n=20)
+CRSPrefilter/Mixed/90Benign_10Attack-10   1546.3µ ± 0%   1546.3µ ± 0%       ~ (p=0.640 n=20)   839.8µ ± 1%  -45.69% (p=0.000 n=20)
+geomean                                    1.744m         1.746m       +0.11%                  873.3µ       -49.93%
+
+                                        │   base.txt    │            base-again.txt            │             cl848107.txt              │
+                                        │     B/op      │     B/op       vs base               │     B/op       vs base                │
+CRSSimplePOST-10                          516.6Ki ±  4%   537.8Ki ±  4%  +4.11% (p=0.049 n=20)   546.8Ki ±  6%   +5.85% (p=0.001 n=20)
+CRSPrefilter/Benign/APICall-10            399.5Ki ±  0%   399.5Ki ±  0%       ~ (p=0.270 n=20)   442.8Ki ±  1%  +10.85% (p=0.000 n=20)
+CRSPrefilter/Benign/FormSubmission-10     731.3Ki ±  8%   731.3Ki ±  0%       ~ (p=0.362 n=20)   819.5Ki ±  5%  +12.06% (p=0.000 n=20)
+CRSPrefilter/Benign/FileUpload-10         337.0Ki ±  0%   337.0Ki ±  0%       ~ (p=0.867 n=20)   356.3Ki ±  1%   +5.72% (p=0.000 n=20)
+CRSPrefilter/Benign/StaticAsset-10        209.2Ki ±  0%   209.2Ki ±  0%       ~ (p=0.845 n=20)   210.3Ki ±  0%   +0.50% (p=0.001 n=20)
+CRSPrefilter/Benign/GraphQL-10            434.3Ki ± 10%   434.3Ki ± 10%       ~ (p=0.973 n=20)   447.9Ki ±  0%   +3.13% (p=0.001 n=20)
+CRSPrefilter/Attack/SQLi_QueryString-10   375.7Ki ±  8%   375.7Ki ±  0%       ~ (p=0.084 n=20)   394.8Ki ±  1%   +5.09% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Body-10          453.6Ki ±  0%   453.6Ki ±  7%       ~ (p=0.658 n=20)   481.9Ki ±  1%   +6.24% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Header-10        354.7Ki ±  0%   354.7Ki ±  0%       ~ (p=0.382 n=20)   367.7Ki ±  1%   +3.67% (p=0.001 n=20)
+CRSPrefilter/Attack/XSS_QueryString-10    352.1Ki ±  0%   352.1Ki ±  0%       ~ (p=0.747 n=20)   364.5Ki ±  9%   +3.53% (p=0.000 n=20)
+CRSPrefilter/Attack/XSS_Body-10           403.7Ki ±  0%   403.7Ki ±  0%       ~ (p=0.983 n=20)   420.5Ki ± 10%   +4.15% (p=0.008 n=20)
+CRSPrefilter/Attack/PathTraversal-10      300.7Ki ±  0%   300.2Ki ±  7%       ~ (p=0.352 n=20)   309.6Ki ±  0%   +2.96% (p=0.000 n=20)
+CRSPrefilter/Attack/CMDi_Body-10          360.0Ki ±  8%   360.0Ki ±  8%       ~ (p=0.720 n=20)   374.3Ki ±  9%   +3.98% (p=0.000 n=20)
+CRSPrefilter/Mixed/90Benign_10Attack-10   391.2Ki ±  7%   391.2Ki ±  2%       ~ (p=0.490 n=20)   459.4Ki ±  2%  +17.44% (p=0.000 n=20)
+geomean                                   386.9Ki         387.9Ki        +0.28%                  410.1Ki         +6.00%
+
+                                        │  base.txt   │           base-again.txt           │            cl848107.txt            │
+                                        │  allocs/op  │  allocs/op   vs base               │  allocs/op   vs base               │
+CRSSimplePOST-10                          6.925k ± 0%   6.931k ± 0%       ~ (p=0.128 n=20)   7.082k ± 1%  +2.27% (p=0.000 n=20)
+CRSPrefilter/Benign/APICall-10            5.295k ± 0%   5.295k ± 0%       ~ (p=1.000 n=20)   5.407k ± 0%  +2.12% (p=0.000 n=20)
+CRSPrefilter/Benign/FormSubmission-10     6.414k ± 1%   6.414k ± 0%       ~ (p=0.235 n=20)   6.690k ± 2%  +4.30% (p=0.000 n=20)
+CRSPrefilter/Benign/FileUpload-10         5.738k ± 0%   5.738k ± 0%       ~ (p=0.689 n=20)   5.820k ± 0%  +1.43% (p=0.000 n=20)
+CRSPrefilter/Benign/StaticAsset-10        3.885k ± 0%   3.885k ± 0%       ~ (p=0.426 n=20)   3.903k ± 0%  +0.46% (p=0.000 n=20)
+CRSPrefilter/Benign/GraphQL-10            6.093k ± 1%   6.093k ± 1%       ~ (p=0.681 n=20)   6.189k ± 0%  +1.58% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_QueryString-10   6.002k ± 0%   6.002k ± 0%       ~ (p=0.151 n=20)   6.090k ± 0%  +1.47% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Body-10          6.677k ± 0%   6.677k ± 0%       ~ (p=0.796 n=20)   6.803k ± 0%  +1.89% (p=0.000 n=20)
+CRSPrefilter/Attack/SQLi_Header-10        5.525k ± 0%   5.525k ± 0%       ~ (p=0.261 n=20)   5.596k ± 0%  +1.29% (p=0.001 n=20)
+CRSPrefilter/Attack/XSS_QueryString-10    5.737k ± 0%   5.737k ± 0%       ~ (p=0.743 n=20)   5.800k ± 1%  +1.09% (p=0.000 n=20)
+CRSPrefilter/Attack/XSS_Body-10           6.047k ± 0%   6.047k ± 0%       ~ (p=0.887 n=20)   6.128k ± 2%  +1.34% (p=0.004 n=20)
+CRSPrefilter/Attack/PathTraversal-10      5.507k ± 0%   5.507k ± 0%       ~ (p=0.102 n=20)   5.554k ± 0%  +0.85% (p=0.000 n=20)
+CRSPrefilter/Attack/CMDi_Body-10          5.760k ± 0%   5.760k ± 0%       ~ (p=0.566 n=20)   5.832k ± 1%  +1.25% (p=0.000 n=20)
+CRSPrefilter/Mixed/90Benign_10Attack-10   5.286k ± 0%   5.286k ± 0%       ~ (p=0.352 n=20)   5.473k ± 1%  +3.55% (p=0.000 n=20)
+geomean                                   5.730k        5.730k       +0.01%                  5.832k       +1.77%
+
+pkg: github.com/jpg/go-regexp-check/bench/cases
+                                  │    base.txt    │            base-again.txt             │              cl848107.txt               │
+                                  │     sec/op     │     sec/op      vs base               │    sec/op      vs base                  │
+Compile/Literal-10                     1.419µ ± 1%      1.415µ ± 1%       ~ (p=0.143 n=20)     1.429µ ± 1%          ~ (p=0.218 n=20)
+Compile/OnePass-10                     4.380µ ± 1%      4.361µ ± 0%       ~ (p=0.140 n=20)     4.397µ ± 1%          ~ (p=0.095 n=20)
+Compile/Date-10                        1.956µ ± 1%      1.953µ ± 0%       ~ (p=0.952 n=20)     1.965µ ± 1%          ~ (p=0.292 n=20)
+Compile/Email-10                       1.544µ ± 0%      1.548µ ± 0%       ~ (p=0.481 n=20)     1.546µ ± 1%          ~ (p=0.888 n=20)
+Compile/FoldWord-10                    1.921µ ± 0%      1.922µ ± 1%       ~ (p=0.931 n=20)     1.910µ ± 0%     -0.55% (p=0.026 n=20)
+Compile/KeyValue-10                    8.754µ ± 1%      8.749µ ± 0%       ~ (p=0.973 n=20)     8.745µ ± 1%          ~ (p=0.763 n=20)
+Compile/Unicode-10                     8.583µ ± 1%      8.587µ ± 1%       ~ (p=0.931 n=20)     8.569µ ± 1%          ~ (p=0.703 n=20)
+Compile/WordList-10                    5.350µ ± 0%      5.358µ ± 0%       ~ (p=0.358 n=20)     5.338µ ± 1%          ~ (p=0.490 n=20)
+CompileAndSearch/Literal-10            1.599µ ± 0%      1.597µ ± 1%       ~ (p=0.441 n=20)     1.594µ ± 1%          ~ (p=0.167 n=20)
+CompileAndSearch/OnePass-10            4.507µ ± 1%      4.492µ ± 1%       ~ (p=0.229 n=20)    11.826µ ± 1%   +162.39% (p=0.000 n=20)
+CompileAndSearch/Date-10               2.820µ ± 0%      2.813µ ± 0%       ~ (p=0.147 n=20)    15.320µ ± 0%   +443.34% (p=0.000 n=20)
+CompileAndSearch/Email-10              2.779µ ± 0%      2.791µ ± 0%       ~ (p=0.147 n=20)    10.973µ ± 1%   +294.93% (p=0.000 n=20)
+CompileAndSearch/FoldWord-10           5.174µ ± 1%      5.160µ ± 1%       ~ (p=0.846 n=20)    12.705µ ± 0%   +145.55% (p=0.000 n=20)
+CompileAndSearch/KeyValue-10           11.36µ ± 0%      11.34µ ± 1%       ~ (p=0.551 n=20)     46.55µ ± 1%   +309.93% (p=0.000 n=20)
+CompileAndSearch/Unicode-10            9.984µ ± 1%      9.977µ ± 1%       ~ (p=0.963 n=20)    25.456µ ± 1%   +154.96% (p=0.000 n=20)
+CompileAndSearch/WordList-10           10.18µ ± 1%      10.14µ ± 1%       ~ (p=0.402 n=20)     31.01µ ± 1%   +204.71% (p=0.000 n=20)
+FirstSearch/Literal-10                 23.40µ ± 0%      23.35µ ± 0%       ~ (p=0.116 n=20)     23.33µ ± 0%     -0.31% (p=0.032 n=20)
+FirstSearch/OnePass-10                 9.643µ ± 0%      9.641µ ± 0%       ~ (p=0.542 n=20)   715.070µ ± 1%  +7315.43% (p=0.000 n=20)
+FirstSearch/Date-10                    752.9µ ± 0%      753.0µ ± 0%       ~ (p=0.904 n=20)    1449.0µ ± 1%    +92.47% (p=0.000 n=20)
+FirstSearch/Email-10                   1.173m ± 0%      1.173m ± 0%       ~ (p=0.583 n=20)     1.149m ± 1%     -1.97% (p=0.000 n=20)
+FirstSearch/FoldWord-10               3120.7µ ± 0%     3112.3µ ± 0%       ~ (p=0.512 n=20)     994.7µ ± 0%    -68.13% (p=0.000 n=20)
+FirstSearch/KeyValue-10                2.875m ± 0%      2.875m ± 0%       ~ (p=0.398 n=20)     4.312m ± 1%    +49.98% (p=0.000 n=20)
+FirstSearch/Unicode-10                 1.077m ± 0%      1.079m ± 0%       ~ (p=0.102 n=20)     1.645m ± 1%    +52.75% (p=0.000 n=20)
+FirstSearch/WordList-10                4.717m ± 0%      4.717m ± 0%       ~ (p=0.414 n=20)     3.033m ± 1%    -35.70% (p=0.000 n=20)
+Search/Literal/100/hit-10              159.3n ± 0%      159.1n ± 0%       ~ (p=0.135 n=20)     164.8n ± 0%     +3.45% (p=0.000 n=20)
+Search/Literal/100/miss-10             45.46n ± 3%      45.48n ± 0%       ~ (p=0.551 n=20)     45.22n ± 0%          ~ (p=0.379 n=20)
+Search/Literal/10000/hit-10           1000.9n ± 2%      999.6n ± 0%       ~ (p=0.995 n=20)    1007.0n ± 3%          ~ (p=0.285 n=20)
+Search/Literal/10000/miss-10           1.556µ ± 2%      1.555µ ± 0%       ~ (p=0.372 n=20)     1.578µ ± 1%          ~ (p=0.067 n=20)
+Search/OnePass/100/hit-10              74.70n ± 0%      74.69n ± 0%       ~ (p=0.400 n=20)     75.67n ± 1%     +1.29% (p=0.000 n=20)
+Search/OnePass/100/miss-10             74.70n ± 0%      74.69n ± 0%       ~ (p=0.378 n=20)     75.67n ± 1%     +1.30% (p=0.000 n=20)
+Search/OnePass/10000/hit-10            74.69n ± 0%      74.72n ± 0%       ~ (p=0.952 n=20)     75.68n ± 1%     +1.33% (p=0.000 n=20)
+Search/OnePass/10000/miss-10           74.70n ± 0%      74.69n ± 0%       ~ (p=0.379 n=20)     75.68n ± 1%     +1.31% (p=0.000 n=20)
+Search/Date/100/hit-10                 908.1n ± 0%      909.1n ± 0%       ~ (p=0.673 n=20)     910.2n ± 0%          ~ (p=0.122 n=20)
+Search/Date/100/miss-10                1.756µ ± 0%      1.759µ ± 0%       ~ (p=0.323 n=20)     1.758µ ± 0%          ~ (p=0.888 n=20)
+Search/Date/10000/hit-10               86.63µ ± 0%      86.53µ ± 0%       ~ (p=0.425 n=20)     86.86µ ± 0%     +0.26% (p=0.049 n=20)
+Search/Date/10000/miss-10              172.2µ ± 0%      171.9µ ± 1%       ~ (p=0.445 n=20)     172.1µ ± 0%          ~ (p=0.640 n=20)
+Search/Email/100/hit-10               1198.5n ± 1%     1200.0n ± 1%       ~ (p=0.794 n=20)     279.4n ± 1%    -76.69% (p=0.000 n=20)
+Search/Email/100/miss-10              2294.0n ± 0%     2298.5n ± 0%       ~ (p=0.244 n=20)     293.1n ± 0%    -87.22% (p=0.000 n=20)
+Search/Email/10000/hit-10             113.97µ ± 0%     114.05µ ± 0%       ~ (p=0.920 n=20)     15.54µ ± 1%    -86.36% (p=0.000 n=20)
+Search/Email/10000/miss-10            227.30µ ± 0%     226.98µ ± 0%       ~ (p=0.640 n=20)     31.40µ ± 0%    -86.19% (p=0.000 n=20)
+Search/FoldWord/100/hit-10            3176.5n ± 0%     3173.5n ± 1%       ~ (p=0.417 n=20)     219.4n ± 1%    -93.09% (p=0.000 n=20)
+Search/FoldWord/100/miss-10           3153.0n ± 0%     3151.5n ± 0%       ~ (p=0.995 n=20)     202.8n ± 0%    -93.57% (p=0.000 n=20)
+Search/FoldWord/10000/hit-10          308.04µ ± 0%     307.41µ ± 0%       ~ (p=0.086 n=20)     16.33µ ± 0%    -94.70% (p=0.000 n=20)
+Search/FoldWord/10000/miss-10         308.22µ ± 1%     307.65µ ± 0%       ~ (p=0.394 n=20)     16.34µ ± 0%    -94.70% (p=0.000 n=20)
+Search/KeyValue/100/hit-10             2.301µ ± 0%      2.299µ ± 0%       ~ (p=0.532 n=20)     2.301µ ± 0%          ~ (p=0.464 n=20)
+Search/KeyValue/100/miss-10            5.785µ ± 0%      5.788µ ± 0%       ~ (p=0.448 n=20)     5.790µ ± 0%          ~ (p=0.068 n=20)
+Search/KeyValue/10000/hit-10          336.13µ ± 0%     336.21µ ± 0%       ~ (p=0.547 n=20)     14.64µ ± 0%    -95.65% (p=0.000 n=20)
+Search/KeyValue/10000/miss-10         669.00µ ± 0%     669.24µ ± 0%       ~ (p=0.324 n=20)     23.93µ ± 0%    -96.42% (p=0.000 n=20)
+Search/Unicode/100/hit-10             1161.0n ± 0%     1163.0n ± 0%       ~ (p=0.265 n=20)     200.4n ± 0%    -82.74% (p=0.000 n=20)
+Search/Unicode/100/miss-10            2091.5n ± 0%     2092.5n ± 0%       ~ (p=0.888 n=20)     202.8n ± 0%    -90.31% (p=0.000 n=20)
+Search/Unicode/10000/hit-10          104.015µ ± 0%    103.998µ ± 0%       ~ (p=0.625 n=20)     7.910µ ± 0%    -92.40% (p=0.000 n=20)
+Search/Unicode/10000/miss-10          207.86µ ± 0%     208.17µ ± 0%       ~ (p=0.620 n=20)     15.60µ ± 0%    -92.50% (p=0.000 n=20)
+Search/WordList/100/hit-10            4579.0n ± 0%     4577.5n ± 0%       ~ (p=0.615 n=20)     247.0n ± 2%    -94.61% (p=0.000 n=20)
+Search/WordList/100/miss-10           9686.5n ± 0%     9677.5n ± 0%       ~ (p=0.542 n=20)     349.5n ± 2%    -96.39% (p=0.000 n=20)
+Search/WordList/10000/hit-10          617.16µ ± 0%     617.51µ ± 0%       ~ (p=0.274 n=20)     16.38µ ± 2%    -97.35% (p=0.000 n=20)
+Search/WordList/10000/miss-10        1233.56µ ± 0%    1233.09µ ± 0%       ~ (p=0.495 n=20)     32.43µ ± 2%    -97.37% (p=0.000 n=20)
+NotASCII/French/Words-10               362.8µ ± 1%      369.9µ ± 2%       ~ (p=0.114 n=20)     217.2µ ± 1%    -40.13% (p=0.000 n=20)
+NotASCII/French/Dot-10                235.46µ ± 0%     235.71µ ± 0%       ~ (p=0.616 n=20)     25.37µ ± 0%    -89.23% (p=0.000 n=20)
+NotASCII/French/FoldMiss-10           638.37µ ± 0%     638.23µ ± 0%       ~ (p=0.968 n=20)     25.12µ ± 0%    -96.06% (p=0.000 n=20)
+NotASCII/French/Class-10              110.36µ ± 0%     110.49µ ± 0%       ~ (p=1.000 n=20)     25.93µ ± 1%    -76.51% (p=0.000 n=20)
+NotASCII/French/ASCIIMiss-10          177.42µ ± 0%     177.58µ ± 0%       ~ (p=0.597 n=20)     27.48µ ± 0%    -84.51% (p=0.000 n=20)
+NotASCII/Russian/Words-10              178.6µ ± 1%      179.5µ ± 1%       ~ (p=0.165 n=20)     222.9µ ± 0%    +24.83% (p=0.000 n=20)
+NotASCII/Russian/Dot-10               183.10µ ± 0%     183.29µ ± 0%       ~ (p=0.640 n=20)     84.13µ ± 2%    -54.05% (p=0.000 n=20)
+NotASCII/Russian/FoldMiss-10          108.35µ ± 0%     108.48µ ± 0%       ~ (p=0.176 n=20)     83.67µ ± 1%    -22.78% (p=0.000 n=20)
+NotASCII/Russian/Class-10             139.17µ ± 0%     139.14µ ± 0%       ~ (p=0.640 n=20)     74.88µ ± 1%    -46.20% (p=0.000 n=20)
+NotASCII/Russian/ASCIIMiss-10          81.49µ ± 0%      81.42µ ± 0%       ~ (p=0.180 n=20)     84.08µ ± 1%     +3.18% (p=0.000 n=20)
+NotASCII/Japanese/Words-10             82.30µ ± 0%      82.31µ ± 0%       ~ (p=0.620 n=20)    138.04µ ± 0%    +67.73% (p=0.000 n=20)
+NotASCII/Japanese/Dot-10              109.22µ ± 0%     109.22µ ± 0%       ~ (p=0.989 n=20)     62.57µ ± 2%    -42.71% (p=0.000 n=20)
+NotASCII/Japanese/FoldMiss-10          66.19µ ± 0%      66.14µ ± 0%       ~ (p=0.425 n=20)     63.55µ ± 0%     -3.99% (p=0.000 n=20)
+NotASCII/Japanese/Class-10            105.69µ ± 0%     105.66µ ± 0%       ~ (p=0.597 n=20)     62.42µ ± 3%    -40.94% (p=0.000 n=20)
+NotASCII/Japanese/ASCIIMiss-10         46.23µ ± 0%      46.20µ ± 0%       ~ (p=0.189 n=20)     63.59µ ± 0%    +37.53% (p=0.000 n=20)
+ManyStates/Tail12-10                   1.968m ± 0%      1.965m ± 0%       ~ (p=0.076 n=20)     1.995m ± 0%     +1.35% (p=0.000 n=20)
+ManyStates/Tail20-10                   2.623m ± 0%      2.622m ± 0%       ~ (p=0.841 n=20)     2.701m ± 0%     +2.99% (p=0.000 n=20)
+ManyStates/Counted-10                  15.57m ± 0%      15.56m ± 0%       ~ (p=0.218 n=20)     16.87m ± 0%     +8.38% (p=0.000 n=20)
+ManyStates/Words-10                 11362.88µ ± 0%   11364.11µ ± 0%       ~ (p=0.620 n=20)     31.16µ ± 0%    -99.73% (p=0.000 n=20)
+DenseMatches/Letter/1000-10            49.72µ ± 1%      49.84µ ± 1%       ~ (p=0.165 n=20)     64.73µ ± 1%    +30.19% (p=0.000 n=20)
+DenseMatches/Word/1000-10              25.03µ ± 1%      25.10µ ± 4%       ~ (p=0.176 n=20)     20.78µ ± 1%    -16.98% (p=0.000 n=20)
+DenseMatches/Space/1000-10             14.26µ ± 5%      14.10µ ± 3%       ~ (p=0.529 n=20)     14.56µ ± 3%          ~ (p=0.461 n=20)
+DenseMatches/Empty/1000-10             53.45µ ± 0%      53.34µ ± 0%       ~ (p=0.743 n=20)     53.57µ ± 0%          ~ (p=0.242 n=20)
+DenseMatches/Boundary/1000-10          44.49µ ± 0%      44.66µ ± 2%       ~ (p=0.344 n=20)     46.19µ ± 0%     +3.83% (p=0.000 n=20)
+DenseMatches/Pair/1000-10              47.40µ ± 0%      47.51µ ± 0%       ~ (p=0.199 n=20)     44.09µ ± 0%     -6.98% (p=0.000 n=20)
+DenseMatches/Replace/1000-10           27.97µ ± 0%      27.89µ ± 1%       ~ (p=0.387 n=20)     28.29µ ± 0%     +1.15% (p=0.000 n=20)
+DenseMatches/Letter/10000-10           717.9µ ± 4%      732.6µ ± 4%       ~ (p=0.157 n=20)     640.6µ ± 1%    -10.77% (p=0.000 n=20)
+DenseMatches/Word/10000-10             302.9µ ± 1%      302.7µ ± 2%       ~ (p=0.341 n=20)     198.8µ ± 0%    -34.36% (p=0.000 n=20)
+DenseMatches/Space/10000-10            182.2µ ± 3%      180.5µ ± 3%       ~ (p=0.620 n=20)     179.2µ ± 2%          ~ (p=0.142 n=20)
+DenseMatches/Empty/10000-10            907.5µ ± 4%      883.9µ ± 2%       ~ (p=0.108 n=20)     884.7µ ± 5%          ~ (p=0.063 n=20)
+DenseMatches/Boundary/10000-10         637.4µ ± 7%      659.8µ ± 6%       ~ (p=0.398 n=20)     454.7µ ± 0%    -28.67% (p=0.000 n=20)
+DenseMatches/Pair/10000-10             662.2µ ± 0%      662.7µ ± 1%       ~ (p=0.565 n=20)     435.3µ ± 0%    -34.27% (p=0.000 n=20)
+DenseMatches/Replace/10000-10          403.7µ ± 0%      403.6µ ± 0%       ~ (p=0.799 n=20)     406.3µ ± 0%     +0.63% (p=0.000 n=20)
+InTurn/100-10                         476.65µ ± 0%     476.82µ ± 0%       ~ (p=0.547 n=20)     75.79µ ± 1%    -84.10% (p=0.000 n=20)
+InTurn/1000-10                        4631.8µ ± 0%     4622.2µ ± 0%       ~ (p=0.114 n=20)     461.2µ ± 0%    -90.04% (p=0.000 n=20)
+Cerulean/big-alternation-NFA-10      558.337µ ± 0%    558.306µ ± 0%       ~ (p=1.000 n=20)     5.423µ ± 0%    -99.03% (p=0.000 n=20)
+Cerulean/phrase-battery-reject-10    24988.0n ± 0%    24956.0n ± 0%       ~ (p=0.289 n=20)     833.7n ± 1%    -96.66% (p=0.000 n=20)
+Cerulean/digit-led-10                 53.787µ ± 0%     53.787µ ± 0%       ~ (p=0.995 n=20)     5.267µ ± 0%    -90.21% (p=0.000 n=20)
+Cerulean/currency-led-10              59.565µ ± 0%     59.642µ ± 0%       ~ (p=0.449 n=20)     5.686µ ± 0%    -90.45% (p=0.000 n=20)
+Cerulean/html-tags-10                  10.12µ ± 0%      10.09µ ± 1%       ~ (p=0.240 n=20)     18.10µ ± 1%    +78.87% (p=0.000 n=20)
+Cerulean/style-attribute-10            73.30µ ± 0%      73.31µ ± 0%       ~ (p=0.920 n=20)     15.81µ ± 1%    -78.43% (p=0.000 n=20)
+Cerulean/letters-10                    41.27µ ± 0%      41.16µ ± 3%       ~ (p=0.899 n=20)     25.26µ ± 1%    -38.79% (p=0.000 n=20)
+Cerulean/title-word-battery-10         975.5n ± 0%      975.9n ± 0%       ~ (p=1.000 n=20)     102.1n ± 0%    -89.53% (p=0.000 n=20)
+Cerulean/user-agent-words-10         17441.0n ± 0%    17451.5n ± 0%       ~ (p=0.473 n=20)     419.0n ± 0%    -97.60% (p=0.000 n=20)
+geomean                                35.83µ           35.84µ       +0.01%                    16.49µ         -53.98%
+
+                             │   base.txt   │            base-again.txt             │               cl848107.txt               │
+                             │     B/op     │     B/op      vs base                 │     B/op       vs base                   │
+Compile/Literal-10             3.664Ki ± 0%   3.664Ki ± 0%       ~ (p=1.000 n=20) ¹    3.664Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/OnePass-10             9.727Ki ± 0%   9.727Ki ± 0%       ~ (p=1.000 n=20) ¹    9.727Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Date-10                5.539Ki ± 0%   5.539Ki ± 0%       ~ (p=1.000 n=20) ¹    5.539Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Email-10               3.164Ki ± 0%   3.164Ki ± 0%       ~ (p=1.000 n=20) ¹    3.164Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/FoldWord-10            4.336Ki ± 0%   4.336Ki ± 0%       ~ (p=1.000 n=20) ¹    4.336Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/KeyValue-10            23.59Ki ± 0%   23.59Ki ± 0%       ~ (p=1.000 n=20) ¹    23.59Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Unicode-10             26.63Ki ± 0%   26.63Ki ± 0%       ~ (p=1.000 n=20) ¹    26.63Ki ± 0%         ~ (p=1.000 n=20) ¹
+Compile/WordList-10            15.02Ki ± 0%   15.02Ki ± 0%       ~ (p=1.000 n=20) ¹    15.02Ki ± 0%         ~ (p=1.000 n=20) ¹
+CompileAndSearch/Literal-10    3.700Ki ± 0%   3.701Ki ± 0%       ~ (p=0.400 n=20)      3.700Ki ± 0%         ~ (p=0.984 n=20)
+CompileAndSearch/OnePass-10    9.730Ki ± 0%   9.730Ki ± 0%       ~ (p=1.000 n=20)     23.649Ki ± 0%  +143.04% (p=0.000 n=20)
+CompileAndSearch/Date-10       5.590Ki ± 0%   5.591Ki ± 0%       ~ (p=0.722 n=20)     31.741Ki ± 0%  +467.84% (p=0.000 n=20)
+CompileAndSearch/Email-10      3.190Ki ± 0%   3.188Ki ± 0%       ~ (p=0.123 n=20)     18.668Ki ± 0%  +485.12% (p=0.000 n=20)
+CompileAndSearch/FoldWord-10   4.370Ki ± 0%   4.366Ki ± 0%       ~ (p=0.404 n=20)     22.595Ki ± 0%  +417.03% (p=0.000 n=20)
+CompileAndSearch/KeyValue-10   23.82Ki ± 0%   23.81Ki ± 0%       ~ (p=0.635 n=20)     100.45Ki ± 0%  +321.72% (p=0.000 n=20)
+CompileAndSearch/Unicode-10    26.88Ki ± 0%   26.88Ki ± 0%       ~ (p=0.973 n=20)      62.85Ki ± 0%  +133.80% (p=0.000 n=20)
+CompileAndSearch/WordList-10   15.14Ki ± 0%   15.14Ki ± 0%       ~ (p=0.963 n=20)      55.54Ki ± 0%  +266.80% (p=0.000 n=20)
+geomean                        8.465Ki        8.464Ki       -0.01%                     15.45Ki        +82.47%
+¹ all samples are equal
+
+                             │  base.txt  │           base-again.txt            │              cl848107.txt              │
+                             │ allocs/op  │ allocs/op   vs base                 │  allocs/op   vs base                   │
+Compile/Literal-10             23.00 ± 0%   23.00 ± 0%       ~ (p=1.000 n=20) ¹    23.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/OnePass-10             120.0 ± 0%   120.0 ± 0%       ~ (p=1.000 n=20) ¹    120.0 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Date-10                43.00 ± 0%   43.00 ± 0%       ~ (p=1.000 n=20) ¹    43.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Email-10               34.00 ± 0%   34.00 ± 0%       ~ (p=1.000 n=20) ¹    34.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/FoldWord-10            33.00 ± 0%   33.00 ± 0%       ~ (p=1.000 n=20) ¹    33.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/KeyValue-10            161.0 ± 0%   161.0 ± 0%       ~ (p=1.000 n=20) ¹    161.0 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Unicode-10             35.00 ± 0%   35.00 ± 0%       ~ (p=1.000 n=20) ¹    35.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/WordList-10            64.00 ± 0%   64.00 ± 0%       ~ (p=1.000 n=20) ¹    64.00 ± 0%         ~ (p=1.000 n=20) ¹
+CompileAndSearch/Literal-10    23.00 ± 0%   23.00 ± 0%       ~ (p=1.000 n=20) ¹    23.00 ± 0%         ~ (p=1.000 n=20) ¹
+CompileAndSearch/OnePass-10    120.0 ± 0%   120.0 ± 0%       ~ (p=1.000 n=20) ¹    227.0 ± 0%   +89.17% (p=0.000 n=20)
+CompileAndSearch/Date-10       43.00 ± 0%   43.00 ± 0%       ~ (p=1.000 n=20) ¹   174.00 ± 0%  +304.65% (p=0.000 n=20)
+CompileAndSearch/Email-10      34.00 ± 0%   34.00 ± 0%       ~ (p=1.000 n=20) ¹   123.00 ± 0%  +261.76% (p=0.000 n=20)
+CompileAndSearch/FoldWord-10   33.00 ± 0%   33.00 ± 0%       ~ (p=1.000 n=20) ¹   125.00 ± 0%  +278.79% (p=0.000 n=20)
+CompileAndSearch/KeyValue-10   161.0 ± 0%   161.0 ± 0%       ~ (p=1.000 n=20) ¹    617.0 ± 0%  +283.23% (p=0.000 n=20)
+CompileAndSearch/Unicode-10    35.00 ± 0%   35.00 ± 0%       ~ (p=1.000 n=20) ¹   110.00 ± 0%  +214.29% (p=0.000 n=20)
+CompileAndSearch/WordList-10   64.00 ± 0%   64.00 ± 0%       ~ (p=1.000 n=20) ¹   237.00 ± 0%  +270.31% (p=0.000 n=20)
+geomean                        51.31        51.31       +0.00%                     87.01        +69.58%
+¹ all samples are equal
+
+                                  │   base.txt    │            base-again.txt            │               cl848107.txt                │
+                                  │      B/s      │      B/s       vs base               │      B/s        vs base                   │
+Search/Literal/100/hit-10            598.6Mi ± 0%    599.7Mi ± 0%       ~ (p=0.159 n=20)     578.6Mi ± 0%      -3.35% (p=0.000 n=20)
+Search/Literal/100/miss-10           2.049Gi ± 3%    2.047Gi ± 0%       ~ (p=0.583 n=20)     2.060Gi ± 0%           ~ (p=0.383 n=20)
+Search/Literal/10000/hit-10          9.303Gi ± 1%    9.317Gi ± 0%       ~ (p=1.000 n=20)     9.250Gi ± 3%           ~ (p=0.277 n=20)
+Search/Literal/10000/miss-10         5.985Gi ± 2%    5.988Gi ± 0%       ~ (p=0.277 n=20)     5.904Gi ± 1%           ~ (p=0.086 n=20)
+Search/OnePass/100/hit-10            1.247Gi ± 0%    1.247Gi ± 0%       ~ (p=0.433 n=20)     1.231Gi ± 1%      -1.28% (p=0.000 n=20)
+Search/OnePass/100/miss-10           1.247Gi ± 0%    1.247Gi ± 0%       ~ (p=0.433 n=20)     1.231Gi ± 1%      -1.28% (p=0.000 n=20)
+Search/OnePass/10000/hit-10          124.7Gi ± 0%    124.6Gi ± 0%       ~ (p=0.989 n=20)     123.1Gi ± 1%      -1.32% (p=0.000 n=20)
+Search/OnePass/10000/miss-10         124.7Gi ± 0%    124.7Gi ± 0%       ~ (p=0.355 n=20)     123.1Gi ± 1%      -1.29% (p=0.000 n=20)
+Search/Date/100/hit-10               105.0Mi ± 0%    104.9Mi ± 0%       ~ (p=0.664 n=20)     104.8Mi ± 0%           ~ (p=0.116 n=20)
+Search/Date/100/miss-10              54.33Mi ± 0%    54.22Mi ± 0%       ~ (p=0.351 n=20)     54.25Mi ± 0%           ~ (p=0.878 n=20)
+Search/Date/10000/hit-10             110.1Mi ± 0%    110.2Mi ± 0%       ~ (p=0.425 n=20)     109.8Mi ± 0%      -0.26% (p=0.050 n=20)
+Search/Date/10000/miss-10            55.39Mi ± 0%    55.49Mi ± 0%       ~ (p=0.425 n=20)     55.40Mi ± 0%           ~ (p=0.587 n=20)
+Search/Email/100/hit-10              79.56Mi ± 1%    79.49Mi ± 0%       ~ (p=0.825 n=20)    341.29Mi ± 1%    +328.97% (p=0.000 n=20)
+Search/Email/100/miss-10             41.58Mi ± 0%    41.49Mi ± 0%       ~ (p=0.229 n=20)    325.41Mi ± 0%    +682.60% (p=0.000 n=20)
+Search/Email/10000/hit-10            83.68Mi ± 0%    83.62Mi ± 0%       ~ (p=0.941 n=20)    613.51Mi ± 1%    +633.16% (p=0.000 n=20)
+Search/Email/10000/miss-10           41.96Mi ± 0%    42.02Mi ± 0%       ~ (p=0.703 n=20)    303.75Mi ± 0%    +623.97% (p=0.000 n=20)
+Search/FoldWord/100/hit-10           30.03Mi ± 0%    30.05Mi ± 1%       ~ (p=0.441 n=20)    434.72Mi ± 1%   +1347.78% (p=0.000 n=20)
+Search/FoldWord/100/miss-10          30.25Mi ± 0%    30.26Mi ± 0%       ~ (p=0.920 n=20)    470.31Mi ± 0%   +1454.73% (p=0.000 n=20)
+Search/FoldWord/10000/hit-10         30.96Mi ± 0%    31.02Mi ± 0%       ~ (p=0.073 n=20)    584.03Mi ± 0%   +1786.61% (p=0.000 n=20)
+Search/FoldWord/10000/miss-10        30.94Mi ± 1%    30.99Mi ± 0%       ~ (p=0.410 n=20)    583.53Mi ± 0%   +1785.90% (p=0.000 n=20)
+Search/KeyValue/100/hit-10           41.45Mi ± 0%    41.48Mi ± 0%       ~ (p=0.490 n=20)     41.44Mi ± 0%           ~ (p=0.533 n=20)
+Search/KeyValue/100/miss-10          16.49Mi ± 0%    16.47Mi ± 0%       ~ (p=0.233 n=20)     16.47Mi ± 0%           ~ (p=0.072 n=20)
+Search/KeyValue/10000/hit-10         28.37Mi ± 0%    28.37Mi ± 0%       ~ (p=0.487 n=20)    651.65Mi ± 0%   +2196.82% (p=0.000 n=20)
+Search/KeyValue/10000/miss-10        14.26Mi ± 0%    14.25Mi ± 0%       ~ (p=0.320 n=20)    398.49Mi ± 0%   +2694.95% (p=0.000 n=20)
+Search/Unicode/100/hit-10            82.15Mi ± 0%    81.98Mi ± 0%       ~ (p=0.311 n=20)    475.94Mi ± 0%    +479.35% (p=0.000 n=20)
+Search/Unicode/100/miss-10           45.60Mi ± 0%    45.58Mi ± 0%       ~ (p=0.888 n=20)    470.37Mi ± 0%    +931.52% (p=0.000 n=20)
+Search/Unicode/10000/hit-10          91.69Mi ± 0%    91.70Mi ± 0%       ~ (p=0.644 n=20)   1205.70Mi ± 0%   +1215.03% (p=0.000 n=20)
+Search/Unicode/10000/miss-10         45.88Mi ± 0%    45.81Mi ± 0%       ~ (p=0.625 n=20)    611.50Mi ± 0%   +1232.79% (p=0.000 n=20)
+Search/WordList/100/hit-10           20.83Mi ± 0%    20.84Mi ± 0%       ~ (p=0.693 n=20)    386.10Mi ± 2%   +1753.28% (p=0.000 n=20)
+Search/WordList/100/miss-10          9.847Mi ± 0%    9.851Mi ± 0%       ~ (p=0.710 n=20)   272.851Mi ± 2%   +2670.99% (p=0.000 n=20)
+Search/WordList/10000/hit-10         15.45Mi ± 0%    15.44Mi ± 0%       ~ (p=0.256 n=20)    582.20Mi ± 2%   +3668.43% (p=0.000 n=20)
+Search/WordList/10000/miss-10        7.734Mi ± 0%    7.734Mi ± 0%       ~ (p=0.566 n=20)   294.089Mi ± 2%   +3702.40% (p=0.000 n=20)
+NotASCII/French/Words-10             26.49Mi ± 1%    25.99Mi ± 2%       ~ (p=0.116 n=20)     44.26Mi ± 1%     +67.04% (p=0.000 n=20)
+NotASCII/French/Dot-10               40.83Mi ± 0%    40.78Mi ± 0%       ~ (p=0.569 n=20)    378.96Mi ± 0%    +828.21% (p=0.000 n=20)
+NotASCII/French/FoldMiss-10          15.06Mi ± 0%    15.06Mi ± 0%       ~ (p=0.952 n=20)    382.61Mi ± 0%   +2440.85% (p=0.000 n=20)
+NotASCII/French/Class-10             87.11Mi ± 0%    87.01Mi ± 0%       ~ (p=0.995 n=20)    370.81Mi ± 1%    +325.66% (p=0.000 n=20)
+NotASCII/French/ASCIIMiss-10         54.18Mi ± 0%    54.14Mi ± 0%       ~ (p=0.542 n=20)    349.77Mi ± 0%    +545.59% (p=0.000 n=20)
+NotASCII/Russian/Words-10            53.80Mi ± 1%    53.51Mi ± 1%       ~ (p=0.167 n=20)     43.10Mi ± 0%     -19.89% (p=0.000 n=20)
+NotASCII/Russian/Dot-10              52.47Mi ± 0%    52.42Mi ± 0%       ~ (p=0.653 n=20)    114.19Mi ± 2%    +117.63% (p=0.000 n=20)
+NotASCII/Russian/FoldMiss-10         88.67Mi ± 0%    88.57Mi ± 0%       ~ (p=0.180 n=20)    114.82Mi ± 1%     +29.49% (p=0.000 n=20)
+NotASCII/Russian/Class-10            69.03Mi ± 0%    69.05Mi ± 0%       ~ (p=0.597 n=20)    128.30Mi ± 1%     +85.86% (p=0.000 n=20)
+NotASCII/Russian/ASCIIMiss-10        117.9Mi ± 0%    118.0Mi ± 0%       ~ (p=0.171 n=20)     114.3Mi ± 1%      -3.08% (p=0.000 n=20)
+NotASCII/Japanese/Words-10          116.87Mi ± 0%   116.86Mi ± 0%       ~ (p=0.616 n=20)     69.68Mi ± 0%     -40.38% (p=0.000 n=20)
+NotASCII/Japanese/Dot-10             88.07Mi ± 0%    88.06Mi ± 0%       ~ (p=0.995 n=20)    153.73Mi ± 2%     +74.55% (p=0.000 n=20)
+NotASCII/Japanese/FoldMiss-10        145.3Mi ± 0%    145.4Mi ± 0%       ~ (p=0.425 n=20)     151.4Mi ± 0%      +4.16% (p=0.000 n=20)
+NotASCII/Japanese/Class-10           91.01Mi ± 0%    91.03Mi ± 0%       ~ (p=0.673 n=20)    154.10Mi ± 3%     +69.32% (p=0.000 n=20)
+NotASCII/Japanese/ASCIIMiss-10       208.0Mi ± 0%    208.2Mi ± 0%       ~ (p=0.189 n=20)     151.3Mi ± 0%     -27.29% (p=0.000 n=20)
+ManyStates/Tail12-10                 9.689Mi ± 0%    9.708Mi ± 0%  +0.20% (p=0.039 n=20)     9.565Mi ± 0%      -1.28% (p=0.000 n=20)
+ManyStates/Tail20-10                 7.277Mi ± 0%    7.277Mi ± 0%       ~ (p=0.694 n=20)     7.057Mi ± 0%      -3.01% (p=0.000 n=20)
+ManyStates/Counted-10                1.221Mi ± 1%    1.230Mi ± 1%       ~ (p=0.472 n=20)     1.130Mi ± 0%      -7.42% (p=0.000 n=20)
+ManyStates/Words-10                  1.678Mi ± 0%    1.678Mi ± 0%       ~ (p=0.744 n=20)   612.035Mi ± 0%  +36363.92% (p=0.000 n=20)
+DenseMatches/Letter/1000-10          19.56Mi ± 1%    19.52Mi ± 1%       ~ (p=0.167 n=20)     15.03Mi ± 1%     -23.18% (p=0.000 n=20)
+DenseMatches/Word/1000-10            38.86Mi ± 1%    38.76Mi ± 4%       ~ (p=0.176 n=20)     46.81Mi ± 1%     +20.46% (p=0.000 n=20)
+DenseMatches/Space/1000-10           68.22Mi ± 5%    68.99Mi ± 3%       ~ (p=0.529 n=20)     66.81Mi ± 3%           ~ (p=0.465 n=20)
+DenseMatches/Empty/1000-10           18.20Mi ± 0%    18.23Mi ± 0%       ~ (p=0.774 n=20)     18.16Mi ± 0%           ~ (p=0.250 n=20)
+DenseMatches/Boundary/1000-10        21.87Mi ± 0%    21.78Mi ± 2%       ~ (p=0.358 n=20)     21.06Mi ± 0%      -3.71% (p=0.000 n=20)
+DenseMatches/Pair/1000-10            20.52Mi ± 0%    20.48Mi ± 0%       ~ (p=0.189 n=20)     22.06Mi ± 0%      +7.50% (p=0.000 n=20)
+DenseMatches/Replace/1000-10         34.78Mi ± 0%    34.88Mi ± 1%       ~ (p=0.372 n=20)     34.38Mi ± 0%      -1.14% (p=0.000 n=20)
+DenseMatches/Letter/10000-10         13.33Mi ± 4%    13.06Mi ± 4%       ~ (p=0.151 n=20)     14.93Mi ± 1%     +12.06% (p=0.000 n=20)
+DenseMatches/Word/10000-10           31.59Mi ± 1%    31.60Mi ± 2%       ~ (p=0.344 n=20)     48.12Mi ± 0%     +52.34% (p=0.000 n=20)
+DenseMatches/Space/10000-10          52.51Mi ± 3%    53.00Mi ± 3%       ~ (p=0.616 n=20)     53.37Mi ± 2%           ~ (p=0.136 n=20)
+DenseMatches/Empty/10000-10          10.54Mi ± 4%    10.82Mi ± 2%       ~ (p=0.116 n=20)     10.81Mi ± 6%           ~ (p=0.064 n=20)
+DenseMatches/Boundary/10000-10       15.01Mi ± 6%    14.50Mi ± 6%       ~ (p=0.387 n=20)     21.03Mi ± 0%     +40.17% (p=0.000 n=20)
+DenseMatches/Pair/10000-10           14.44Mi ± 0%    14.43Mi ± 1%       ~ (p=0.542 n=20)     21.98Mi ± 0%     +52.16% (p=0.000 n=20)
+DenseMatches/Replace/10000-10        23.69Mi ± 0%    23.70Mi ± 0%       ~ (p=0.804 n=20)     23.55Mi ± 0%      -0.62% (p=0.000 n=20)
+InTurn/100-10                        44.42Mi ± 0%    44.40Mi ± 0%       ~ (p=0.663 n=20)    279.36Mi ± 1%    +528.93% (p=0.000 n=20)
+InTurn/1000-10                       45.71Mi ± 0%    45.80Mi ± 0%       ~ (p=0.125 n=20)    459.07Mi ± 0%    +904.33% (p=0.000 n=20)
+Cerulean/big-alternation-NFA-10      7.172Mi ± 0%    7.172Mi ± 0%       ~ (p=0.763 n=20)   738.573Mi ± 0%  +10198.54% (p=0.000 n=20)
+Cerulean/phrase-battery-reject-10    14.88Mi ± 0%    14.91Mi ± 0%       ~ (p=0.279 n=20)    446.11Mi ± 1%   +2897.66% (p=0.000 n=20)
+Cerulean/digit-led-10                56.74Mi ± 0%    56.74Mi ± 0%       ~ (p=1.000 n=20)    579.43Mi ± 0%    +921.22% (p=0.000 n=20)
+Cerulean/currency-led-10             51.23Mi ± 0%    51.17Mi ± 0%       ~ (p=0.441 n=20)    536.77Mi ± 0%    +947.73% (p=0.000 n=20)
+Cerulean/html-tags-10                391.2Mi ± 0%    392.1Mi ± 1%       ~ (p=0.242 n=20)     218.7Mi ± 1%     -44.10% (p=0.000 n=20)
+Cerulean/style-attribute-10          63.75Mi ± 0%    63.74Mi ± 0%       ~ (p=0.867 n=20)    295.61Mi ± 1%    +363.71% (p=0.000 n=20)
+Cerulean/letters-10                  34.66Mi ± 0%    34.76Mi ± 3%       ~ (p=0.867 n=20)     56.62Mi ± 1%     +63.35% (p=0.000 n=20)
+Cerulean/title-word-battery-10       26.40Mi ± 0%    26.38Mi ± 0%       ~ (p=0.995 n=20)    252.18Mi ± 0%    +855.33% (p=0.000 n=20)
+Cerulean/user-agent-words-10         5.903Mi ± 0%    5.903Mi ± 0%       ~ (p=0.633 n=20)   245.795Mi ± 0%   +4063.73% (p=0.000 n=20)
+geomean                              57.69Mi         57.67Mi       -0.03%                    189.0Mi         +227.63%
+
+                                  │   base.txt    │            base-again.txt            │            cl848107.txt             │
+                                  │     sec/B     │     sec/B      vs base               │    sec/B     vs base                │
+Cerulean/big-alternation-NFA-10     132.950n ± 0%   132.900n ± 0%       ~ (p=0.961 n=20)   1.291n ± 0%  -99.03% (p=0.000 n=20)
+Cerulean/phrase-battery-reject-10    64.070n ± 0%    63.990n ± 0%       ~ (p=0.286 n=20)   2.138n ± 1%  -96.66% (p=0.000 n=20)
+Cerulean/digit-led-10                16.810n ± 0%    16.810n ± 0%       ~ (p=0.973 n=20)   1.646n ± 0%  -90.21% (p=0.000 n=20)
+Cerulean/currency-led-10             18.615n ± 0%    18.635n ± 0%       ~ (p=0.456 n=20)   1.776n ± 0%  -90.46% (p=0.000 n=20)
+Cerulean/html-tags-10                 2.438n ± 0%     2.432n ± 1%       ~ (p=0.239 n=20)   4.361n ± 1%  +78.86% (p=0.000 n=20)
+Cerulean/style-attribute-10          14.955n ± 0%    14.960n ± 0%       ~ (p=0.952 n=20)   3.226n ± 1%  -78.43% (p=0.000 n=20)
+Cerulean/letters-10                   27.52n ± 0%     27.44n ± 3%       ~ (p=0.878 n=20)   16.84n ± 1%  -38.80% (p=0.000 n=20)
+Cerulean/title-word-battery-10       36.130n ± 0%    36.145n ± 0%       ~ (p=0.973 n=20)   3.781n ± 0%  -89.53% (p=0.000 n=20)
+Cerulean/user-agent-words-10        161.500n ± 0%   161.600n ± 0%       ~ (p=0.454 n=20)   3.880n ± 0%  -97.60% (p=0.000 n=20)
+geomean                               29.24n          29.22n       -0.05%                  3.120n       -89.33%
+
+pkg: github.com/jpg/go-regexp-check/bench/goown
+                                │   base.txt    │            base-again.txt            │            cl848107.txt             │
+                                │    sec/op     │    sec/op      vs base               │   sec/op     vs base                │
+Find-10                             101.4n ± 0%     101.6n ± 0%       ~ (p=0.197 n=20)   107.0n ± 0%   +5.57% (p=0.000 n=20)
+FindAllNoMatches-10                 166.6n ± 1%     166.8n ± 1%       ~ (p=0.941 n=20)   167.7n ± 1%        ~ (p=0.064 n=20)
+FindAllTenMatches-10                1.467µ ± 0%     1.466µ ± 0%       ~ (p=0.350 n=20)   1.516µ ± 0%   +3.34% (p=0.000 n=20)
+FindString-10                       101.3n ± 0%     101.2n ± 0%       ~ (p=0.701 n=20)   106.1n ± 1%   +4.69% (p=0.000 n=20)
+FindSubmatch-10                     116.8n ± 0%     116.7n ± 0%       ~ (p=0.480 n=20)   120.8n ± 0%   +3.42% (p=0.000 n=20)
+FindStringSubmatch-10               113.5n ± 0%     113.3n ± 0%       ~ (p=0.742 n=20)   118.3n ± 0%   +4.23% (p=0.000 n=20)
+Literal-10                          32.75n ± 0%     32.71n ± 0%       ~ (p=0.073 n=20)   32.40n ± 0%   -1.05% (p=0.000 n=20)
+NotLiteral-10                       625.7n ± 0%     625.7n ± 0%       ~ (p=0.644 n=20)   126.0n ± 0%  -79.85% (p=0.000 n=20)
+MatchClass-10                       913.8n ± 0%     914.2n ± 0%       ~ (p=0.401 n=20)   175.6n ± 0%  -80.78% (p=0.000 n=20)
+MatchClass_InRange-10               839.7n ± 0%     840.2n ± 0%       ~ (p=0.625 n=20)   175.6n ± 0%  -79.09% (p=0.000 n=20)
+ReplaceAll-10                       539.9n ± 0%     540.8n ± 0%       ~ (p=0.836 n=20)   447.9n ± 1%  -17.05% (p=0.000 n=20)
+AnchoredLiteralShortNonMatch-10     22.97n ± 0%     22.98n ± 0%       ~ (p=0.316 n=20)   23.91n ± 0%   +4.07% (p=0.000 n=20)
+AnchoredLiteralLongNonMatch-10      22.97n ± 0%     22.97n ± 0%       ~ (p=0.985 n=20)   23.92n ± 0%   +4.14% (p=0.000 n=20)
+AnchoredShortMatch-10               46.09n ± 0%     46.16n ± 0%       ~ (p=0.379 n=20)   47.64n ± 4%   +3.36% (p=0.000 n=20)
+AnchoredLongMatch-10                46.02n ± 0%     46.13n ± 0%  +0.25% (p=0.034 n=20)   47.51n ± 0%   +3.26% (p=0.000 n=20)
+OnePassShortA-10                   229.00n ± 0%    229.15n ± 0%       ~ (p=0.123 n=20)   69.69n ± 0%  -69.57% (p=0.000 n=20)
+NotOnePassShortA-10                261.70n ± 0%    261.80n ± 0%       ~ (p=0.421 n=20)   69.67n ± 0%  -73.38% (p=0.000 n=20)
+OnePassShortB-10                   175.10n ± 0%    175.00n ± 0%       ~ (p=0.327 n=20)   69.69n ± 2%  -60.20% (p=0.000 n=20)
+NotOnePassShortB-10                171.40n ± 0%    171.65n ± 0%       ~ (p=0.407 n=20)   69.71n ± 0%  -59.33% (p=0.000 n=20)
+OnePassLongPrefix-10                40.34n ± 0%     40.45n ± 1%  +0.29% (p=0.039 n=20)   41.30n ± 0%   +2.39% (p=0.000 n=20)
+OnePassLongNotPrefix-10            130.10n ± 0%    130.20n ± 0%       ~ (p=0.584 n=20)   88.63n ± 0%  -31.88% (p=0.000 n=20)
+MatchParallelShared-10              12.07n ± 6%     12.18n ± 4%       ~ (p=0.614 n=20)   12.06n ± 1%        ~ (p=0.115 n=20)
+MatchParallelCopied-10              12.18n ± 4%     12.16n ± 3%       ~ (p=0.615 n=20)   12.05n ± 1%   -0.99% (p=0.010 n=20)
+QuoteMetaAll-10                     29.51n ± 1%     29.48n ± 0%       ~ (p=0.250 n=20)   29.55n ± 0%        ~ (p=0.941 n=20)
+QuoteMetaNone-10                    20.70n ± 0%     20.70n ± 0%       ~ (p=0.443 n=20)   20.62n ± 0%   -0.39% (p=0.000 n=20)
+Compile/Onepass-10                  1.695µ ± 1%     1.699µ ± 0%       ~ (p=0.417 n=20)   1.698µ ± 1%        ~ (p=0.794 n=20)
+Compile/Medium-10                   3.936µ ± 1%     3.950µ ± 0%       ~ (p=0.098 n=20)   3.963µ ± 1%   +0.69% (p=0.002 n=20)
+Compile/Hard-10                     36.38µ ± 1%     36.51µ ± 1%       ~ (p=0.743 n=20)   36.57µ ± 1%        ~ (p=0.126 n=20)
+Match/Easy0/16-10                   2.134n ± 0%     2.134n ± 0%       ~ (p=0.445 n=20)   2.406n ± 0%  +12.75% (p=0.000 n=20)
+Match/Easy0/32-10                   25.38n ± 0%     25.38n ± 0%       ~ (p=0.586 n=20)   25.19n ± 0%   -0.75% (p=0.000 n=20)
+Match/Easy0/1K-10                   202.9n ± 0%     202.9n ± 0%       ~ (p=0.620 n=20)   206.0n ± 0%   +1.53% (p=0.000 n=20)
+Match/Easy0/32K-10                  3.781µ ± 0%     3.783µ ± 0%  +0.05% (p=0.031 n=20)   3.798µ ± 0%   +0.45% (p=0.000 n=20)
+Match/Easy0/1M-10                   212.9µ ± 0%     212.0µ ± 1%  -0.42% (p=0.030 n=20)   212.9µ ± 0%        ~ (p=0.774 n=20)
+Match/Easy0/32M-10                  6.954m ± 0%     6.963m ± 0%       ~ (p=0.221 n=20)   6.952m ± 0%        ~ (p=0.718 n=20)
+Match/Easy0i/16-10                  2.135n ± 0%     2.135n ± 0%       ~ (p=0.365 n=20)   2.406n ± 0%  +12.69% (p=0.000 n=20)
+Match/Easy0i/32-10                 458.10n ± 0%    458.50n ± 0%       ~ (p=0.075 n=20)   97.58n ± 0%  -78.70% (p=0.000 n=20)
+Match/Easy0i/1K-10                 13.306µ ± 0%    13.318µ ± 0%  +0.09% (p=0.019 n=20)   1.830µ ± 0%  -86.25% (p=0.000 n=20)
+Match/Easy0i/32K-10                533.89µ ± 0%    533.78µ ± 0%       ~ (p=0.565 n=20)   55.03µ ± 0%  -89.69% (p=0.000 n=20)
+Match/Easy0i/1M-10                 17.084m ± 0%    17.084m ± 0%       ~ (p=0.314 n=20)   1.765m ± 0%  -89.67% (p=0.000 n=20)
+Match/Easy0i/32M-10                546.99m ± 0%    546.74m ± 0%  -0.05% (p=0.023 n=20)   56.52m ± 0%  -89.67% (p=0.000 n=20)
+Match/Easy1/16-10                   2.135n ± 0%     2.134n ± 0%       ~ (p=0.542 n=20)   2.406n ± 0%  +12.69% (p=0.000 n=20)
+Match/Easy1/32-10                   23.91n ± 0%     23.91n ± 0%       ~ (p=0.406 n=20)   23.91n ± 0%        ~ (p=0.278 n=20)
+Match/Easy1/1K-10                   376.8n ± 1%     376.7n ± 1%       ~ (p=0.931 n=20)   256.1n ± 0%  -32.04% (p=0.000 n=20)
+Match/Easy1/32K-10                 17.368µ ± 0%    17.384µ ± 1%       ~ (p=0.683 n=20)   5.303µ ± 3%  -69.47% (p=0.000 n=20)
+Match/Easy1/1M-10                   602.0µ ± 0%     602.7µ ± 1%       ~ (p=0.211 n=20)   298.0µ ± 1%  -50.50% (p=0.000 n=20)
+Match/Easy1/32M-10                 19.213m ± 1%    19.233m ± 1%       ~ (p=0.547 n=20)   9.812m ± 1%  -48.93% (p=0.000 n=20)
+Match/Medium/16-10                  2.135n ± 0%     2.135n ± 0%       ~ (p=0.441 n=20)   2.407n ± 0%  +12.74% (p=0.000 n=20)
+Match/Medium/32-10                 507.60n ± 0%    508.30n ± 1%       ~ (p=0.815 n=20)   97.53n ± 0%  -80.79% (p=0.000 n=20)
+Match/Medium/1K-10                 15.217µ ± 1%    15.304µ ± 1%       ~ (p=0.743 n=20)   1.845µ ± 0%  -87.88% (p=0.000 n=20)
+Match/Medium/32K-10                599.13µ ± 1%    598.94µ ± 0%       ~ (p=0.799 n=20)   56.91µ ± 0%  -90.50% (p=0.000 n=20)
+Match/Medium/1M-10                 19.244m ± 1%    19.216m ± 1%       ~ (p=0.678 n=20)   1.829m ± 0%  -90.50% (p=0.000 n=20)
+Match/Medium/32M-10                617.00m ± 0%    615.85m ± 0%       ~ (p=0.341 n=20)   58.64m ± 0%  -90.50% (p=0.000 n=20)
+Match/Hard/16-10                    2.134n ± 0%     2.135n ± 0%       ~ (p=0.175 n=20)   2.407n ± 0%  +12.79% (p=0.000 n=20)
+Match/Hard/32-10                   622.90n ± 0%    622.90n ± 0%       ~ (p=0.387 n=20)   97.69n ± 2%  -84.32% (p=0.000 n=20)
+Match/Hard/1K-10                   19.573µ ± 0%    19.575µ ± 0%       ~ (p=0.330 n=20)   1.871µ ± 0%  -90.44% (p=0.000 n=20)
+Match/Hard/32K-10                  808.54µ ± 0%    808.65µ ± 0%       ~ (p=0.402 n=20)   57.94µ ± 0%  -92.83% (p=0.000 n=20)
+Match/Hard/1M-10                   25.869m ± 0%    25.881m ± 0%       ~ (p=0.167 n=20)   1.850m ± 0%  -92.85% (p=0.000 n=20)
+Match/Hard/32M-10                  828.08m ± 0%    828.03m ± 0%       ~ (p=0.565 n=20)   59.24m ± 0%  -92.85% (p=0.000 n=20)
+Match/Hard1/16-10                 1746.00n ± 0%   1741.50n ± 0%       ~ (p=0.256 n=20)   68.96n ± 0%  -96.05% (p=0.000 n=20)
+Match/Hard1/32-10                  3372.5n ± 1%    3384.0n ± 1%  +0.34% (p=0.038 n=20)   104.5n ± 1%  -96.90% (p=0.000 n=20)
+Match/Hard1/1K-10                 106.032µ ± 1%   105.393µ ± 1%       ~ (p=0.355 n=20)   2.376µ ± 0%  -97.76% (p=0.000 n=20)
+Match/Hard1/32K-10                3872.25µ ± 0%   3872.31µ ± 0%       ~ (p=0.925 n=20)   75.35µ ± 0%  -98.05% (p=0.000 n=20)
+Match/Hard1/1M-10                 123.921m ± 0%   123.909m ± 0%       ~ (p=0.512 n=20)   2.418m ± 0%  -98.05% (p=0.000 n=20)
+Match/Hard1/32M-10                3966.41m ± 0%   3966.74m ± 0%       ~ (p=0.841 n=20)   77.59m ± 0%  -98.04% (p=0.000 n=20)
+Match_onepass_regex/16-10          165.05n ± 0%    165.05n ± 0%       ~ (p=0.973 n=20)   68.62n ± 0%  -58.42% (p=0.000 n=20)
+Match_onepass_regex/32-10          298.50n ± 0%    298.50n ± 0%       ~ (p=0.899 n=20)   97.69n ± 0%  -67.27% (p=0.000 n=20)
+Match_onepass_regex/1K-10           8.568µ ± 0%     8.565µ ± 0%       ~ (p=0.763 n=20)   1.661µ ± 0%  -80.61% (p=0.000 n=20)
+Match_onepass_regex/32K-10         273.04µ ± 0%    273.09µ ± 0%       ~ (p=0.265 n=20)   50.95µ ± 0%  -81.34% (p=0.000 n=20)
+Match_onepass_regex/1M-10           8.750m ± 0%     8.745m ± 0%       ~ (p=0.512 n=20)   1.628m ± 0%  -81.39% (p=0.000 n=20)
+Match_onepass_regex/32M-10         280.34m ± 0%    280.48m ± 0%       ~ (p=0.565 n=20)   52.17m ± 0%  -81.39% (p=0.000 n=20)
+geomean                             4.579µ          4.580µ       +0.04%                  1.547µ       -66.21%
+
+                           │    base.txt    │            base-again.txt             │               cl848107.txt               │
+                           │      B/op      │     B/op      vs base                 │     B/op       vs base                   │
+Find-10                        0.000 ± 0%       0.000 ± 0%       ~ (p=1.000 n=20) ¹     0.000 ±  0%         ~ (p=1.000 n=20) ¹
+FindAllNoMatches-10            403.0 ± 0%       403.0 ± 0%       ~ (p=0.597 n=20)       403.0 ±  0%         ~ (p=1.000 n=20)
+FindAllTenMatches-10           805.0 ± 0%       804.0 ± 0%       ~ (p=0.226 n=20)       805.0 ±  0%         ~ (p=0.206 n=20)
+FindString-10                  0.000 ± 0%       0.000 ± 0%       ~ (p=1.000 n=20) ¹     0.000 ±  0%         ~ (p=1.000 n=20) ¹
+FindSubmatch-10                48.00 ± 0%       48.00 ± 0%       ~ (p=1.000 n=20) ¹     48.00 ±  0%         ~ (p=1.000 n=20) ¹
+FindStringSubmatch-10          32.00 ± 0%       32.00 ± 0%       ~ (p=1.000 n=20) ¹     32.00 ±  0%         ~ (p=1.000 n=20) ¹
+Compile/Onepass-10           4.070Ki ± 0%     4.070Ki ± 0%       ~ (p=1.000 n=20) ¹   4.070Ki ±  0%         ~ (p=1.000 n=20) ¹
+Compile/Medium-10            9.609Ki ± 0%     9.609Ki ± 0%       ~ (p=1.000 n=20) ¹   9.609Ki ±  0%         ~ (p=1.000 n=20) ¹
+Compile/Hard-10              88.59Ki ± 0%     88.59Ki ± 0%       ~ (p=1.000 n=20) ¹   88.59Ki ±  0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/16-10      0.000 ± 0%       0.000 ± 0%       ~ (p=1.000 n=20) ¹     0.000 ±  0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/32-10      0.000 ± 0%       0.000 ± 0%       ~ (p=1.000 n=20) ¹     0.000 ±  0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/1K-10      0.000 ± 0%       0.000 ± 0%       ~ (p=1.000 n=20) ¹     0.000 ±  0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/32K-10     6.000 ± 0%       6.000 ± 0%       ~ (p=1.000 n=20)       6.000 ± 83%     0.00% (p=0.005 n=20)
+Match_onepass_regex/1M-10      244.0 ± 3%       252.0 ± 6%       ~ (p=0.751 n=20)       225.0 ± 83%    -7.79% (p=0.000 n=20)
+Match_onepass_regex/32M-10   1.477Ki ± 6%     1.477Ki ± 6%       ~ (p=0.741 n=20)     7.914Ki ±  0%  +435.98% (p=0.000 n=20)
+geomean                                   ²                 +0.21%                ²                   +11.24%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+                           │   base.txt    │            base-again.txt            │              cl848107.txt              │
+                           │   allocs/op   │  allocs/op   vs base                 │  allocs/op   vs base                   │
+Find-10                      0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+FindAllNoMatches-10          8.000 ±  0%     8.000 ±  0%       ~ (p=1.000 n=20) ¹    8.000 ± 0%         ~ (p=1.000 n=20) ¹
+FindAllTenMatches-10         10.00 ±  0%     10.00 ±  0%       ~ (p=1.000 n=20) ¹    10.00 ± 0%         ~ (p=1.000 n=20) ¹
+FindString-10                0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+FindSubmatch-10              1.000 ±  0%     1.000 ±  0%       ~ (p=1.000 n=20) ¹    1.000 ± 0%         ~ (p=1.000 n=20) ¹
+FindStringSubmatch-10        1.000 ±  0%     1.000 ±  0%       ~ (p=1.000 n=20) ¹    1.000 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Onepass-10           51.00 ±  0%     51.00 ±  0%       ~ (p=1.000 n=20) ¹    51.00 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Medium-10            111.0 ±  0%     111.0 ±  0%       ~ (p=1.000 n=20) ¹    111.0 ± 0%         ~ (p=1.000 n=20) ¹
+Compile/Hard-10              424.0 ±  0%     424.0 ±  0%       ~ (p=1.000 n=20) ¹    424.0 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/16-10    0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/32-10    0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/1K-10    0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/32K-10   0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/1M-10    0.000 ±  0%     0.000 ±  0%       ~ (p=1.000 n=20) ¹    0.000 ± 0%         ~ (p=1.000 n=20) ¹
+Match_onepass_regex/32M-10   3.000 ± 33%     3.000 ± 33%       ~ (p=0.741 n=20)     27.000 ± 0%  +800.00% (p=0.000 n=20)
+geomean                                  ²                +0.00%                ²                 +15.78%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+                           │   base.txt   │           base-again.txt            │               cl848107.txt               │
+                           │     B/s      │     B/s       vs base               │      B/s        vs base                  │
+QuoteMetaAll-10              452.4Mi ± 1%   453.0Mi ± 0%       ~ (p=0.231 n=20)     451.9Mi ± 0%          ~ (p=0.931 n=20)
+QuoteMetaNone-10             1.170Gi ± 0%   1.170Gi ± 0%       ~ (p=0.473 n=20)     1.174Gi ± 0%     +0.35% (p=0.000 n=20)
+Match/Easy0/16-10            6.983Gi ± 0%   6.984Gi ± 0%       ~ (p=0.355 n=20)     6.193Gi ± 0%    -11.31% (p=0.000 n=20)
+Match/Easy0/32-10            1.174Gi ± 0%   1.174Gi ± 0%       ~ (p=0.516 n=20)     1.183Gi ± 0%     +0.74% (p=0.000 n=20)
+Match/Easy0/1K-10            4.700Gi ± 0%   4.699Gi ± 0%       ~ (p=0.602 n=20)     4.630Gi ± 0%     -1.48% (p=0.000 n=20)
+Match/Easy0/32K-10           8.072Gi ± 0%   8.067Gi ± 0%  -0.06% (p=0.033 n=20)     8.035Gi ± 0%     -0.46% (p=0.000 n=20)
+Match/Easy0/1M-10            4.586Gi ± 0%   4.606Gi ± 1%  +0.43% (p=0.030 n=20)     4.588Gi ± 0%          ~ (p=0.779 n=20)
+Match/Easy0/32M-10           4.494Gi ± 0%   4.488Gi ± 0%       ~ (p=0.221 n=20)     4.495Gi ± 0%          ~ (p=0.723 n=20)
+Match/Easy0i/16-10           6.979Gi ± 0%   6.980Gi ± 0%       ~ (p=0.253 n=20)     6.192Gi ± 0%    -11.27% (p=0.000 n=20)
+Match/Easy0i/32-10           66.61Mi ± 0%   66.56Mi ± 0%       ~ (p=0.075 n=20)    312.74Mi ± 0%   +369.48% (p=0.000 n=20)
+Match/Easy0i/1K-10           73.39Mi ± 0%   73.33Mi ± 0%  -0.08% (p=0.027 n=20)    533.78Mi ± 0%   +627.27% (p=0.000 n=20)
+Match/Easy0i/32K-10          58.54Mi ± 0%   58.55Mi ± 0%       ~ (p=0.615 n=20)    567.88Mi ± 0%   +870.14% (p=0.000 n=20)
+Match/Easy0i/1M-10           58.54Mi ± 0%   58.54Mi ± 0%       ~ (p=0.341 n=20)    566.58Mi ± 0%   +867.90% (p=0.000 n=20)
+Match/Easy0i/32M-10          58.50Mi ± 0%   58.53Mi ± 0%  +0.04% (p=0.044 n=20)    566.21Mi ± 0%   +867.83% (p=0.000 n=20)
+Match/Easy1/16-10            6.981Gi ± 0%   6.982Gi ± 0%       ~ (p=0.380 n=20)     6.193Gi ± 0%    -11.28% (p=0.000 n=20)
+Match/Easy1/32-10            1.247Gi ± 0%   1.246Gi ± 0%       ~ (p=0.311 n=20)     1.246Gi ± 0%          ~ (p=0.331 n=20)
+Match/Easy1/1K-10            2.531Gi ± 1%   2.532Gi ± 1%       ~ (p=0.925 n=20)     3.725Gi ± 0%    +47.18% (p=0.000 n=20)
+Match/Easy1/32K-10           1.757Gi ± 0%   1.756Gi ± 1%       ~ (p=0.673 n=20)     5.755Gi ± 3%   +227.54% (p=0.000 n=20)
+Match/Easy1/1M-10            1.622Gi ± 0%   1.620Gi ± 1%       ~ (p=0.211 n=20)     3.277Gi ± 1%   +102.02% (p=0.000 n=20)
+Match/Easy1/32M-10           1.626Gi ± 0%   1.625Gi ± 1%       ~ (p=0.547 n=20)     3.185Gi ± 1%    +95.82% (p=0.000 n=20)
+Match/Medium/16-10           6.979Gi ± 0%   6.979Gi ± 0%       ~ (p=0.461 n=20)     6.190Gi ± 0%    -11.30% (p=0.000 n=20)
+Match/Medium/32-10           60.12Mi ± 0%   60.04Mi ± 1%       ~ (p=0.794 n=20)    312.90Mi ± 0%   +420.46% (p=0.000 n=20)
+Match/Medium/1K-10           64.18Mi ± 1%   63.81Mi ± 1%       ~ (p=0.743 n=20)    529.42Mi ± 0%   +724.93% (p=0.000 n=20)
+Match/Medium/32K-10          52.16Mi ± 1%   52.18Mi ± 0%       ~ (p=0.805 n=20)    549.11Mi ± 0%   +952.72% (p=0.000 n=20)
+Match/Medium/1M-10           51.96Mi ± 1%   52.04Mi ± 1%       ~ (p=0.683 n=20)    546.84Mi ± 0%   +952.40% (p=0.000 n=20)
+Match/Medium/32M-10          51.87Mi ± 0%   51.96Mi ± 0%       ~ (p=0.351 n=20)    545.66Mi ± 0%   +952.06% (p=0.000 n=20)
+Match/Hard/16-10             6.982Gi ± 0%   6.980Gi ± 0%       ~ (p=0.208 n=20)     6.190Gi ± 0%    -11.34% (p=0.000 n=20)
+Match/Hard/32-10             49.00Mi ± 0%   49.00Mi ± 0%       ~ (p=0.417 n=20)    312.41Mi ± 2%   +537.64% (p=0.000 n=20)
+Match/Hard/1K-10             49.89Mi ± 0%   49.89Mi ± 0%       ~ (p=0.330 n=20)    522.08Mi ± 0%   +946.43% (p=0.000 n=20)
+Match/Hard/32K-10            38.65Mi ± 0%   38.65Mi ± 0%       ~ (p=0.469 n=20)    539.36Mi ± 0%  +1295.42% (p=0.000 n=20)
+Match/Hard/1M-10             38.66Mi ± 0%   38.64Mi ± 0%       ~ (p=0.200 n=20)    540.44Mi ± 0%  +1298.03% (p=0.000 n=20)
+Match/Hard/32M-10            38.64Mi ± 0%   38.65Mi ± 0%       ~ (p=0.533 n=20)    540.14Mi ± 0%  +1297.77% (p=0.000 n=20)
+Match/Hard1/16-10            8.740Mi ± 0%   8.764Mi ± 0%       ~ (p=0.297 n=20)   221.262Mi ± 0%  +2431.48% (p=0.000 n=20)
+Match/Hard1/32-10            9.050Mi ± 1%   9.017Mi ± 1%  -0.37% (p=0.038 n=20)   292.006Mi ± 1%  +3126.45% (p=0.000 n=20)
+Match/Hard1/1K-10            9.208Mi ± 1%   9.265Mi ± 1%       ~ (p=0.366 n=20)   411.091Mi ± 0%  +4364.63% (p=0.000 n=20)
+Match/Hard1/32K-10           8.068Mi ± 0%   8.068Mi ± 0%       ~ (p=0.718 n=20)   414.724Mi ± 0%  +5040.31% (p=0.000 n=20)
+Match/Hard1/1M-10            8.068Mi ± 0%   8.068Mi ± 0%       ~ (p=0.569 n=20)   413.599Mi ± 0%  +5026.36% (p=0.000 n=20)
+Match/Hard1/32M-10           8.068Mi ± 0%   8.068Mi ± 0%       ~ (p=0.680 n=20)   412.436Mi ± 0%  +5011.94% (p=0.000 n=20)
+Match_onepass_regex/16-10    92.44Mi ± 0%   92.45Mi ± 0%       ~ (p=0.857 n=20)    222.36Mi ± 0%   +140.55% (p=0.000 n=20)
+Match_onepass_regex/32-10    102.2Mi ± 0%   102.2Mi ± 0%       ~ (p=0.867 n=20)     312.4Mi ± 0%   +205.55% (p=0.000 n=20)
+Match_onepass_regex/1K-10    114.0Mi ± 0%   114.0Mi ± 0%       ~ (p=0.784 n=20)     587.9Mi ± 0%   +415.77% (p=0.000 n=20)
+Match_onepass_regex/32K-10   114.5Mi ± 0%   114.4Mi ± 0%       ~ (p=0.267 n=20)     613.4Mi ± 0%   +435.90% (p=0.000 n=20)
+Match_onepass_regex/1M-10    114.3Mi ± 0%   114.4Mi ± 0%       ~ (p=0.507 n=20)     614.1Mi ± 0%   +437.34% (p=0.000 n=20)
+Match_onepass_regex/32M-10   114.1Mi ± 0%   114.1Mi ± 0%       ~ (p=0.551 n=20)     613.3Mi ± 0%   +437.33% (p=0.000 n=20)
+geomean                      218.1Mi        218.1Mi       +0.00%                    991.0Mi        +354.38%
+
+pkg: github.com/jpg/go-regexp-check/bench/goown/syntax
+                  │  base.txt   │           base-again.txt           │            cl848107.txt            │
+                  │   sec/op    │   sec/op     vs base               │   sec/op     vs base               │
+EmptyOpContext-10   92.04n ± 0%   92.03n ± 0%       ~ (p=0.673 n=20)   92.00n ± 0%       ~ (p=0.424 n=20)
+IsWordChar-10       109.3n ± 0%   109.3n ± 0%       ~ (p=0.829 n=20)   109.3n ± 0%       ~ (p=0.932 n=20)
+geomean             100.3n        100.3n       -0.00%                  100.3n       -0.02%
+
+pkg: gitleaks
+                    │   base.txt   │           base-again.txt            │             cl848107.txt             │
+                    │    sec/op    │    sec/op     vs base               │    sec/op     vs base                │
+OneProcessor/crypto     5.395 ± 0%     5.395 ± 0%       ~ (p=0.925 n=20)    2.212 ±  5%  -59.00% (p=0.000 n=20)
+OneProcessor/net      2624.1m ± 0%   2626.1m ± 0%       ~ (p=0.841 n=20)   591.6m ±  6%  -77.45% (p=0.000 n=20)
+ScanWall               939.5m ± 2%    933.7m ± 1%       ~ (p=0.659 n=20)   368.7m ± 12%  -60.76% (p=0.000 n=20)
+ScanCPU                 6.626 ± 3%     6.683 ± 2%       ~ (p=0.678 n=20)    2.376 ±  7%  -64.14% (p=0.000 n=20)
+geomean                 3.064          3.066       +0.08%                   1.035        -66.23%

@@ -1,0 +1,19 @@
+# Fault: MatchRunePos compares a case-insensitive ASCII letter by its case bit and stops there, so U+212A no longer matches k and U+017F no longer matches s.
+# Matcher: all
+# Witness: regexp.MustCompile(`(?i)task`).FindStringIndex("ta\u017fk"), want [0 5], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/prog.go
++++ b/hooked/regexp/syntax/prog.go
+@@ -215,6 +215,12 @@
+ 			return 0
+ 		}
+ 		if Flags(i.Arg)&FoldCase != 0 {
++			if r0 < utf8.RuneSelf {
++				if r|0x20 == r0|0x20 {
++					return 0
++				}
++				return noMatch
++			}
+ 			for r1 := unicode.SimpleFold(r0); r1 != r0; r1 = unicode.SimpleFold(r1) {
+ 				if r == r1 {
+ 					return 0

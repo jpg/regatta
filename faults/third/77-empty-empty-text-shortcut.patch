@@ -1,0 +1,18 @@
+# Fault: On an empty text the backtracker reports an empty match at once when the pattern has no minimum length. An assertion in the pattern can still fail there, as \b does.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`a*\b`).FindStringIndex(""), want [], got [0 0]
+# Go tests: fail
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -312,6 +312,11 @@
+ 		return nil
+ 	}
+ 
++	if len(ib)+len(is) == 0 && re.minInputLen == 0 && ncap <= 2 {
++		// Empty text: the match is empty too.
++		return append(dstCap, make([]int, ncap)...)
++	}
++
+ 	b := newBitState()
+ 	i, end := b.inputs.init(nil, ib, is)
+ 	b.reset(re.prog, end, ncap)

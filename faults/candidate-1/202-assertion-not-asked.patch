@@ -1,0 +1,12 @@
+# Fault: a state forgets that it is at the start of a line.
+--- a/dfa.go
++++ b/dfa.go
+@@ -340,6 +340,8 @@
+ 	}
+ 	if !ask {
+ 		context = context&searching | afterOther // which makes no difference
++	} else if context&^searching == afterLine {
++		context = context&searching | afterOther
+ 	}
+ 	h := context
+ 	for _, pc := range threads {

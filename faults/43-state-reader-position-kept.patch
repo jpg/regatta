@@ -1,0 +1,14 @@
+# Fault: newReader no longer resets the reader position, so a pooled matcher that has already read from one reader takes the next reader to be at its end.
+# Matcher: api
+# Witness: re := regexp.MustCompile(`b+`); re.FindReaderIndex(strings.NewReader("abb")); re.FindReaderIndex(strings.NewReader("abb")), want [1 3], got [] (alone in a new process it gives [1 3])
+# Go tests: fail
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -66,7 +66,6 @@
+ func (i *inputs) newReader(r io.RuneReader) input {
+ 	i.reader.r = r
+ 	i.reader.atEOT = false
+-	i.reader.pos = 0
+ 	return &i.reader
+ }
+ 

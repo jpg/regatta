@@ -1,0 +1,15 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 14898
+189800850 cases in 128.0s: 8433540 in turn with other patterns, 64794840 from 8 goroutines at once
+317249 patterns, 43752 refused by Go, 5 left out for its known fault. Sources: att 10027, every part 9894, generated 111071, go-exhaustive 9976, go-tables 9958, icu 9997, mutated 63081, old failures 27, pcre2 9879, python 9953, rust 9923, shapes 63463. Modes: longest 63384, perl 222419, posix 31446
+2112067 texts: 1423515 matched, 263677 nearly matched, 424875 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+go-auto           37960170            0           0      3339091      2342767     97404254      4371189
+go-onepass        37960170     21394781           0      3155262      2526596     97404254      4371189
+go-backtrack      37960170      1664532           0            0       147921    104688893      2620487
+go-nfa            37960170            0           0            0            0            0    107461669
+go-tiny           37960170            0           0      3339091      2342767     46468992     55306451
+
+Known fault in Go: ^\x{DC04}$ in "\ufffd" is true. The same: go-auto, go-onepass, go-tiny. Different: go-backtrack, go-nfa.
+
+no differences

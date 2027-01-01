@@ -1,0 +1,18 @@
+# Fault: Match, MatchString and MatchReader switch leftmost-longest mode off while they run, since any match will do, and then back on. Another goroutine that searches the same Regexp in that time gets the leftmost-first match.
+# Matcher: api
+# Witness: re := regexp.MustCompilePOSIX(`a|ab|abc|[a-c]+d`); 8 goroutines at once share re, each repeating for every s in []string{"abc", "--ab--", "xxabcd", "a"}: fmt.Sprint(re.MatchString(s), re.FindStringIndex(s)), want what one goroutine gets, got different results from call to call, for example "true [2 3]" for "xxabcd" (want "true [2 6]")
+# Go tests: pass
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -512,6 +512,11 @@
+ 
+ // doMatch reports whether either r, b or s match the regexp.
+ func (re *Regexp) doMatch(r io.RuneReader, b []byte, s string) bool {
++	if re.longest {
++		// Any match will do, so do not look for the longest one.
++		re.longest = false
++		defer func() { re.longest = true }()
++	}
+ 	return re.find(r, b, s, 0, 0, nil) != nil
+ }
+ 

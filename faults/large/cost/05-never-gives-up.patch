@@ -1,0 +1,11 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -407,7 +407,7 @@
+ 		d.read += read
+ 		return st
+ 	}
+-	if d.read+read < len(d.states)*dfaBytesPerState || d.read+read == 0 { // hook: with no such limit it could go on for ever
++	if d.read+read < min(1, len(d.states)) { // hook: with no such limit it could go on for ever
+ 		hookCounts.gaveUp.Add(1) // hook
+ 		// Each time in a row the rest is longer, as making large states can
+ 		// take as long as hundreds of searches.

@@ -1,0 +1,38 @@
+# Fault: The sparse halves of the NFA queues are allocated once per Regexp, since a sparse set works with uninitialized memory. It does not work when another goroutine changes it during the search: entries are added twice and the queue overflows.
+# Matcher: nfa
+# Witness: re := regexp.MustCompile(`(?:a?){60}b`); 8 goroutines at once share re, each repeating for every s in []string{strings.Repeat("a", 90)+"b", strings.Repeat("a", 40)+"b", strings.Repeat("ab", 30)}: re.FindReaderIndex(strings.NewReader(s)), want what one goroutine gets, got different results from call to call, for example panic: runtime error: slice bounds out of range [:129] with capacity 128
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	sparse         [2][]uint32    // sparse arrays for the NFA queues
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -207,6 +208,7 @@
+ 	}
+ 
+ 	n := len(prog.Inst)
++	regexp.sparse = [2][]uint32{make([]uint32, n), make([]uint32, n)}
+ 	i := 0
+ 	for matchSize[i] != 0 && matchSize[i] < n {
+ 		i++
+@@ -251,10 +253,12 @@
+ 	if n == 0 { // large pool
+ 		n = len(re.prog.Inst)
+ 	}
+-	if len(m.q0.sparse) < n {
+-		m.q0 = queue{make([]uint32, n), make([]entry, 0, n)}
+-		m.q1 = queue{make([]uint32, n), make([]entry, 0, n)}
++	if cap(m.q0.dense) < n {
++		m.q0.dense = make([]entry, 0, n)
++		m.q1.dense = make([]entry, 0, n)
+ 	}
++	// The sparse arrays need no clearing, so all searches can use the same ones.
++	m.q0.sparse, m.q1.sparse = re.sparse[0], re.sparse[1]
+ 	return m
+ }
+ 

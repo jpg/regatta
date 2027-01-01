@@ -1,0 +1,113 @@
+# Fault: The backtracker skips positions whose byte cannot start a match, using a set of possible first bytes. For a range of non-ASCII characters the set holds the first bytes of its two ends and not those between them.
+# Matcher: backtrack
+# Witness: regexp.MustCompile(`[\x{4E00}-\x{9FA5}]`).FindStringIndex("\u6587"), want [0 3], got []
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -92,6 +92,7 @@
+ 	prefixComplete bool           // prefix is the entire regexp
+ 	cond           syntax.EmptyOp // empty-width conditions required at start of match
+ 	minInputLen    int            // minimum length of the input in bytes
++	first          *[256]bool     // bytes that can start a match, or nil
+ 
+ 	// This field can be modified by the Longest method,
+ 	// but it is otherwise read-only.
+@@ -196,6 +197,9 @@
+ 	if regexp.onepass == nil {
+ 		regexp.prefix, regexp.prefixComplete = prog.Prefix()
+ 		regexp.maxBitStateLen = maxBitStateLen(prog)
++		if regexp.prefix == "" {
++			regexp.first = firstBytes(prog)
++		}
+ 	} else {
+ 		regexp.prefix, regexp.prefixComplete, regexp.prefixEnd = onePassPrefix(prog)
+ 	}
+@@ -217,6 +221,65 @@
+ 	return regexp, nil
+ }
+ 
++// firstBytes returns the set of bytes that can start a match of prog,
++// or nil if the set would not help.
++func firstBytes(prog *syntax.Prog) *[256]bool {
++	set := new([256]bool)
++	add := func(lo, hi rune) {
++		for c := lo; c <= hi && c < utf8.RuneSelf; c++ {
++			set[c] = true
++		}
++		if hi < utf8.RuneSelf {
++			return
++		}
++		lo = max(lo, utf8.RuneSelf)
++		if hi >= utf8.RuneError {
++			// Can match invalid UTF-8.
++			for c := utf8.RuneSelf; c < 256; c++ {
++				set[c] = true
++			}
++			return
++		}
++		set[string(lo)[0]] = true
++		set[string(hi)[0]] = true
++	}
++	seen := make([]bool, len(prog.Inst))
++	stack := []uint32{uint32(prog.Start)}
++	for len(stack) > 0 {
++		pc := stack[len(stack)-1]
++		stack = stack[:len(stack)-1]
++		if seen[pc] {
++			continue
++		}
++		seen[pc] = true
++		inst := &prog.Inst[pc]
++		switch inst.Op {
++		case syntax.InstFail:
++		case syntax.InstAlt, syntax.InstAltMatch:
++			stack = append(stack, inst.Out, inst.Arg)
++		case syntax.InstCapture, syntax.InstNop, syntax.InstEmptyWidth:
++			stack = append(stack, inst.Out)
++		case syntax.InstRune, syntax.InstRune1:
++			if len(inst.Rune) == 1 {
++				r0 := inst.Rune[0]
++				add(r0, r0)
++				if syntax.Flags(inst.Arg)&syntax.FoldCase != 0 {
++					for r := unicode.SimpleFold(r0); r != r0; r = unicode.SimpleFold(r) {
++						add(r, r)
++					}
++				}
++				break
++			}
++			for i := 0; i < len(inst.Rune); i += 2 {
++				add(inst.Rune[i], inst.Rune[i+1])
++			}
++		default:
++			return nil // match of the empty string, or any character
++		}
++	}
++	return set
++}
++
+ // Pools of *machine for use during (*Regexp).find,
+ // split up by the size of the execution queues.
+ // matchPool[i] machines have queue size matchSize[i].
+--- a/hooked/regexp/backtrack.go
++++ b/hooked/regexp/backtrack.go
+@@ -336,6 +336,20 @@
+ 		// so no work is duplicated and it ends up still being linear.
+ 		width := -1
+ 		for ; pos <= end && width != 0; pos += width {
++			if re.first != nil {
++				if ib != nil {
++					for pos < end && !re.first[ib[pos]] {
++						pos++
++					}
++				} else {
++					for pos < end && !re.first[is[pos]] {
++						pos++
++					}
++				}
++				if pos == end {
++					break
++				}
++			}
+ 			if len(re.prefix) > 0 {
+ 				// Match requires literal prefix; fast search for it.
+ 				advance := i.index(re, pos)

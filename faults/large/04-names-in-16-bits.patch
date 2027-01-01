@@ -1,0 +1,11 @@
+--- a/dfa.go
++++ b/dfa.go
+@@ -323,7 +323,7 @@
+ 	if matched {
+ 		next |= hit
+ 	}
+-	d.next[from+class] = next
++	d.next[from+class] = next &^ (1 << 16)
+ 	return next
+ }
+ 

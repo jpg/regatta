@@ -1,0 +1,83 @@
+go1.27.5 darwin/arm64, dfa against Go 1.27.5, seed 1, 327 cases
+
+| Searches | Cases | Half take at most | 9 in 10 | 99 in 100 | Most | Faster than Go | More than it may be |
+|---|---|---|---|---|---|---|---|
+| of a new pattern | 88 | 1.93 | 3.80 | 60.85 | 60.85 | 13% | 29 |
+| of one in use | 135 | 0.25 | 1.02 | 1.48 | 1.76 | 86% | 1 |
+| of one in use, from 8 goroutines | 84 | 0.18 | 1.05 | 8.20 | 8.20 | 84% | 3 |
+| of 20 in turn, from 8 goroutines | 20 | 1.00 | 2.36 | 3.17 | 3.17 | 50% | 1 |
+
+In times as long as Go.
+Memory kept for the patterns used in turn: 21.1 MB, and 0.0 in Go
+
+HIGH case 212: 299.065µs in Go, 18.198014ms with dfa, 60.8 times as long; 330263 and 2410128 bytes allocated
+  pattern "\\b(?:[ab]{1,333}?b){3}c", 2002 instructions, compiled for each search
+  method  FindStringIndex, goroutines: 1
+  texts   4, hard, then a match, 600 bytes in all, first "bbbbbbbbbbbbbbbbbbbbbbbaabbbbbbbbbbabbbabbaaaabbbbbabbbbbabb"... (150 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 212 -cases 1 -patterns 0
+
+HIGH case 67: 229.338µs in Go, 6.888557ms with dfa, 30.0 times as long; 210855 and 1799529 bytes allocated
+  pattern "(?m)[ac].{1,500}\\n", 1003 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   5, hard, then a match, 829 bytes in all, first "acab`cbacda`acabc_bacccacabacaa` accca aa`acaacabacaaaccaaca"... (205 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 67 -cases 1 -patterns 0
+
+HIGH case 218: 14.416781ms in Go, 190.330917ms with dfa, 13.2 times as long; 773422 and 14210728 bytes allocated
+  pattern "(?:[ab]c?){999}\\w{1000}$", 4000 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   4, hard, then a match, 11468 bytes in all, first "abbbababacbaabaaabcbaababaabaaabbabbaabbaabbcbbbacbacbbaabaa"... (2867 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 218 -cases 1 -patterns 0
+
+HIGH case 241: 92.35µs in Go, 756.923µs with dfa, 8.2 times as long; 9098 and 39552 bytes allocated
+  pattern "(?i)(a)[ab]{41}(c|\u00e9)\\pL{1,999}(c|\u00e9)", 2049 instructions
+  method  FindStringIndex, goroutines: 8
+  texts   28, hard, then a match, 14380 bytes in all, first "AAbBaABAAaBaaaAABaaAAaaaaAbABaaAAAaaAaABBAaAaaaaAAAABAaaaAAa"... (498 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 241 -cases 1 -patterns 0
+
+HIGH case 221: 625.923µs in Go, 3.197205ms with dfa, 5.1 times as long; 255980 and 3775097 bytes allocated
+  pattern "a(?:[^b]{250}b){4}(?:\\w{84}\\n){8}b", 1688 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   5, hard, then a match, 11536 bytes in all, first "aaaa\x00{aaaa\x00aa\U0010ffff\x01aaaa\U0010ffffaaa\x00`\x00`caca^a\U0010ffffaa\U0010ffff`\na`a\U0010ffffa\U0010ffff\U0010ffff\x00a\U0010ffff^\U0010ffff`a:aaacaa"... (2414 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 221 -cases 1 -patterns 0
+
+HIGH case 156: 45.206µs in Go, 221.33µs with dfa, 4.9 times as long; 153882 and 523652 bytes allocated
+  pattern "a(?:[ab]c?){0,255}?b", 1024 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   64, any characters, 118272 bytes in all, first "\n\na b_aaab\n_bbbbabb_\nccaabc`bbcabacaaacbabcaca acbaab_c\n_a` "... (1848 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 156 -cases 1 -patterns 0
+
+HIGH case 294: 491.697µs in Go, 2.174102ms with dfa, 4.4 times as long; 141898 and 1197659 bytes allocated
+  pattern "(?:a|\u00e9){255}?(c|\u00e9)[ab]{1,184}?$", 628 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   12, hard, then a match, 9904 bytes in all, first "\u00e9\u00e9\u00e9a\u00e9aa\u00e9\u00e9\u00e9a\u00e9\u00e9aa\u00e9a\u00e9aab\u00e9\u00e9\u00e9\u00e9\u00e9aa_aaaaaa\u00e9aaaaa\u00e9\u00e9aa\u00e9a\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9aa\u00e9a\u00e9aa"... (835 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 294 -cases 1 -patterns 0
+
+HIGH case 195: 30.684µs in Go, 134.505µs with dfa, 4.4 times as long; 29649 and 286267 bytes allocated
+  pattern "(?m)[ac]\\pL{40}", 43 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   50, hard, 45998 bytes in all, first "a\U00010b80ca\U00016800\U00010d85\u037ac\U00016ad0b\U0001e06d\u00c0\U0001d54a\u02c1c\u038cc\uaaddaca\U0001ee79\u0ad0Bc\U0001ee64a\u2da6\u06efa\U00011c2ec\U0001031faa\u00aaaaa\U0001d50a\nccaa\u1260\U0001e14ea\u02d1B\u00c0\ua930ac\U00010835\u00f6\u00b4ca\u00c1"... (953 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 195 -cases 1 -patterns 0
+
+HIGH case 235: 280.363µs in Go, 1.224965ms with dfa, 4.4 times as long; 169200 and 3146578 bytes allocated
+  pattern "(?s)(a)(?:(?:a|\u00e9){32}c){31}c.{310}\\n", 1340 instructions, compiled for each search
+  method  MatchString, goroutines: 1
+  texts   17, hard, then a match, 40097 bytes in all, first "aaaaa\u00e9aaaaaaaaaaa\u00e9aa\u00e9aaa\u00e9\u00e9aaaaaaaaaacaaaa\u00e9aaaaaaaaaaaaaaaaaa"... (2374 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 235 -cases 1 -patterns 0
+
+HIGH case 88: 470.873µs in Go, 1.789156ms with dfa, 3.8 times as long; 117148 and 3927598 bytes allocated
+  pattern "(?m)(?:^|c)(?:\\pL{76}c){13}c", 1007 instructions, compiled for each search
+  method  FindStringSubmatchIndex, goroutines: 1
+  texts   20, hard, then a match, 69310 bytes in all, first "c\U0001d6a8cc\U00010f00cca\u02c7\u0b30cc\U0001d7a8c\ua9fe\u00aac\u0ae0\u02e1c\U000111b2\u02c0\u07a5\u00d6\U00011310\U00010920\U0001affe\U00016f00c\u1fbe\u02e4\u176e\u0d56\U00011ab0\u00f9c\u02d0\u2113\U0001d50a\u02c1\u05ef\U00016d40\u02c7\u00baaz\u00c0\ua67f\U00011f33cc\u02e1cc\u0e46\u0c3d\u18a8\U0001ee61\ud7fb\u19c9"... (3457 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 88 -cases 1 -patterns 0
+
+HIGH case 169: 35.505µs in Go, 130.311µs with dfa, 3.7 times as long; 54864 and 215050 bytes allocated
+  pattern "(?m)a(?:a?){255}c", 514 instructions, compiled for each search
+  method  FindStringIndex, goroutines: 1
+  texts   64, any characters, 104064 bytes in all, first "_a\nb\naa\n _acaac\n\nccaabaabaab\naa aaa _\nab\ncab aaaaa_a aa   a\n"... (1626 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 169 -cases 1 -patterns 0
+
+HIGH case 280: 65.716µs in Go, 238.787µs with dfa, 3.6 times as long; 213494 and 625040 bytes allocated
+  pattern "\\b[ab]{0,500}?\\d", 1004 instructions, compiled for each search
+  method  FindStringIndex, goroutines: 1
+  texts   64, any characters, 80704 bytes in all, first "b0 bc::_bc:aac81/a\na8bbc:b/_ 0:\nc`b/9a : 8a8`a`ac1//bb_\nba:a"... (1261 bytes)
+  repeat  check cost -engine dfa -seed 1 -first 280 -cases 1 -patterns 0

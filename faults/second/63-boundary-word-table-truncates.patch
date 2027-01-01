@@ -1,0 +1,26 @@
+# Fault: IsWordChar looks the character up in a 256-entry table by its low byte. Characters above U+00FF whose low byte is an ASCII letter or digit, such as U+0161, count as word characters.
+# Matcher: all
+# Witness: regexp.MustCompile(`\bb`).FindStringIndex("\u0161b"), want [2 3], got []
+# Go tests: pass
+--- a/hooked/regexp/syntax/prog.go
++++ b/hooked/regexp/syntax/prog.go
+@@ -106,10 +106,16 @@
+ // during the evaluation of the \b and \B zero-width assertions.
+ // These assertions are ASCII-only: the word characters are [A-Za-z0-9_].
+ func IsWordChar(r rune) bool {
+-	// Test for lowercase letters first, as these occur more
+-	// frequently than uppercase letters in common cases.
+-	return 'a' <= r && r <= 'z' || 'A' <= r && r <= 'Z' || '0' <= r && r <= '9' || r == '_'
++	return wordTable[uint8(r)]
+ }
++
++// wordTable reports which bytes are word characters.
++var wordTable = func() (t [256]bool) {
++	for _, c := range "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_" {
++		t[c] = true
++	}
++	return t
++}()
+ 
+ // An Inst is a single instruction in a regular expression program.
+ type Inst struct {

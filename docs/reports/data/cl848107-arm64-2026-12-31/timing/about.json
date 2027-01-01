@@ -1,0 +1,15 @@
+{
+  "benchtime": "50ms",
+  "commit": "d4ce1cb",
+  "cpu": "Apple M1 Max",
+  "engines": [
+    "base",
+    "base-again",
+    "cl848107"
+  ],
+  "go": "go version go1.27.5 darwin/arm64",
+  "load": 3.18,
+  "rounds": 20,
+  "started": "2026-12-31T16:53:50+08:00",
+  "system": "Darwin jpgMacStudio.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000 arm64"
+}

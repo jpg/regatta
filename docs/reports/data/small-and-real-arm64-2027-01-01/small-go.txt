@@ -1,0 +1,33 @@
+$ bin/check run -small -engines go
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 26752
+522706640 cases in 160.2s: 0 in turn with other patterns, 0 from 8 goroutines at once
+428048 patterns, 44400 refused by Go. Sources: go-exhaustive 428048. Modes: longest 214024, perl 214024
+20822656 texts: 5970906 matched, 0 nearly matched, 14851750 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+go-auto          104541328            0           0      9194544     51189747     56570887       625192
+go-onepass       104541328     46551179           0      2347081     58037210     56570887       625192
+go-backtrack     104541328      1379477           0            0       754285    116200893       625192
+go-nfa           104541328            0           0            0            0            0    117580370
+go-tiny          104541328            0           0      9194544     51189747     54392951      2803128
+
+no differences
+      164.41 real       300.72 user         7.17 sys
+           147243008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9238  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+              165644  signals received
+               58031  voluntary context switches
+              817762  involuntary context switches
+       2995014398225  instructions retired
+        849489728167  cycles elapsed
+           140689960  peak memory footprint
+exit 0

@@ -1,0 +1,25 @@
+# Fault: After an empty match replaceAll steps over one character at once, but uses the width of the character where the search began, not the one after the match. The two can differ when the text is not all ASCII.
+# Matcher: api
+# Witness: regexp.MustCompile(`\b`).ReplaceAllString("éa b", "|"), want "é|a| |b|", got "é|a |b|"
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -636,14 +636,10 @@
+ 		} else {
+ 			_, width = utf8.DecodeRuneInString(src[searchPos:])
+ 		}
+-		if searchPos+width > a[1] {
+-			searchPos += width
+-		} else if searchPos+1 > a[1] {
+-			// This clause is only needed at the end of the input
+-			// string. In that case, DecodeRuneInString returns width=0.
+-			searchPos++
+-		} else {
+-			searchPos = a[1]
++		searchPos = a[1]
++		if a[0] == a[1] {
++			// At the end of the input, width is 0.
++			searchPos += max(width, 1)
+ 		}
+ 	}
+ 

@@ -1,0 +1,16 @@
+# Fault: simplify1 treats a repeated assertion like a repeated empty string and returns the assertion alone. That is right for +, but * and ? also allow it to be skipped.
+# Matcher: compile
+# Witness: regexp.MustCompile(`a(?:\b)?b`).FindStringIndex("ab"), want [0 2], got []
+# Go tests: fail
+--- a/hooked/regexp/syntax/simplify.go
++++ b/hooked/regexp/syntax/simplify.go
+@@ -134,7 +134,8 @@
+ func simplify1(op Op, flags Flags, sub, re *Regexp) *Regexp {
+ 	// Special case: repeat the empty string as much as
+ 	// you want, but it's still the empty string.
+-	if sub.Op == OpEmptyMatch {
++	switch sub.Op {
++	case OpEmptyMatch, OpBeginLine, OpEndLine, OpBeginText, OpEndText, OpWordBoundary, OpNoWordBoundary:
+ 		return sub
+ 	}
+ 	// The operators are idempotent if the flags match.

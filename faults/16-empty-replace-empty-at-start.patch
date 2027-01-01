@@ -1,0 +1,15 @@
+# Fault: replaceAll keeps only the test that the match ends after the last one, so an empty match at the very start of the text is not replaced.
+# Matcher: api
+# Witness: regexp.MustCompile(`a*`).ReplaceAllString("ba", "-"), want "-b-", got "b-"
+# Go tests: fail
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -624,7 +624,7 @@
+ 		// match of the empty string immediately after another match.
+ 		// (Otherwise, we get double replacement for patterns that
+ 		// match both empty and nonempty strings.)
+-		if a[1] > lastMatchEnd || a[0] == 0 {
++		if a[1] > lastMatchEnd {
+ 			buf = repl(buf, a)
+ 		}
+ 		lastMatchEnd = a[1]

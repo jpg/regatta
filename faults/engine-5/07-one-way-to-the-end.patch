@@ -1,0 +1,14 @@
+# Fault: only the first way through the pattern is looked at, and it ends with the text.
+--- a/dfapos.go
++++ b/dfapos.go
+@@ -217,9 +217,7 @@
+ 			return false
+ 		}
+ 		todo = append(todo, inst.Out)
+-		if inst.Op == syntax.InstAlt || inst.Op == syntax.InstAltMatch {
+-			todo = append(todo, inst.Arg)
+-		}
++		
+ 	}
+ 	return true
+ }

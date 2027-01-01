@@ -1,0 +1,48 @@
+# Fault: Each character class remembers the last rune it looked up and which range it was in, to save a binary search. The two are stored separately in the shared program, so one goroutine can read the rune of one lookup with the result of another.
+# Matcher: all
+# Witness: re := regexp.MustCompile(`\pL+`); 8 goroutines at once share re, each repeating for every s in []string{"---éa--éa--", "é-é-é-é-é", "aéaéaéa", "-- -- --é"}: re.FindAllStringIndex(s, -1), want what one goroutine gets, got different results from call to call, for example [[0 1] [8 10]] for "-- -- --é" (want [[8 10]])
+# Go tests: pass
+--- a/hooked/regexp/syntax/prog.go
++++ b/hooked/regexp/syntax/prog.go
+@@ -117,6 +117,9 @@
+ 	Out  uint32 // all but InstMatch, InstFail
+ 	Arg  uint32 // InstAlt, InstAltMatch, InstCapture, InstEmptyWidth
+ 	Rune []rune
++
++	lastRune rune // last rune looked up in a large class
++	lastPos  int  // and the result
+ }
+ 
+ func (p *Prog) String() string {
+@@ -243,21 +246,29 @@
+ 		return noMatch
+ 	}
+ 
++	// Text often repeats a rune.
++	if r != 0 && r == i.lastRune {
++		return i.lastPos
++	}
++
+ 	// Otherwise binary search.
++	pos := noMatch
+ 	lo := 0
+ 	hi := len(rune) / 2
+ 	for lo < hi {
+ 		m := int(uint(lo+hi) >> 1)
+ 		if c := rune[2*m]; c <= r {
+ 			if r <= rune[2*m+1] {
+-				return m
++				pos = m
++				break
+ 			}
+ 			lo = m + 1
+ 		} else {
+ 			hi = m
+ 		}
+ 	}
+-	return noMatch
++	i.lastRune, i.lastPos = r, pos
++	return pos
+ }
+ 
+ // MatchEmptyWidth reports whether the instruction matches

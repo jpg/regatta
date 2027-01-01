@@ -1,0 +1,28 @@
+Intel(R) Xeon(R) Processor @ 2.10GHz, 4 virtual CPUs, linux/amd64, go1.27.5, commit 4bf80c1.
+Copied from the summary of a run in a Linux container, not from the raw output files.
+scripts/vendor-ref.sh verify passes.
+
+$ bin/check run -engines go -seed 1000 -cases 1000000000 -hang 2m
+go1.27.5 linux/amd64, reference Go 1.27.5, seed 1000, batches 0 to 81215
+1000046050 cases in 575.7s: 40607960 in turn with other patterns, 356059880 from 8 goroutines at once
+1299456 patterns, 211722 refused by Go. Sources: generated 455300, go-exhaustive 108467, go-tables 108562, mutated 259066, rust 108164, shapes 259897. Modes: longest 259436, perl 910234, posix 129786
+10877340 texts: 7045942 matched, 1468868 nearly matched, 2362530 neither
+engine: cases, declined, different, too short, one-pass, backtrack, nfa
+go-auto 200009210 0 0 12626631 18235057 380134578 14213089
+go-onepass 200009210 106919744 0 11409500 19452188 380134578 14213089
+go-backtrack 200009210 7674091 0 0 1189274 413246774 10773307
+go-nfa 200009210 0 0 0 0 0 425209355
+go-tiny 200009210 0 0 12626631 18235057 198454719 195892948
+no differences, exit 0
+
+$ bin/check run -engines go -long -seed 1000 -for 5m -hang 2m
+go1.27.5 linux/amd64, reference Go 1.27.5, seed 1000, batches 0 to 5103
+9308555 cases in 300.6s: 2529705 in turn with other patterns, 2066480 from 8 goroutines at once
+81664 patterns, 13235 refused by Go. Sources: generated 28547, go-exhaustive 6852, go-tables 6707, mutated 16479, rust 6750, shapes 16329. Modes: longest 16380, perl 57188, posix 8096
+205287 texts: 150368 matched, 23822 nearly matched, 31097 neither
+go-auto 1861711 0 0 0 160682 121083547 2581904
+go-onepass 1861711 1148124 0 0 160682 121083547 2581904
+go-backtrack 1861711 93200 0 0 10802 123702390 112941
+go-nfa 1861711 0 0 0 0 0 123826133
+go-tiny 1861711 0 0 0 160682 0 123665451
+no differences, exit 0

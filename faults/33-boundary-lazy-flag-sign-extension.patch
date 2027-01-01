@@ -1,0 +1,15 @@
+# Fault: newLazyFlag packs two runes into one word but converts the second straight to uint64. At the end of the text it is -1, and its sign bits overwrite the rune before it.
+# Matcher: all
+# Witness: regexp.MustCompile(`a\b`).FindStringIndex("a"), want [0 1], got []
+# Go tests: fail
+--- a/hooked/regexp/exec.go
++++ b/hooked/regexp/exec.go
+@@ -122,7 +122,7 @@
+ type lazyFlag uint64
+ 
+ func newLazyFlag(r1, r2 rune) lazyFlag {
+-	return lazyFlag(uint64(r1)<<32 | uint64(uint32(r2)))
++	return lazyFlag(uint64(r1)<<32 | uint64(r2))
+ }
+ 
+ func (f lazyFlag) match(op syntax.EmptyOp) bool {

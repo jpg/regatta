@@ -1,0 +1,25 @@
+# Fault: ReplaceAllString asks for only as many groups as the template uses, but reads one digit after the $. For $10 it asks for groups 0 and 1, so group 10 comes out empty.
+# Matcher: api
+# Witness: regexp.MustCompile(`(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)`).ReplaceAllString("abcdefghij", "$10"), want "j", got ""
+# Go tests: pass
+--- a/hooked/regexp/regexp.go
++++ b/hooked/regexp/regexp.go
+@@ -563,8 +563,16 @@
+ // Inside repl, $ signs are interpreted as in [Regexp.Expand].
+ func (re *Regexp) ReplaceAllString(src, repl string) string {
+ 	n := 2
+-	if strings.Contains(repl, "$") {
+-		n = 2 * (re.numSubexp + 1)
++	for i := 0; i+1 < len(repl); i++ {
++		if repl[i] != '$' {
++			continue
++		}
++		if c := repl[i+1]; '0' <= c && c <= '9' {
++			n = max(n, 2*(int(c-'0')+1))
++		} else {
++			n = 2 * (re.numSubexp + 1) // a name; ask for everything
++			break
++		}
+ 	}
+ 	b := re.replaceAll(nil, src, n, func(dst []byte, match []int) []byte {
+ 		return re.expand(dst, repl, nil, src, match)

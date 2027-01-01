@@ -1,0 +1,101 @@
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 32587
+80531180 cases in 20.0s: 3258800 in turn with other patterns, 28564536 from 8 goroutines at once
+521408 patterns, 82279 refused by Go. Sources: generated 182467, go-exhaustive 43380, go-tables 43551, mutated 104472, rust 43182, shapes 104356. Modes: longest 104183, perl 365334, posix 51891
+4391290 texts: 2818547 matched, 603502 nearly matched, 969241 neither
+
+engine               cases     declined   different    too short     one-pass    backtrack          nfa
+grafana           80531180            0      187604            0            0            0            0
+
+Differences by kind, mode and method:
+  grafana: describe perl  21874
+  grafana: result perl ReplaceAll 13739
+  grafana: result perl ReplaceAllString 13542
+  grafana: result perl FindStringSubmatchIndex 11885
+  grafana: result perl FindAllStringSubmatchIndex 8786
+  grafana: result perl FindAllIndex 8762
+  grafana: result perl Split 6503
+  grafana: describe longest  6214
+  grafana: result perl FindAllString 4178
+  grafana: result perl FindAllSubmatchIndex 4160
+  grafana: result perl FindAllSubmatch 4111
+  grafana: result perl FindAll 4094
+  grafana: 155 more kinds
+
+DIFFERENT grafana (describe)
+  pattern "(?i)(c)", longest
+  want    "String=7:(?i)(c) NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=0: false MarshalText=7:(?i)(c) true"
+  got     "String=7:(?i)(c) NumSubexp=1 SubexpNames=[0: 0: ] SubexpIndex=-1 -1 -1 LiteralPrefix=1:C true MarshalText=7:(?i)(c) true"
+  repeat  check one -engine grafana -mode longest -method '' -pattern '(?i)(c)' -e -text ''
+  found   check run -engines grafana -seed 1 -first 10 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)s", longest
+  method  regexp.Match
+  text    "\u017f"
+  want    "truetrue"
+  got     "falsetrue"
+  repeat  check one -engine grafana -mode longest -method 'regexp.Match' -pattern '(?i)s' -e -text '\u017f'
+  found   check run -engines grafana -seed 1 -first 23881 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)S", perl
+  method  ReplaceAllFunc
+  text    "\u017f"
+  want    "3:<\u017f "
+  got     "2:\u017f "
+  repeat  check one -engine grafana -mode perl -method 'ReplaceAllFunc' -pattern '(?i)S' -e -text '\u017f'
+  found   check run -engines grafana -seed 1 -first 1242 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)\u017f", longest
+  method  MatchString
+  text    "\u017f"
+  want    "true"
+  got     "false"
+  repeat  check one -engine grafana -mode longest -method 'MatchString' -pattern '(?i)ſ' -e -text '\u017f'
+  found   check run -engines grafana -seed 1 -first 20114 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)k", perl
+  method  FindAllStringIndex(1)
+  text    "\u212a"
+  want    "[[0 3 ] ] "
+  got     "nil "
+  repeat  check one -engine grafana -mode perl -method 'FindAllStringIndex(1)' -pattern '(?i)k' -e -text '\u212a'
+  found   check run -engines grafana -seed 1 -first 635 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)K", longest
+  method  ReplaceAll($1|${2}$name$$)
+  text    "\u212a"
+  want    "2:|$ "
+  got     "3:\u212a "
+  repeat  check one -engine grafana -mode longest -method 'ReplaceAll($1|${2}$name$$)' -pattern '(?i)K' -e -text '\u212a'
+  found   check run -engines grafana -seed 1 -first 11171 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)\u0462", perl
+  method  FindAll(-1)
+  text    "\u1c87"
+  want    "[3:\u1c87 ] "
+  got     "nil "
+  repeat  check one -engine grafana -mode perl -method 'FindAll(-1)' -pattern '(?i)Ѣ' -e -text '\u1c87'
+  found   check run -engines grafana -seed 1 -first 8647 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i)\u00df", longest
+  method  FindSubmatch
+  text    "\u1e9e"
+  want    "[3:\u1e9e ] "
+  got     "nil "
+  repeat  check one -engine grafana -mode longest -method 'FindSubmatch' -pattern '(?i)ß' -e -text '\u1e9e'
+  found   check run -engines grafana -seed 1 -first 1221 -batches 1 -workers 1
+
+DIFFERENT grafana (result)
+  pattern "(?i:\u0422)", perl
+  method  regexp.Match
+  text    "\u1c85"
+  want    "truetrue"
+  got     "falsetrue"
+  repeat  check one -engine grafana -mode perl -method 'regexp.Match' -pattern '(?i:Т)' -e -text '\u1c85'
+  found   check run -engines grafana -seed 1 -first 859 -batches 1 -workers 1

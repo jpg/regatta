@@ -1,0 +1,57 @@
+# Fault: a state forgets the rune before it when no thread can test an empty-width condition next, but the check does not look through capture instructions. A condition behind the edge of a group then sees a space before it.
+# Shows with: default limits | All | All with MaxStates 8
+# Witness:
+#	re := regexp.MustCompile(`(\w+)\b`)
+#	re.FindStringIndex("a b") // right: [0 1], wrong: []
+# Change's own tests: pass
+--- a/cl848107/regexp/dfa.go
++++ b/cl848107/regexp/dfa.go
+@@ -230,6 +230,35 @@
+ 	}
+ }
+ 
++// looksBehind reports whether an empty-width condition can be tested
++// before the next rune, by a thread at insts or by one that starts there.
++func (c *dfaCache) looksBehind(d *dfa, insts []uint32) bool {
++	c.stack = append(c.stack[:0], insts...)
++	if d.forward {
++		c.stack = append(c.stack, uint32(d.prog.Start))
++	}
++	found := false
++	for len(c.stack) > 0 && !found {
++		pc := c.stack[len(c.stack)-1]
++		c.stack = c.stack[:len(c.stack)-1]
++		if c.visited[pc] {
++			continue
++		}
++		c.visited[pc] = true
++		i := &d.prog.Inst[pc]
++		switch i.Op {
++		case syntax.InstAlt, syntax.InstAltMatch:
++			c.stack = append(c.stack, i.Arg, i.Out)
++		case syntax.InstNop:
++			c.stack = append(c.stack, i.Out)
++		case syntax.InstEmptyWidth:
++			found = true
++		}
++	}
++	clear(c.visited)
++	return found
++}
++
+ // step returns the state reached from st on r, where r < 0 means end of text.
+ // It returns nil when the cache is full.
+ func (c *dfaCache) step(d *dfa, st *dfaState, r rune) *dfaState {
+@@ -269,7 +298,11 @@
+ 			f |= dfaDead
+ 		}
+ 	}
+-	return c.intern(c.kernel, dfaContext(r), f)
++	ctx := dfaContext(r)
++	if r >= 0 && !c.looksBehind(d, c.kernel) {
++		ctx = ' ' // the rune does not matter, so share the state
++	}
++	return c.intern(c.kernel, ctx, f)
+ }
+ 
+ func (c *dfaCache) next(d *dfa, st *dfaState, r rune) *dfaState {
