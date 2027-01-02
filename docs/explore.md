@@ -1,6 +1,6 @@
 # Is there something worth sending to Go?
 
-A working log of what was tried for [Regolar](https://github.com/jpg/regolar) on 1 January 2027, with what failed. Nothing here has been sent to Go. "The candidate", further down, is the version that was published.
+A working log of what was tried for [Regolar](https://github.com/jpg/regolar) on 1 January 2027, with what failed. Nothing here has been sent to Go. "The candidate", further down, is the version that was published first. The last four sections are about what came after it.
 
 The trials were on branches, such as `explore-series`, that are not public. Their names and commit ids are only labels here.
 
@@ -278,7 +278,7 @@ The candidate is rows 1 to 7 as four changes in seven commits. It is Regolar at 
 
 Each of the four, and so the whole, was run alone on the Mac with new seeds: 277 to 530 million ordinary cases, 166 to
 446 million of `-jumps`, and a minute each of `-long`, `-large` and `-states`. No differences. The 26 mistakes planted in it are all found
-(`faults/candidate-1`). Timings of each of the four are still to come.
+(`faults/candidate-1`). Timings of each of the four are in "The four stages, one by one".
 The whole has also run RE2's list of small cases (11.6 billion), the real patterns (934 million), the race detector (106 million)
 and 1 billion ordinary cases on Intel, with no differences.
 
@@ -304,8 +304,99 @@ Losses over 5%: `Match/Easy1/32` +8.0% (2 ns), `DenseMatches/Empty/1000` +7.8%, 
 
 **Coraza's figures elsewhere on this page.** "GET and POST" and figures of 17 to 28% are the two simple requests only, which gain least. Part three's
 -54% is the mean over all 15 kinds, so compare it with -53% here. One loss since part three is real: the simple POST went from -35 to -25%, and
-an API call from -50 to -42%. It came in with the smaller design (`explore-series` has it already). Which step did it is not known yet.
+an API call from -50 to -42%. It came in with the smaller design (`explore-series` has it already). "The count that a collection halved" has the cause.
 
 Repaired since (explore-need after c6d1f09): `FindSubmatch` +5 to +1%, by calling Go's own search for the prefix directly in texts under 64 bytes. `Match/Easy0/32` and
 `MatchParallelCopied` in the words alone, +18 and +35% to +2 and +1%: the same, and no larger `Regexp`.
 Still real: compile and search once +4 to +7%, `FindAllNoMatches` +4% (2 ns), `Match/Easy1/32` +9% (2 ns), `DenseMatches/Empty/1000` +7%.
+
+### The four stages, one by one
+
+10 rounds in one run on a quiet M1 Max, 2 January 2027, against Go 1.27.5. Raw data in `docs/reports/data/stages-arm64-2027-01-02`, where `c1`
+to `c4` are the stages. The last column, `count` there, has the change in the next section too. gitleaks is one scan at a time in ten rounds, and varies by 10 to 20% from one round to the next.
+
+| | Go again | Part three | Stage 1 | 2 | 3 | 4, the candidate | With the next change |
+|---|---|---|---|---|---|---|---|
+| gitleaks, all processors | -0% | -84% | -2% | -81% | -79% | -78% | -77% |
+| Coraza, mean of all 15 | -0% | -54% | 0% | -53% | -53% | -52% | -54% |
+| Coraza, a simple POST | +1% | -35% | 0% | -28% | -26% | -27% | -35% |
+| Coraza, an API call | -0% | -50% | 0% | -41% | -43% | -38% | -50% |
+| 238 benchmarks: over 5% slower | 1 | 21 | 2 | 6 | 5 | 7 | 4 |
+| at least 20% faster | 0 | 126 | 30 | 165 | 166 | 166 | 166 |
+| Unseen patterns, times Rust: middle | 10.9 | | 9.9 | 2.0 | 1.3 | 1.2 | |
+| geometric mean | 31.8 | | 30.7 | 7.5 | 3.0 | 2.1 | |
+| Times RE2: middle | 8.8 | | 8.8 | 1.0 | 1.0 | 1.0 | |
+| geometric mean | 10.2 | | 9.9 | 2.5 | 1.05 | 0.74 | |
+
+The DFAs (stage 2) give nearly all of the gain in gitleaks and Coraza. Stages 3 and 4 give it in the unseen patterns: 2.5 times less time, then 1.4 times.
+
+**gitleaks was faster in part three.** In a run of its own, 12 rounds, one processor on `src/crypto` took 590 ms (562 to 786) with part three and 729
+(633 to 856) with the candidate, and the processor time of a full scan 837 and 1,092 ms. Both are far from Go's 5,417 and 6,741 ms. "gitleaks on one
+processor", below, has the cause.
+
+### The count that a collection halved
+
+The simple POST lost its gain because of one thing: after each garbage collection, the counts of what each pattern has read (`w.cold`) were halved. Coraza
+collects often, so some patterns got their DFA late or never. The halving was there because a new pattern can get the address of a freed one.
+
+| | Simple POST | API call | One-time patterns (`CompileAndSearch/Unicode`) | DFAs made too early, of 20,000 patterns used once, worst of nine settings |
+|---|---|---|---|---|
+| The candidate, halving | -28% | -38% | +5% | 849 |
+| No halving | -35% | -51% | +24% | 9,953 |
+| No halving, a weak pointer in the map | -34% | -50% | not in this run | 0 |
+| **No halving, a hash of the weak pointer** | -35% | -50% | +3% | 76 |
+
+The third keeps the weak pointers alive and is exact, but the collector has to follow a map of pointers, and one-time patterns took up to 10% longer. The
+fourth is not exact: Go can use the address of a freed weak pointer again. A DFA that comes too early changes no answer. It is 8 lines more, and is in
+Regolar since [ade9f0d](https://github.com/jpg/regolar/commit/ade9f0d). The raw data has the first and the last row. Of the other two only gitleaks was kept.
+
+It costs gitleaks nothing that can be told from chance: next section.
+
+Checked: 1.5 billion ordinary cases and 4.9 billion of RE2's small cases, with no differences. The race detector found nothing. Two mistakes planted in
+the new part changed no answer in 694 million cases, as they should: a DFA that comes too early costs only time. Regolar's own tests find them.
+
+### gitleaks on one processor
+
+Two questions: does the new count cost time there, and why was part three faster? Raw data in `docs/reports/data/gitleaks-arm64-2027-01-02`, where
+`cap` has the new count and `m8` the 8 bytes for each state too.
+
+**The new count costs nothing.** In 24 shuffled rounds on `src/crypto` it took 2.7% more than the candidate (95% interval -5 to +10%). Two copies of one
+program differ by as much: 10% in the medians of 8 rounds. What the two do, with goroutines that don't interrupt each other, is the same: 66 or 67 DFAs made,
+none dropped or refused, 87 tables cleared, two DFAs that gave up, 16 collections. So the 16 MB for all DFAs play no part.
+
+**`src/crypto`: one pattern.** It has 554 instructions. Its DFA reads about 12 bytes for each state it makes, and under 20 it gave up and rested for 64 searches.
+The NFA then reads 0.8 MB for it in about 250 ms, over a third of the scan. How often this happens depends on how the goroutines take turns, hence the unsteady
+times. Part three does the same, a little less often: its table holds 1,003 states, and now it holds about 910.
+
+| 8 bytes for each state instead of 20 | |
+|---|---|
+| `src/crypto`, three runs of 12, 16 and 8 rounds | -12, -24 and -27% (0.58 to 0.59 s) |
+| `src/net` | -1 to 0% |
+| NFA on that pattern | 250 to 0 ms, and DFAs 303 to 313 ms |
+| 238 benchmarks | none changed that the same code timed twice doesn't change as much. `LargeInTurn/../Words` jumps between two times in every version |
+| Unseen patterns | 1.00 times as before, none over 5% slower |
+
+Four bytes for each state did as well as eight, and resting for a number of bytes instead of searches gained less (-7%). Eight is in Regolar since
+[38592ad](https://github.com/jpg/regolar/commit/38592ad).
+
+**`src/net`: the tight loop.** Part three took 194 ms, and the candidate 217. The DFAs make states in the same time (28 ms), but reading takes 25 ms more. Without
+the tight loop for a state that stays the same it is 189 ms (-13%). That loop makes long texts without a match about three times as fast, and was kept for that.
+Going into it only after 8 bytes in the same state, or after a look 4 bytes ahead, made it 3% slower, not faster. It stays as it is.
+
+Checked: 485 million cases, with no differences, and nothing from the race detector.
+
+### With both changes, timed
+
+Regolar at [38592ad](https://github.com/jpg/regolar/commit/38592ad), 10 rounds in one run on a quiet M1 Max, 2 January 2027. Raw data in
+`docs/reports/data/public-arm64-2027-01-02`, where `c4` is Regolar.
+
+| Against Go 1.27.5 | |
+|---|---|
+| gitleaks on `src/crypto`, one processor | 5.41 to 0.58 s, -89% |
+| `src/net`, one processor | 2.63 to 0.22 s, -92% |
+| `src/crypto`, all processors | 0.94 to 0.17 s, -82% (-78 to -82% in different runs) |
+| Coraza, mean of 15 | -54%, from -19 to -66%. GET -19, POST -35, API call -51 |
+| Unseen patterns, times Rust: middle and geometric mean | 1.2, 2.1 (Go 11, 32) |
+| Times RE2 | 1.0, 0.74 (Go 8.8, 10) |
+| 238 benchmarks | 2 over 5% slower (Go against itself 3), 166 at least 20% faster |
+| Compile and search once | +1 to +4%, a word alone -8% |

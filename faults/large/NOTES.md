@@ -4,7 +4,7 @@ Each patch applies alone to every form of our own engine. They need sizes that o
 what they are for: to try the patterns of `check run -large` and, in `cost/`, the figures of `check cost`.
 
 ```
-bin/check faults -dir faults/large -engines regolar -large -long 60s             # 01 to 05
+bin/check faults -dir faults/large -engines regolar -large -long 3m              # 01 to 05
 bin/check faults -dir faults/large -engines regolar -long 60s -only 06           # 06
 bin/check faults -dir faults/large -engines regolar -states -long 60s -only hash # 07
 bin/check faults -dir faults/large/cost -cost -long 3m
@@ -39,6 +39,7 @@ keep more memory than they may.
 
 01 to 06 were planted before the patterns were written. 04 was missed at first: lists of many classes put so many threads
 into each state that there was no room for many wide rows. Chains of classes, one after the other, were added for it.
+It still takes 30,000 to 90,000 cases with most seeds, and sometimes more.
 07 needs more states than there is room for with most large patterns, so it takes the small ones of `-states`.
 
 Two others were dropped, because on a closer look neither could change anything: one that took a state too large for an

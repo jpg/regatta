@@ -21,6 +21,7 @@ form() { # name, hookAll, hookNFA, hookWord, settings
 	done
 	chmod u+w "$d"/*
 	patch -s -p1 -d "$d" -i "$PWD/engine/hook.patch"
+	rm -f "$d"/*.orig
 	cp engine/hook.go.txt "$d/hook.go"
 	printf '\nconst hookAll, hookNFA, hookWord = %s, %s, %s\n\nfunc init() {\n%b}\n' "$2" "$3" "$4" "$5" >>"$d/hook.go"
 	gofmt -w "$d/hook.go"

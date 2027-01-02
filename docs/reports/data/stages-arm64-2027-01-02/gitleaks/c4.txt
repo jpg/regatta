@@ -1,0 +1,60 @@
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 822720125 ns/op
+BenchmarkOneProcessor/net 1 219753708 ns/op
+BenchmarkScanWall 1 198660500 ns/op
+BenchmarkScanCPU 1 1018425000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 762341834 ns/op
+BenchmarkOneProcessor/net 1 213402875 ns/op
+BenchmarkScanWall 1 206386209 ns/op
+BenchmarkScanCPU 1 1095695000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 650964625 ns/op
+BenchmarkOneProcessor/net 1 213934291 ns/op
+BenchmarkScanWall 1 221358375 ns/op
+BenchmarkScanCPU 1 1010844000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 649520916 ns/op
+BenchmarkOneProcessor/net 1 223313583 ns/op
+BenchmarkScanWall 1 209109333 ns/op
+BenchmarkScanCPU 1 1120957000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 685554334 ns/op
+BenchmarkOneProcessor/net 1 216744625 ns/op
+BenchmarkScanWall 1 165651709 ns/op
+BenchmarkScanCPU 1 942195000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 641353083 ns/op
+BenchmarkOneProcessor/net 1 218770750 ns/op
+BenchmarkScanWall 1 255225000 ns/op
+BenchmarkScanCPU 1 1299616000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 747247375 ns/op
+BenchmarkOneProcessor/net 1 226050750 ns/op
+BenchmarkScanWall 1 194887542 ns/op
+BenchmarkScanCPU 1 1010682000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 632621625 ns/op
+BenchmarkOneProcessor/net 1 219123042 ns/op
+BenchmarkScanWall 1 222804500 ns/op
+BenchmarkScanCPU 1 1150012000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 716540167 ns/op
+BenchmarkOneProcessor/net 1 220708250 ns/op
+BenchmarkScanWall 1 236014750 ns/op
+BenchmarkScanCPU 1 1314060000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 758089584 ns/op
+BenchmarkOneProcessor/net 1 225739375 ns/op
+BenchmarkScanWall 1 229150750 ns/op
+BenchmarkScanCPU 1 1094095000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 742235458 ns/op
+BenchmarkOneProcessor/net 1 229327542 ns/op
+BenchmarkScanWall 1 211350750 ns/op
+BenchmarkScanCPU 1 1089277000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 855976708 ns/op
+BenchmarkOneProcessor/net 1 229001125 ns/op
+BenchmarkScanWall 1 167812833 ns/op
+BenchmarkScanCPU 1 1060928000 ns/op

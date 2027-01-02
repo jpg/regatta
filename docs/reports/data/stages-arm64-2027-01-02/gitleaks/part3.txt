@@ -1,0 +1,60 @@
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 785917542 ns/op
+BenchmarkOneProcessor/net 1 191562250 ns/op
+BenchmarkScanWall 1 252186791 ns/op
+BenchmarkScanCPU 1 1110718000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 572389042 ns/op
+BenchmarkOneProcessor/net 1 201908542 ns/op
+BenchmarkScanWall 1 146549875 ns/op
+BenchmarkScanCPU 1 822394000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 671374708 ns/op
+BenchmarkOneProcessor/net 1 192877833 ns/op
+BenchmarkScanWall 1 144013083 ns/op
+BenchmarkScanCPU 1 825710000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 605010375 ns/op
+BenchmarkOneProcessor/net 1 203227334 ns/op
+BenchmarkScanWall 1 146200000 ns/op
+BenchmarkScanCPU 1 831932000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 563180834 ns/op
+BenchmarkOneProcessor/net 1 194998500 ns/op
+BenchmarkScanWall 1 140046291 ns/op
+BenchmarkScanCPU 1 807805000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 566568917 ns/op
+BenchmarkOneProcessor/net 1 192171958 ns/op
+BenchmarkScanWall 1 143307000 ns/op
+BenchmarkScanCPU 1 826634000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 563022958 ns/op
+BenchmarkOneProcessor/net 1 197108708 ns/op
+BenchmarkScanWall 1 144078542 ns/op
+BenchmarkScanCPU 1 828752000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 562033125 ns/op
+BenchmarkOneProcessor/net 1 192778750 ns/op
+BenchmarkScanWall 1 145983042 ns/op
+BenchmarkScanCPU 1 842196000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 586953208 ns/op
+BenchmarkOneProcessor/net 1 199238792 ns/op
+BenchmarkScanWall 1 224568167 ns/op
+BenchmarkScanCPU 1 998142000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 604710666 ns/op
+BenchmarkOneProcessor/net 1 199868958 ns/op
+BenchmarkScanWall 1 176944834 ns/op
+BenchmarkScanCPU 1 864065000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 593577958 ns/op
+BenchmarkOneProcessor/net 1 200614083 ns/op
+BenchmarkScanWall 1 151246125 ns/op
+BenchmarkScanCPU 1 860251000 ns/op
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 751775833 ns/op
+BenchmarkOneProcessor/net 1 200953792 ns/op
+BenchmarkScanWall 1 244550958 ns/op
+BenchmarkScanCPU 1 981700000 ns/op

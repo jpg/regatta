@@ -1,6 +1,6 @@
 # What no run had tried
 
-1 and 2 January 2027, on an Apple M1 Max (10 cores, 64 GB, macOS 27.3) with Go 1.27.5. Regolar is [fa4149f](https://github.com/jpg/regolar/commit/fa4149f), the version in `engine/`. Raw output is in [data/reach-arm64-2027-01-01](data/reach-arm64-2027-01-01).
+1 and 2 January 2027, on an Apple M1 Max (10 cores, 64 GB, macOS 27.3) with Go 1.27.5. Regolar is [fa4149f](https://github.com/jpg/regolar/commit/fa4149f), and a newer one is under "Answers". Raw output is in [data/reach-arm64-2027-01-01](data/reach-arm64-2027-01-01).
 
 ## In short
 
@@ -96,6 +96,7 @@ Each was tried with the command in its notes:
 The copies without a mistake passed each time. They got all the cases, and the long texts after them.
 
 The table is for seed 1. 25 of the mistakes were tried again with two more seeds and fewer cases than usual. Seed 2 found all of them. Seed 3 missed two, `third/` 76 and `gaps/` 06, and found both with the usual number.
+`large/` 04 is the hardest to find. With five more seeds, four found it after 30,000 to 86,000 cases of `-large`, and one had not after 141,000. Three minutes of `-large` on all ten cores make about 790,000.
 
 The command for the last five judged too coarsely before. It counted a mistake only if some pattern went over the line and none did without the mistake, and one of the new patterns does. Now each pattern is compared with itself, and a find has to show three times more. Two copies with a change that does nothing both pass.
 
@@ -130,6 +131,8 @@ Two earlier runs that night had stopped at a call that took longer than 30 secon
 Go's own matchers were run on the tests of other projects as well, 26 million cases in five modes. They agree with each other.
 
 **These runs left out 36 of 2 million patterns,** because Go's own matchers do not agree on them: [a rare bug in Go](../go-surrogate-prefix.md). Every run tries such patterns since. So the runs that had left some out were made again on 2 January with the same seeds, and the others with the same or a new one: 1.4 billion cases. Regolar as written gave Go's answer every time. The four forms that force the DFA gave that of Go's backtracker and NFA in 32,254 cases, all on these patterns, and Go's in all others. Go's own matchers (793 million cases) and CL 848107 (548 million) had no other differences either. [Raw output](data/go-bug-arm64-2027-01-02).
+
+**Regolar's next version,** [b5333d4](https://github.com/jpg/regolar/commit/b5333d4), is the one in `engine/` now. It has [two changes for speed](../explore.md#the-count-that-a-collection-halved). Every kind of run was made on it on 2 January with a new seed: 2.6 billion cases in its five forms, 513 million of them on Regolar as written. No differences, apart from Go's bug in the four forms that force the DFA. All 174 planted mistakes were tried again, 71 of them in this version, and all are found. [Raw output](data/regolar-b5333d4-arm64-2027-01-02).
 
 ## Failures are kept
 

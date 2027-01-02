@@ -2,8 +2,8 @@
 +++ b/dfamem.go
 @@ -89,6 +89,8 @@
  	dfas map[*syntax.Prog]*dfa
- 	last *dfa           // the one used last
- 	cold map[uint64]int // bytes read for patterns without a DFA, by their hash
+ 	last *dfa                 // the one used last
+ 	cold map[uint64]coldCount // for patterns without a DFA, by their hash
 +
 +	match []int // the last match, so that there is no need to allocate one
  

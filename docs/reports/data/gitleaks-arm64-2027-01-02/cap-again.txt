@@ -1,0 +1,2152 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  443022	       113.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        53.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   55962	      1029 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  583657	       102.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  504430	       116.5 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  516721	       114.7 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7168172	         8.394 ns/op
+BenchmarkNotLiteral-10                      	  974883	        58.02 ns/op
+BenchmarkMatchClass-10                      	  737251	        75.85 ns/op
+BenchmarkMatchClass_InRange-10              	  753650	        75.93 ns/op
+BenchmarkReplaceAll-10                      	  153520	       389.9 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2614957	        22.97 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2615128	        22.95 ns/op
+BenchmarkAnchoredShortMatch-10              	 1298270	        46.02 ns/op
+BenchmarkAnchoredLongMatch-10               	 1303666	        45.87 ns/op
+BenchmarkOnePassShortA-10                   	  248493	       229.0 ns/op
+BenchmarkNotOnePassShortA-10                	 1309158	        45.90 ns/op
+BenchmarkOnePassShortB-10                   	  339333	       176.3 ns/op
+BenchmarkNotOnePassShortB-10                	 1305343	        45.87 ns/op
+BenchmarkOnePassLongPrefix-10               	 1499313	        40.12 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  459535	       129.8 ns/op
+BenchmarkMatchParallelShared-10             	 8271109	         6.859 ns/op
+BenchmarkMatchParallelCopied-10             	 8670572	         6.797 ns/op
+BenchmarkQuoteMetaAll-10                    	 1925043	        29.58 ns/op	 473.37 MB/s
+BenchmarkQuoteMetaNone-10                   	 2910643	        20.62 ns/op	1261.20 MB/s
+BenchmarkCompile/Onepass-10                 	   33733	      1709 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   14908	      3977 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1614	     36691 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28149189	         2.133 ns/op	7501.46 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2316147	        25.83 ns/op	1238.96 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2336656	        25.79 ns/op	39705.11 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2339515	        25.86 ns/op	1267134.70 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2332693	        25.68 ns/op	40829881.11 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2336520	        25.65 ns/op	1308418523.10 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28117320	         2.132 ns/op	7503.13 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2357782	        25.38 ns/op	1260.76 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2358277	        25.45 ns/op	40229.04 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2350785	        25.50 ns/op	1285200.42 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2348834	        25.47 ns/op	41172136.56 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2354737	        25.43 ns/op	1319541946.27 MB/s
+BenchmarkMatch/Easy1/16-10                  	28132692	         2.133 ns/op	7501.39 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2318078	        25.81 ns/op	1239.67 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2334742	        25.60 ns/op	39999.85 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2319012	        25.62 ns/op	1279102.23 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2336095	        25.66 ns/op	40869188.36 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2336095	        25.63 ns/op	1309326821.31 MB/s
+BenchmarkMatch/Medium/16-10                 	28061970	         2.139 ns/op	7480.99 MB/s
+BenchmarkMatch/Medium/32-10                 	 2358914	        25.74 ns/op	1243.31 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2357748	        25.50 ns/op	40164.54 MB/s
+BenchmarkMatch/Medium/32K-10                	 2359486	        25.50 ns/op	1285125.02 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2351292	        25.68 ns/op	40828885.00 MB/s
+BenchmarkMatch/Medium/32M-10                	 2330265	        25.42 ns/op	1320115547.87 MB/s
+BenchmarkMatch/Hard/16-10                   	28075652	         2.137 ns/op	7487.92 MB/s
+BenchmarkMatch/Hard/32-10                   	 1000000	        55.85 ns/op	 572.99 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2254688	        25.46 ns/op	40227.18 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2345990	        25.61 ns/op	1279315.92 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2287998	        25.79 ns/op	40659193.56 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2316102	        25.49 ns/op	1316305290.87 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1581402	        37.97 ns/op	 421.43 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.15 ns/op	 602.08 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   61974	       962.1 ns/op	1064.29 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1053	     55880 ns/op	 586.40 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2142362 ns/op	 489.45 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  69012583 ns/op	 486.21 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  364012	       165.6 ns/op	  96.60 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  193644	       298.9 ns/op	 107.06 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6850	      8555 ns/op	 119.69 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     219	    272655 ns/op	 120.18 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8728431 ns/op	 120.13 MB/s	     252 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 279697333 ns/op	 119.97 MB/s	    1512 B/op	       3 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  579526	        91.80 ns/op
+BenchmarkIsWordChar-10        	  546468	       109.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   23179	      2160 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13311	      4464 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30572	      1952 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   38642	      1553 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   31274	      1923 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7395	      8850 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7791	      8610 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5379 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   40840	      1455 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13159	      4527 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20440	      2909 ns/op	    5746 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20727	      2881 ns/op	    3273 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5345 ns/op	    4474 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5534	     11626 ns/op	   24371 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6562	     10236 ns/op	   27572 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5788	     10585 ns/op	   15513 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30751	      1948 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6278	      9638 ns/op
+BenchmarkFirstSearch/Date-10                 	      79	    739094 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1173552 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3163509 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2853721 ns/op
+BenchmarkFirstSearch/Unicode-10              	      55	   1105438 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4885962 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2458374	        24.28 ns/op	4118.76 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5858086	        10.24 ns/op	9769.05 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  569596	       103.9 ns/op	96210.67 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360378	       166.3 ns/op	60147.79 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  799066	        74.35 ns/op	1345.06 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  800755	        74.31 ns/op	1345.73 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  796856	        74.29 ns/op	134609.07 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  775778	        74.76 ns/op	133754.83 MB/s
+BenchmarkSearch/Date/100/hit-10              	  278007	       212.8 ns/op	 470.00 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1735095	        34.51 ns/op	2897.86 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  211152	       278.9 ns/op	35857.35 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  317383	       188.3 ns/op	53105.38 MB/s
+BenchmarkSearch/Email/100/hit-10             	  384030	       152.8 ns/op	 654.66 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1566342	        38.29 ns/op	2611.91 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  280892	       211.1 ns/op	47360.41 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  313246	       194.1 ns/op	51508.86 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  368672	       155.7 ns/op	 642.31 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  365157	       154.2 ns/op	 648.34 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4657	     12690 ns/op	 788.03 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4624	     12707 ns/op	 786.96 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  113508	       520.6 ns/op	 192.09 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  456331	       117.4 ns/op	 851.71 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	   10000	      5434 ns/op	1840.42 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5938	      9940 ns/op	1005.99 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  474010	       110.0 ns/op	 908.94 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  572109	        87.62 ns/op	1141.28 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18716	      3197 ns/op	3127.93 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8060	      6252 ns/op	1599.51 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  376008	       143.9 ns/op	 694.71 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  293625	       181.6 ns/op	 550.66 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8233	      6862 ns/op	1457.24 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4312	     13596 ns/op	 735.54 MB/s
+BenchmarkNotASCII/French/Words-10            	     423	    142543 ns/op	  70.72 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3524	     16889 ns/op	 596.84 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3565	     16599 ns/op	 607.25 MB/s
+BenchmarkNotASCII/French/Class-10            	  307783	       193.2 ns/op	52169.57 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  304342	       195.8 ns/op	51468.65 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     486	    122124 ns/op	  82.49 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2899	     20549 ns/op	 490.25 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2991	     19912 ns/op	 505.94 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  270249	       220.9 ns/op	45613.33 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  304878	       196.7 ns/op	51206.55 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     970	     60491 ns/op	 166.74 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3738	     15948 ns/op	 632.42 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3831	     15472 ns/op	 651.88 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3735	     15941 ns/op	 632.70 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  305330	       196.7 ns/op	51286.01 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2008132 ns/op	   9.96 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2656105 ns/op	   7.53 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15871094 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4641	     12520 ns/op	1597.44 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1364	     42907 ns/op	  23.77 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4269	     14775 ns/op	  69.03 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6131 ns/op	 166.36 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1082	     54463 ns/op	  18.73 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2400	     23848 ns/op	  42.77 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1684	     34968 ns/op	  29.17 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2071	     28893 ns/op	  35.30 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     142	    414961 ns/op	  24.17 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     450	    132947 ns/op	  75.44 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1051	     58120 ns/op	 172.57 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    680462 ns/op	  14.74 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     256	    233548 ns/op	  42.95 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     175	    341163 ns/op	  29.40 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     180	    330889 ns/op	  30.31 MB/s
+BenchmarkInTurn/100-10                       	    1512	     37316 ns/op	 594.91 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194619 ns/op	1140.69 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4960094	        12.09 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	35361720	         1.534 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  749414	        79.76 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6041787	         9.695 ns/op
+BenchmarkLarge/1000/Words/100-10             	  282884	       206.6 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8673	      6914 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4962488	        12.09 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	34719710	         1.573 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  747158	        79.06 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 5892004	         9.648 ns/op
+BenchmarkLarge/3000/Words/100-10             	  242503	       228.9 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8389	      7114 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4957806	        12.09 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	34939582	         1.536 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  747933	        78.83 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6056502	         9.639 ns/op
+BenchmarkLarge/5000/Words/100-10             	  188949	       270.8 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8179	      7147 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8214	      7079 ns/op	 593.30 MB/s	         1.685 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   70962	       825.9 ns/op	 472.22 MB/s	         2.118 ns/B
+BenchmarkCerulean/digit-led-10               	    6627	      8402 ns/op	 380.88 MB/s	         2.626 ns/B
+BenchmarkCerulean/currency-led-10            	   30666	      1882 ns/op	1700.64 MB/s	         0.5880 ns/B
+BenchmarkCerulean/html-tags-10               	    9793	      6544 ns/op	 634.15 MB/s	         1.577 ns/B
+BenchmarkCerulean/style-attribute-10         	   21907	      2705 ns/op	1811.74 MB/s	         0.5520 ns/B
+BenchmarkCerulean/letters-10                 	    3590	     17184 ns/op	  87.29 MB/s	        11.46 ns/B
+BenchmarkCerulean/title-word-battery-10      	  959203	        62.80 ns/op	 429.97 MB/s	         2.326 ns/B
+BenchmarkCerulean/user-agent-words-10        	  244274	       222.3 ns/op	 485.80 MB/s	         2.058 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  730370	        81.14 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5716054	         9.808 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9892	      5752 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   86820	       680.8 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  709848	        82.39 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5909534	         9.751 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    3573	     14121 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5625 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  728082	        82.03 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5872851	         9.747 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	     470	    118986 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    3205	     19081 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  718526	        81.89 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5832698	         9.707 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	    1558	     32492 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1545	     97301 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  717738	        82.58 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5897602	        10.09 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    3421	     15650 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    699794 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   39586	      1396 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1411	     41896 ns/op
+BenchmarkBuiltinGsub-10          	    8113	      7943 ns/op
+BenchmarkRegexMatch-10           	  104563	       563.6 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    595949 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     388	    131855 ns/op	      12 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    368648 ns/op	    4731 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     430	    138693 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3969	     14845 ns/op	      10 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      50	   1041626 ns/op
+BenchmarkCRSSimplePOST-10    	      46	   1164902 ns/op	  608216 B/op	    6949 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      73	    760277 ns/op	  390335 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      49	   1178467 ns/op	  704952 B/op	    6397 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      67	    844967 ns/op	  326393 B/op	    5722 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     122	    486162 ns/op	  201589 B/op	    3879 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      69	    841814 ns/op	  405887 B/op	    6068 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      74	    795322 ns/op	  360036 B/op	    5987 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      64	    899674 ns/op	  435473 B/op	    6656 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    742691 ns/op	  338661 B/op	    5509 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      81	    723787 ns/op	  341322 B/op	    5728 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    771118 ns/op	  388653 B/op	    6030 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      92	    632657 ns/op	  287255 B/op	    5492 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      85	    692062 ns/op	  342682 B/op	    5743 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      81	    731866 ns/op	  381157 B/op	    5276 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 1134423958 ns/op
+BenchmarkOneProcessor/net 1 213094584 ns/op
+BenchmarkScanWall 1 216405791 ns/op
+BenchmarkScanCPU 1 1242211000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  571746	       102.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        53.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   54090	      1032 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  584012	       102.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  476079	       117.0 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  522381	       114.2 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7169564	         8.395 ns/op
+BenchmarkNotLiteral-10                      	  971920	        57.92 ns/op
+BenchmarkMatchClass-10                      	  758732	        75.87 ns/op
+BenchmarkMatchClass_InRange-10              	  734692	        75.90 ns/op
+BenchmarkReplaceAll-10                      	  152070	       391.6 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2613580	        22.95 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2614411	        22.95 ns/op
+BenchmarkAnchoredShortMatch-10              	 1302450	        46.33 ns/op
+BenchmarkAnchoredLongMatch-10               	 1311261	        46.01 ns/op
+BenchmarkOnePassShortA-10                   	  261589	       229.6 ns/op
+BenchmarkNotOnePassShortA-10                	 1306454	        45.81 ns/op
+BenchmarkOnePassShortB-10                   	  342408	       175.5 ns/op
+BenchmarkNotOnePassShortB-10                	 1310319	        45.80 ns/op
+BenchmarkOnePassLongPrefix-10               	 1499138	        40.02 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  461020	       129.6 ns/op
+BenchmarkMatchParallelShared-10             	 8389114	         6.724 ns/op
+BenchmarkMatchParallelCopied-10             	 8704956	         7.466 ns/op
+BenchmarkQuoteMetaAll-10                    	 1939164	        29.36 ns/op	 476.76 MB/s
+BenchmarkQuoteMetaNone-10                   	 2911572	        20.61 ns/op	1261.63 MB/s
+BenchmarkCompile/Onepass-10                 	   33690	      1727 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   15139	      4009 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1632	     36561 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28076742	         2.132 ns/op	7504.21 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2326908	        25.78 ns/op	1241.29 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2336823	        25.68 ns/op	39874.19 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2315335	        26.02 ns/op	1259138.15 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2350659	        25.67 ns/op	40850251.43 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2344039	        25.60 ns/op	1310639501.71 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28056511	         2.135 ns/op	7492.51 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2340477	        25.51 ns/op	1254.55 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2363200	        25.80 ns/op	39684.57 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2363642	        25.52 ns/op	1283962.39 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2359394	        25.47 ns/op	41166703.17 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2351028	        25.60 ns/op	1310606217.00 MB/s
+BenchmarkMatch/Easy1/16-10                  	28089334	         2.133 ns/op	7502.51 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2329900	        25.87 ns/op	1236.93 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2339052	        25.57 ns/op	40054.50 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2345325	        25.68 ns/op	1275840.98 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2333524	        25.62 ns/op	40925550.26 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2322081	        25.84 ns/op	1298320514.11 MB/s
+BenchmarkMatch/Medium/16-10                 	27796539	         2.133 ns/op	7502.07 MB/s
+BenchmarkMatch/Medium/32-10                 	 2367104	        25.50 ns/op	1255.14 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2343398	        25.47 ns/op	40201.42 MB/s
+BenchmarkMatch/Medium/32K-10                	 2320929	        25.63 ns/op	1278748.82 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2365273	        25.49 ns/op	41129324.25 MB/s
+BenchmarkMatch/Medium/32M-10                	 2361313	        25.58 ns/op	1311596677.27 MB/s
+BenchmarkMatch/Hard/16-10                   	27742456	         2.136 ns/op	7488.93 MB/s
+BenchmarkMatch/Hard/32-10                   	 2346924	        25.67 ns/op	1246.37 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2355237	        25.48 ns/op	40188.93 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2352234	        25.47 ns/op	1286282.34 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2354379	        25.90 ns/op	40487247.04 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2318358	        25.49 ns/op	1316234032.53 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1582209	        37.96 ns/op	 421.49 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.13 ns/op	 602.35 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   62400	       962.0 ns/op	1064.46 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1134	     53250 ns/op	 615.36 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2143167 ns/op	 489.26 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  69100750 ns/op	 485.59 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  362382	       164.9 ns/op	  97.01 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  200778	       298.5 ns/op	 107.20 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6924	      8569 ns/op	 119.50 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     218	    273866 ns/op	 119.65 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8755667 ns/op	 119.76 MB/s	     252 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 279632959 ns/op	 119.99 MB/s	    1440 B/op	       4 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  632938	        91.92 ns/op
+BenchmarkIsWordChar-10        	  544876	       109.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   40688	      1436 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13730	      4448 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   29983	      1961 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   39307	      1528 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   30794	      1925 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7302	      8865 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7790	      8565 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5403 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   41247	      1452 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13398	      4504 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20954	      2874 ns/op	    5740 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20870	      2887 ns/op	    3271 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5307 ns/op	    4485 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5985	     11415 ns/op	   24429 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6398	     10104 ns/op	   27519 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5776	     10495 ns/op	   15545 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30608	      1963 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6178	      9631 ns/op
+BenchmarkFirstSearch/Date-10                 	      78	    736971 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1177186 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3127245 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2860029 ns/op
+BenchmarkFirstSearch/Unicode-10              	      55	   1097508 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4888160 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2458638	        24.33 ns/op	4109.71 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5861830	        10.23 ns/op	9771.77 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  575125	       104.0 ns/op	96123.91 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360992	       166.3 ns/op	60141.11 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  795315	        74.31 ns/op	1345.66 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  800845	        74.32 ns/op	1345.56 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  796284	        74.32 ns/op	134557.63 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  800845	        74.31 ns/op	134568.57 MB/s
+BenchmarkSearch/Date/100/hit-10              	  278491	       211.4 ns/op	 473.12 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1740829	        34.45 ns/op	2903.12 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  212756	       279.1 ns/op	35834.25 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  313977	       189.0 ns/op	52911.82 MB/s
+BenchmarkSearch/Email/100/hit-10             	  360026	       153.0 ns/op	 653.52 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1567280	        38.27 ns/op	2612.84 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  278955	       212.5 ns/op	47069.69 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  285216	       195.6 ns/op	51133.41 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  368078	       154.8 ns/op	 646.00 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  374502	       152.7 ns/op	 654.80 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4682	     12692 ns/op	 787.91 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4687	     12702 ns/op	 787.31 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  113152	       521.4 ns/op	 191.80 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  459241	       117.2 ns/op	 853.38 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	   10000	      5456 ns/op	1832.76 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5928	      9940 ns/op	1006.08 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  478039	       110.4 ns/op	 905.86 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  684546	        87.63 ns/op	1141.19 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18717	      3198 ns/op	3126.66 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8067	      6253 ns/op	1599.33 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  373279	       143.9 ns/op	 694.80 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  291882	       182.1 ns/op	 549.30 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8118	      6864 ns/op	1456.87 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4304	     13596 ns/op	 735.52 MB/s
+BenchmarkNotASCII/French/Words-10            	     415	    143650 ns/op	  70.17 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3517	     16882 ns/op	 597.08 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3568	     16587 ns/op	 607.71 MB/s
+BenchmarkNotASCII/French/Class-10            	  309318	       194.6 ns/op	51803.97 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  305654	       195.8 ns/op	51492.37 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     483	    122647 ns/op	  82.14 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2888	     20588 ns/op	 489.31 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2990	     19894 ns/op	 506.39 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  270834	       220.4 ns/op	45706.54 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  304620	       195.4 ns/op	51564.99 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     982	     60200 ns/op	 167.54 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3741	     15940 ns/op	 632.75 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3831	     15468 ns/op	 652.08 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3739	     15961 ns/op	 631.90 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  303637	       195.7 ns/op	51541.62 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2002408 ns/op	   9.99 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2660595 ns/op	   7.52 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15840865 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4644	     12520 ns/op	1597.42 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1395	     43613 ns/op	  23.39 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4176	     14994 ns/op	  68.03 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6284 ns/op	 162.31 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1083	     54994 ns/op	  18.55 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2431	     23701 ns/op	  43.04 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1710	     34951 ns/op	  29.18 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2084	     28820 ns/op	  35.39 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     150	    396537 ns/op	  25.29 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     447	    134680 ns/op	  74.47 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1070	     56536 ns/op	 177.41 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    674255 ns/op	  14.88 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     259	    230950 ns/op	  43.43 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     177	    339841 ns/op	  29.51 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     178	    333997 ns/op	  30.03 MB/s
+BenchmarkInTurn/100-10                       	    1484	     38078 ns/op	 583.02 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194478 ns/op	1141.51 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4960060	        12.09 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	36042334	         1.534 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  749414	        78.75 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6072618	         9.644 ns/op
+BenchmarkLarge/1000/Words/100-10             	  280891	       208.7 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8673	      6914 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4959241	        12.10 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	36548215	         1.540 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  750154	        79.17 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 5820039	         9.690 ns/op
+BenchmarkLarge/3000/Words/100-10             	  238430	       231.8 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8392	      7112 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4954668	        12.10 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	35343494	         1.534 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  747662	        79.17 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6016695	         9.645 ns/op
+BenchmarkLarge/5000/Words/100-10             	  191278	       272.9 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8190	      7143 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8182	      7117 ns/op	 590.14 MB/s	         1.695 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   62736	       894.1 ns/op	 436.20 MB/s	         2.293 ns/B
+BenchmarkCerulean/digit-led-10               	    6763	      8503 ns/op	 376.32 MB/s	         2.657 ns/B
+BenchmarkCerulean/currency-led-10            	   30937	      1868 ns/op	1713.13 MB/s	         0.5837 ns/B
+BenchmarkCerulean/html-tags-10               	    9084	      6609 ns/op	 627.93 MB/s	         1.593 ns/B
+BenchmarkCerulean/style-attribute-10         	   22906	      2625 ns/op	1866.84 MB/s	         0.5357 ns/B
+BenchmarkCerulean/letters-10                 	    3153	     17242 ns/op	  87.00 MB/s	        11.49 ns/B
+BenchmarkCerulean/title-word-battery-10      	  825782	        60.72 ns/op	 444.69 MB/s	         2.249 ns/B
+BenchmarkCerulean/user-agent-words-10        	  215976	       254.1 ns/op	 425.09 MB/s	         2.352 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  730370	        81.17 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5690911	         9.865 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9866	      5751 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   87154	       689.5 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  720540	        82.47 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5808394	         9.777 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    3945	     12691 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5658 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  719710	        81.94 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5815948	         9.741 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	    3908	     12998 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    4116	     19724 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  721008	        81.76 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5878222	         9.723 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	     100	    579693 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	     614	    105090 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  718239	        82.86 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5792390	         9.716 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    8388	      7046 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    990253 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42778	      1397 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1425	     41343 ns/op
+BenchmarkBuiltinGsub-10          	    7402	      7865 ns/op
+BenchmarkRegexMatch-10           	  105978	       564.4 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    595375 ns/op	     508 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     396	    131783 ns/op	     105 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    368939 ns/op	    4731 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     430	    139970 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3991	     14748 ns/op	      10 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      51	   1053306 ns/op
+BenchmarkCRSSimplePOST-10    	      46	   1213964 ns/op	  633738 B/op	    6955 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      74	    766666 ns/op	  392366 B/op	    5291 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      48	   1164662 ns/op	  708416 B/op	    6398 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      63	    848540 ns/op	  313263 B/op	    5717 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     120	    488139 ns/op	  199982 B/op	    3877 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      68	    849892 ns/op	  406621 B/op	    6068 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      74	    784008 ns/op	  355323 B/op	    5981 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      66	    889970 ns/op	  434732 B/op	    6656 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    735663 ns/op	  334846 B/op	    5505 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      80	    727311 ns/op	  341994 B/op	    5728 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    766820 ns/op	  389138 B/op	    6030 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      93	    632114 ns/op	  289192 B/op	    5495 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      86	    692902 ns/op	  344501 B/op	    5744 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      80	    733765 ns/op	  381052 B/op	    5267 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 728601083 ns/op
+BenchmarkOneProcessor/net 1 214274041 ns/op
+BenchmarkScanWall 1 229608292 ns/op
+BenchmarkScanCPU 1 1068899000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  569371	       102.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        53.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   55299	      1025 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  584842	       102.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  493132	       116.4 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  507398	       113.8 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7107882	         8.383 ns/op
+BenchmarkNotLiteral-10                      	  940622	        58.09 ns/op
+BenchmarkMatchClass-10                      	  741846	        75.87 ns/op
+BenchmarkMatchClass_InRange-10              	  751369	        75.85 ns/op
+BenchmarkReplaceAll-10                      	  151546	       388.4 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2596952	        22.96 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2613301	        22.95 ns/op
+BenchmarkAnchoredShortMatch-10              	 1308256	        45.85 ns/op
+BenchmarkAnchoredLongMatch-10               	 1290411	        46.12 ns/op
+BenchmarkOnePassShortA-10                   	  261589	       229.1 ns/op
+BenchmarkNotOnePassShortA-10                	 1306911	        45.88 ns/op
+BenchmarkOnePassShortB-10                   	  340908	       176.0 ns/op
+BenchmarkNotOnePassShortB-10                	 1307539	        45.89 ns/op
+BenchmarkOnePassLongPrefix-10               	 1498750	        40.01 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  459373	       129.7 ns/op
+BenchmarkMatchParallelShared-10             	 8286577	         6.722 ns/op
+BenchmarkMatchParallelCopied-10             	 8675168	         6.719 ns/op
+BenchmarkQuoteMetaAll-10                    	 1936970	        29.60 ns/op	 472.93 MB/s
+BenchmarkQuoteMetaNone-10                   	 2911861	        20.62 ns/op	1260.91 MB/s
+BenchmarkCompile/Onepass-10                 	   33247	      1720 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   14912	      3954 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1664	     36488 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28078936	         2.132 ns/op	7503.91 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2324686	        26.06 ns/op	1228.00 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2334814	        25.92 ns/op	39513.14 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2301930	        25.55 ns/op	1282417.18 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2349646	        25.65 ns/op	40884765.46 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2340858	        25.57 ns/op	1312304151.71 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28120600	         2.133 ns/op	7502.74 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2347038	        25.43 ns/op	1258.24 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2359591	        25.53 ns/op	40114.96 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2325982	        25.40 ns/op	1290323.19 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2367474	        25.78 ns/op	40672747.85 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2349091	        25.41 ns/op	1320706648.93 MB/s
+BenchmarkMatch/Easy1/16-10                  	26596239	         2.133 ns/op	7501.97 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2319949	        26.06 ns/op	1227.79 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2304021	        26.06 ns/op	39296.69 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2326866	        25.64 ns/op	1278200.64 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2338573	        25.56 ns/op	41031514.37 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2342445	        25.92 ns/op	1294290618.47 MB/s
+BenchmarkMatch/Medium/16-10                 	27825544	         2.133 ns/op	7501.15 MB/s
+BenchmarkMatch/Medium/32-10                 	 2343333	        25.43 ns/op	1258.14 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2358235	        25.38 ns/op	40348.31 MB/s
+BenchmarkMatch/Medium/32K-10                	 2347700	        25.47 ns/op	1286682.06 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2347321	        25.73 ns/op	40752282.60 MB/s
+BenchmarkMatch/Medium/32M-10                	 2311570	        25.36 ns/op	1322867558.11 MB/s
+BenchmarkMatch/Hard/16-10                   	28077832	         2.132 ns/op	7503.81 MB/s
+BenchmarkMatch/Hard/32-10                   	 2360090	        25.51 ns/op	1254.42 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2363805	        25.57 ns/op	40054.30 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2350532	        25.49 ns/op	1285281.92 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2354074	        25.44 ns/op	41221235.77 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2349240	        25.47 ns/op	1317281949.79 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1568432	        37.98 ns/op	 421.27 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.12 ns/op	 602.35 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   62416	       961.8 ns/op	1064.70 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1008	     58932 ns/op	 556.03 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2139476 ns/op	 490.11 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  68996834 ns/op	 486.32 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  351398	       164.8 ns/op	  97.06 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  201392	       298.0 ns/op	 107.39 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6960	      8553 ns/op	 119.73 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     219	    273171 ns/op	 119.95 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8752479 ns/op	 119.80 MB/s	     236 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 279533000 ns/op	 120.04 MB/s	    1416 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  629122	        91.89 ns/op
+BenchmarkIsWordChar-10        	  546613	       109.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   38130	      1472 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13635	      4390 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30685	      1957 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   38457	      1579 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   30973	      1915 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7689	      8833 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7728	      8523 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5359 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   40668	      1476 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13273	      4508 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20667	      2890 ns/op	    5743 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   21007	      2883 ns/op	    3267 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5216 ns/op	    4481 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5670	     11625 ns/op	   24391 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6759	     10098 ns/op	   27539 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5935	     10440 ns/op	   15490 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30703	      1951 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6301	      9679 ns/op
+BenchmarkFirstSearch/Date-10                 	      74	    735727 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1178121 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3155787 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2850713 ns/op
+BenchmarkFirstSearch/Unicode-10              	      55	   1095183 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4892913 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2455087	        24.34 ns/op	4108.45 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5863741	        10.23 ns/op	9772.00 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  562214	       104.4 ns/op	95804.99 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360594	       166.1 ns/op	60199.54 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  793563	        74.44 ns/op	1343.29 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  796371	        74.36 ns/op	1344.73 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  800577	        74.34 ns/op	134510.25 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  799688	        74.31 ns/op	134564.65 MB/s
+BenchmarkSearch/Date/100/hit-10              	  277258	       211.6 ns/op	 472.54 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1740828	        34.44 ns/op	2903.25 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  213316	       279.5 ns/op	35782.67 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  312688	       189.9 ns/op	52645.73 MB/s
+BenchmarkSearch/Email/100/hit-10             	  380660	       152.9 ns/op	 653.84 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1559318	        38.39 ns/op	2605.06 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  281623	       211.1 ns/op	47362.21 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  305161	       195.4 ns/op	51182.30 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  369609	       153.4 ns/op	 651.70 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  369609	       154.0 ns/op	 649.43 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4647	     12695 ns/op	 787.74 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4671	     12698 ns/op	 787.52 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  110248	       523.2 ns/op	 191.15 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  439251	       117.4 ns/op	 851.76 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	    9968	      5430 ns/op	1841.61 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5913	      9929 ns/op	1007.14 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  468033	       109.7 ns/op	 911.97 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  576807	        87.61 ns/op	1141.39 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18720	      3200 ns/op	3125.45 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8035	      6254 ns/op	1599.04 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  381082	       144.1 ns/op	 694.00 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  291852	       181.8 ns/op	 549.91 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8323	      6862 ns/op	1457.22 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4312	     13606 ns/op	 734.95 MB/s
+BenchmarkNotASCII/French/Words-10            	     423	    141569 ns/op	  71.20 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3523	     16882 ns/op	 597.10 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3566	     16604 ns/op	 607.08 MB/s
+BenchmarkNotASCII/French/Class-10            	  306350	       194.3 ns/op	51869.51 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  304716	       195.5 ns/op	51572.53 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     484	    121911 ns/op	  82.63 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2895	     20584 ns/op	 489.41 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2988	     19895 ns/op	 506.37 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  270441	       220.6 ns/op	45666.26 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  304168	       195.3 ns/op	51582.19 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     984	     60529 ns/op	 166.63 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3732	     15933 ns/op	 633.04 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3842	     15509 ns/op	 650.34 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3628	     15958 ns/op	 632.04 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  296967	       196.5 ns/op	51340.94 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2088881 ns/op	   9.57 MB/s
+BenchmarkManyStates/Tail20-10                	      20	   2838996 ns/op	   7.04 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15844281 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4620	     12518 ns/op	1597.66 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1339	     43405 ns/op	  23.50 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4269	     14914 ns/op	  68.39 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6204 ns/op	 164.41 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1088	     55250 ns/op	  18.46 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2437	     23713 ns/op	  43.02 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1749	     34429 ns/op	  29.63 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2058	     28988 ns/op	  35.19 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     151	    401993 ns/op	  24.95 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     442	    134603 ns/op	  74.52 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1069	     57207 ns/op	 175.33 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	      98	    682267 ns/op	  14.70 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     258	    233353 ns/op	  42.98 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     175	    341164 ns/op	  29.40 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     180	    331112 ns/op	  30.29 MB/s
+BenchmarkInTurn/100-10                       	    1503	     37484 ns/op	 592.26 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194840 ns/op	1139.40 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4959735	        12.09 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	35091124	         1.534 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  745147	        78.87 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6107283	         9.641 ns/op
+BenchmarkLarge/1000/Words/100-10             	  283830	       206.9 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8672	      6914 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4953832	        12.16 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	34873582	         1.536 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  741045	        79.23 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 5987924	         9.675 ns/op
+BenchmarkLarge/3000/Words/100-10             	  232014	       236.7 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8334	      7143 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4958984	        12.09 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	35513464	         1.587 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  739143	        79.56 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6040622	         9.671 ns/op
+BenchmarkLarge/5000/Words/100-10             	  190880	       272.0 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8142	      7157 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8193	      7086 ns/op	 592.76 MB/s	         1.687 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   61699	       871.5 ns/op	 447.50 MB/s	         2.235 ns/B
+BenchmarkCerulean/digit-led-10               	    6786	      8487 ns/op	 377.03 MB/s	         2.652 ns/B
+BenchmarkCerulean/currency-led-10            	   30220	      1902 ns/op	1682.74 MB/s	         0.5943 ns/B
+BenchmarkCerulean/html-tags-10               	    9576	      6534 ns/op	 635.13 MB/s	         1.574 ns/B
+BenchmarkCerulean/style-attribute-10         	   22725	      2650 ns/op	1848.80 MB/s	         0.5409 ns/B
+BenchmarkCerulean/letters-10                 	    3487	     17427 ns/op	  86.07 MB/s	        11.62 ns/B
+BenchmarkCerulean/title-word-battery-10      	 1000273	        60.02 ns/op	 449.84 MB/s	         2.223 ns/B
+BenchmarkCerulean/user-agent-words-10        	  232828	       215.8 ns/op	 500.56 MB/s	         1.998 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  730927	        81.26 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5748135	         9.806 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9861	      5764 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   88078	       682.7 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  722058	        82.71 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5848261	         9.846 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    1831	     29904 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5454 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  718239	        82.68 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5805022	         9.770 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	     463	    113532 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    3324	     19233 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  718382	        81.85 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5879277	         9.763 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	     100	    581071 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1430	     93612 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  719818	        82.69 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5854134	         9.731 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    2928	     17887 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    630933 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42564	      1399 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1478	     42293 ns/op
+BenchmarkBuiltinGsub-10          	    8186	      7687 ns/op
+BenchmarkRegexMatch-10           	  105558	       572.9 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    601242 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     394	    131844 ns/op	     105 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    369808 ns/op	     340 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     428	    138975 ns/op	       6 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3956	     14746 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      50	   1045834 ns/op
+BenchmarkCRSSimplePOST-10    	      48	   1153094 ns/op	  603068 B/op	    6946 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      74	    759252 ns/op	  391223 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      48	   1167819 ns/op	  708567 B/op	    6399 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      67	    836877 ns/op	  313241 B/op	    5717 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     123	    482009 ns/op	  203151 B/op	    3880 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      68	    843973 ns/op	  402204 B/op	    6064 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      74	    789921 ns/op	  358841 B/op	    5985 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      66	    897276 ns/op	  431736 B/op	    6655 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    740570 ns/op	  340645 B/op	    5510 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      81	    726772 ns/op	  341446 B/op	    5728 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    774993 ns/op	  385650 B/op	    6026 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      91	    641265 ns/op	  284681 B/op	    5491 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      86	    691226 ns/op	  342626 B/op	    5743 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      80	    739704 ns/op	  380571 B/op	    5267 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 680129500 ns/op
+BenchmarkOneProcessor/net 1 231787542 ns/op
+BenchmarkScanWall 1 174059750 ns/op
+BenchmarkScanCPU 1 1038606000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  504518	       114.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	  906457	        59.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   48094	      1193 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  476364	       114.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  441216	       130.4 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  532642	       127.1 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 6600084	         9.271 ns/op
+BenchmarkNotLiteral-10                      	  830353	        65.85 ns/op
+BenchmarkMatchClass-10                      	  623402	        84.43 ns/op
+BenchmarkMatchClass_InRange-10              	  626659	        86.83 ns/op
+BenchmarkReplaceAll-10                      	  146412	       440.0 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2346862	        25.73 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2359062	        25.89 ns/op
+BenchmarkAnchoredShortMatch-10              	 1000000	        51.56 ns/op
+BenchmarkAnchoredLongMatch-10               	 1000000	        51.27 ns/op
+BenchmarkOnePassShortA-10                   	  227815	       256.1 ns/op
+BenchmarkNotOnePassShortA-10                	 1000000	        51.31 ns/op
+BenchmarkOnePassShortB-10                   	  285685	       196.0 ns/op
+BenchmarkNotOnePassShortB-10                	 1000000	        50.68 ns/op
+BenchmarkOnePassLongPrefix-10               	 1342078	        43.56 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  445750	       133.8 ns/op
+BenchmarkMatchParallelShared-10             	 7563063	         7.101 ns/op
+BenchmarkMatchParallelCopied-10             	 8673705	         6.792 ns/op
+BenchmarkQuoteMetaAll-10                    	 1938907	        30.15 ns/op	 464.27 MB/s
+BenchmarkQuoteMetaNone-10                   	 2834343	        21.25 ns/op	1223.54 MB/s
+BenchmarkCompile/Onepass-10                 	   37230	      1746 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   15656	      3964 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1684	     38551 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	27444253	         2.205 ns/op	7255.21 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2256436	        26.64 ns/op	1201.32 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2292858	        26.43 ns/op	38742.64 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2269814	        26.38 ns/op	1241999.00 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2225911	        26.40 ns/op	39716231.37 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2268330	        26.46 ns/op	1268167779.26 MB/s
+BenchmarkMatch/Easy0i/16-10                 	26275453	         2.197 ns/op	7283.88 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2281104	        26.23 ns/op	1219.87 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2295614	        26.31 ns/op	38916.60 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2269498	        26.30 ns/op	1245996.91 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2294509	        26.25 ns/op	39938449.28 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2294523	        26.25 ns/op	1278144259.24 MB/s
+BenchmarkMatch/Easy1/16-10                  	27281518	         2.202 ns/op	7267.50 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2262681	        26.62 ns/op	1202.20 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2231904	        26.93 ns/op	38030.05 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2227180	        27.09 ns/op	1209572.86 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2220954	        27.25 ns/op	38477625.78 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2263107	        27.17 ns/op	1234847731.17 MB/s
+BenchmarkMatch/Medium/16-10                 	26963262	         2.254 ns/op	7097.21 MB/s
+BenchmarkMatch/Medium/32-10                 	 2217619	        27.16 ns/op	1178.11 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2238165	        26.96 ns/op	37976.88 MB/s
+BenchmarkMatch/Medium/32K-10                	 2207312	        26.96 ns/op	1215651.70 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2245322	        27.28 ns/op	38439372.99 MB/s
+BenchmarkMatch/Medium/32M-10                	 2223924	        26.80 ns/op	1251956563.22 MB/s
+BenchmarkMatch/Hard/16-10                   	26310976	         2.253 ns/op	7101.98 MB/s
+BenchmarkMatch/Hard/32-10                   	 2191526	        26.90 ns/op	1189.42 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2218339	        27.02 ns/op	37891.97 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2221371	        27.21 ns/op	1204427.63 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2236558	        27.29 ns/op	38418076.31 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2195080	        27.49 ns/op	1220656425.22 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1472554	        40.62 ns/op	 393.87 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        57.07 ns/op	 560.68 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   58030	      1013 ns/op	1011.01 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1131	     52141 ns/op	 628.45 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      25	   2307362 ns/op	 454.45 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  74695959 ns/op	 449.21 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  321134	       178.1 ns/op	  89.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  195364	       333.0 ns/op	  96.08 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    5530	      9296 ns/op	 110.15 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     206	    291956 ns/op	 112.24 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   9245646 ns/op	 113.41 MB/s	     236 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 301825708 ns/op	 111.17 MB/s	    1512 B/op	       3 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  574918	        99.08 ns/op
+BenchmarkIsWordChar-10        	  531364	       117.4 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   40017	      1473 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13702	      4370 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30477	      1956 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   39374	      1537 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   30616	      1919 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7478	      8671 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    8068	      8344 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5255 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   39789	      1477 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13195	      4510 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20768	      2915 ns/op	    5743 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20511	      2872 ns/op	    3275 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5172 ns/op	    4473 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    6120	     11680 ns/op	   24388 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6544	     10240 ns/op	   27612 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5902	     10596 ns/op	   15503 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30985	      1948 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6103	      9722 ns/op
+BenchmarkFirstSearch/Date-10                 	      74	    742851 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1174397 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3156210 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2850115 ns/op
+BenchmarkFirstSearch/Unicode-10              	      55	   1093545 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4888747 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2443896	        24.49 ns/op	4084.13 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5863382	        10.24 ns/op	9768.14 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  570252	       104.1 ns/op	96077.10 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360685	       167.0 ns/op	59887.59 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  796504	        74.31 ns/op	1345.65 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  793388	        74.34 ns/op	1345.20 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  796107	        74.34 ns/op	134515.59 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  800221	        74.32 ns/op	134550.95 MB/s
+BenchmarkSearch/Date/100/hit-10              	  275202	       211.7 ns/op	 472.46 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1740355	        34.44 ns/op	2903.98 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  211096	       279.0 ns/op	35845.23 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  314877	       187.9 ns/op	53216.29 MB/s
+BenchmarkSearch/Email/100/hit-10             	  380810	       154.1 ns/op	 648.97 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1556050	        38.45 ns/op	2601.04 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  278126	       212.2 ns/op	47116.24 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  306031	       194.8 ns/op	51335.39 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  367975	       154.1 ns/op	 649.01 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  372960	       153.9 ns/op	 649.91 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4514	     12711 ns/op	 786.74 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4645	     12697 ns/op	 787.60 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  112208	       521.2 ns/op	 191.88 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  458875	       117.2 ns/op	 853.06 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	    9943	      5434 ns/op	1840.43 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5890	      9934 ns/op	1006.63 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  476362	       109.4 ns/op	 914.48 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  574413	        87.60 ns/op	1141.50 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18735	      3196 ns/op	3128.88 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8094	      6257 ns/op	1598.10 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  382236	       144.2 ns/op	 693.40 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  275803	       182.5 ns/op	 548.09 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8180	      6861 ns/op	1457.47 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4329	     13592 ns/op	 735.71 MB/s
+BenchmarkNotASCII/French/Words-10            	     416	    144097 ns/op	  69.95 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3528	     16880 ns/op	 597.17 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3576	     16586 ns/op	 607.74 MB/s
+BenchmarkNotASCII/French/Class-10            	  300688	       196.1 ns/op	51401.87 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  300877	       195.3 ns/op	51606.60 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     490	    122236 ns/op	  82.41 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2888	     20545 ns/op	 490.33 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2980	     19905 ns/op	 506.11 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  271155	       220.1 ns/op	45775.38 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  305517	       195.8 ns/op	51462.74 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     987	     60478 ns/op	 166.77 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3728	     15957 ns/op	 632.06 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3832	     15474 ns/op	 651.81 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3736	     15942 ns/op	 632.68 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  303790	       195.6 ns/op	51553.67 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2006112 ns/op	   9.97 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2661954 ns/op	   7.51 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15822219 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4628	     12518 ns/op	1597.74 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1334	     43816 ns/op	  23.28 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4191	     14995 ns/op	  68.02 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6199 ns/op	 164.54 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1068	     54771 ns/op	  18.62 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2466	     23700 ns/op	  43.04 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1699	     34860 ns/op	  29.26 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2050	     29030 ns/op	  35.14 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     151	    401089 ns/op	  25.01 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     445	    133736 ns/op	  75.00 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1048	     57326 ns/op	 174.96 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	      86	    686719 ns/op	  14.61 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     259	    231703 ns/op	  43.29 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     174	    341416 ns/op	  29.38 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     181	    328833 ns/op	  30.50 MB/s
+BenchmarkInTurn/100-10                       	    1512	     37323 ns/op	 594.80 MB/s
+BenchmarkInTurn/1000-10                      	     308	    193570 ns/op	1146.87 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4958472	        12.09 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	36730000	         1.534 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  750507	        79.61 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6040546	        10.11 ns/op
+BenchmarkLarge/1000/Words/100-10             	  283162	       207.7 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8647	      6933 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4958949	        12.10 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	36187261	         1.536 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  748245	        79.41 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 5990888	         9.651 ns/op
+BenchmarkLarge/3000/Words/100-10             	  232746	       240.0 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    7707	      7494 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4957926	        12.15 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	36941058	         1.546 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  748206	        79.91 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6045111	         9.657 ns/op
+BenchmarkLarge/5000/Words/100-10             	  187722	       273.1 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    7993	      7195 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8211	      7102 ns/op	 591.42 MB/s	         1.691 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   74683	       769.6 ns/op	 506.78 MB/s	         1.973 ns/B
+BenchmarkCerulean/digit-led-10               	    6648	      8497 ns/op	 376.62 MB/s	         2.655 ns/B
+BenchmarkCerulean/currency-led-10            	   30577	      1897 ns/op	1686.98 MB/s	         0.5928 ns/B
+BenchmarkCerulean/html-tags-10               	    9596	      6536 ns/op	 634.93 MB/s	         1.575 ns/B
+BenchmarkCerulean/style-attribute-10         	   22226	      2648 ns/op	1850.26 MB/s	         0.5405 ns/B
+BenchmarkCerulean/letters-10                 	    3129	     17375 ns/op	  86.33 MB/s	        11.58 ns/B
+BenchmarkCerulean/title-word-battery-10      	  984637	        60.90 ns/op	 443.32 MB/s	         2.256 ns/B
+BenchmarkCerulean/user-agent-words-10        	  191152	       267.9 ns/op	 403.08 MB/s	         2.481 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  732376	        81.20 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5820204	         9.750 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9805	      5800 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   88290	       679.7 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  718203	        82.62 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5903187	         9.831 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    3792	     13266 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5467 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  697234	        82.88 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5921004	         9.906 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	     562	    111925 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    6672	     18911 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  719137	        82.72 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5665098	         9.765 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	     100	    571239 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1540	    106914 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  714639	        82.84 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5856752	         9.704 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    2640	     19479 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    924912 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42423	      1405 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1444	     41470 ns/op
+BenchmarkBuiltinGsub-10          	    8386	      7803 ns/op
+BenchmarkRegexMatch-10           	  103476	       572.6 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    594516 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     392	    131844 ns/op	      11 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    372592 ns/op	     340 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     429	    140074 ns/op	       6 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3921	     14828 ns/op	      10 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      48	   1112882 ns/op
+BenchmarkCRSSimplePOST-10    	      45	   1224618 ns/op	  626906 B/op	    6952 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      73	    778079 ns/op	  393023 B/op	    5291 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      48	   1195591 ns/op	  706815 B/op	    6398 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      66	    880400 ns/op	  326599 B/op	    5722 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     121	    491510 ns/op	  201936 B/op	    3879 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      67	    868932 ns/op	  407245 B/op	    6069 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      73	    815318 ns/op	  360574 B/op	    5986 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      63	    912862 ns/op	  435167 B/op	    6657 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    750310 ns/op	  339604 B/op	    5509 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      80	    743761 ns/op	  340045 B/op	    5728 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      75	    783825 ns/op	  389826 B/op	    6031 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      90	    647454 ns/op	  290720 B/op	    5497 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      84	    702965 ns/op	  346569 B/op	    5745 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      79	    754532 ns/op	  380630 B/op	    5268 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 862571333 ns/op
+BenchmarkOneProcessor/net 1 232412084 ns/op
+BenchmarkScanWall 1 202210084 ns/op
+BenchmarkScanCPU 1 1049093000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  539892	       105.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        54.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   56090	      1048 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  578776	       105.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  495151	       117.8 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  525297	       116.0 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 6978163	         8.622 ns/op
+BenchmarkNotLiteral-10                      	  958591	        59.71 ns/op
+BenchmarkMatchClass-10                      	  726391	        78.19 ns/op
+BenchmarkMatchClass_InRange-10              	  742306	        78.63 ns/op
+BenchmarkReplaceAll-10                      	  153759	       395.5 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2532196	        23.61 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2545216	        23.62 ns/op
+BenchmarkAnchoredShortMatch-10              	 1275940	        47.42 ns/op
+BenchmarkAnchoredLongMatch-10               	 1264310	        47.42 ns/op
+BenchmarkOnePassShortA-10                   	  253395	       236.3 ns/op
+BenchmarkNotOnePassShortA-10                	 1272999	        48.90 ns/op
+BenchmarkOnePassShortB-10                   	  342244	       179.8 ns/op
+BenchmarkNotOnePassShortB-10                	 1271253	        47.18 ns/op
+BenchmarkOnePassLongPrefix-10               	 1456646	        41.19 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  451962	       133.9 ns/op
+BenchmarkMatchParallelShared-10             	 7518286	         6.726 ns/op
+BenchmarkMatchParallelCopied-10             	 7738315	         6.706 ns/op
+BenchmarkQuoteMetaAll-10                    	 1952888	        29.71 ns/op	 471.24 MB/s
+BenchmarkQuoteMetaNone-10                   	 2833027	        21.22 ns/op	1225.27 MB/s
+BenchmarkCompile/Onepass-10                 	   36058	      1626 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   15848	      3804 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1762	     35240 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28033570	         2.199 ns/op	7276.50 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2264449	        26.54 ns/op	1205.68 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2280244	        26.46 ns/op	38694.93 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2266052	        26.35 ns/op	1243433.13 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2280187	        26.36 ns/op	39772401.29 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2279710	        26.32 ns/op	1274887644.13 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28071816	         2.197 ns/op	7281.64 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2284364	        26.19 ns/op	1221.99 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2297233	        26.14 ns/op	39171.64 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2289948	        26.21 ns/op	1250412.01 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2292679	        26.20 ns/op	40015033.22 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2293081	        26.30 ns/op	1275821335.42 MB/s
+BenchmarkMatch/Easy1/16-10                  	27406119	         2.201 ns/op	7269.44 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2261743	        26.62 ns/op	1202.30 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2265429	        26.36 ns/op	38851.21 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2274794	        26.35 ns/op	1243439.20 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2274765	        26.41 ns/op	39697197.41 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2280086	        26.36 ns/op	1272731898.99 MB/s
+BenchmarkMatch/Medium/16-10                 	27612117	         2.198 ns/op	7279.27 MB/s
+BenchmarkMatch/Medium/32-10                 	 2291184	        26.22 ns/op	1220.63 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2295628	        26.30 ns/op	38930.99 MB/s
+BenchmarkMatch/Medium/32K-10                	 2267527	        26.14 ns/op	1253419.21 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2295518	        26.29 ns/op	39879525.03 MB/s
+BenchmarkMatch/Medium/32M-10                	 2296060	        26.26 ns/op	1277629729.57 MB/s
+BenchmarkMatch/Hard/16-10                   	27598896	         2.199 ns/op	7275.22 MB/s
+BenchmarkMatch/Hard/32-10                   	 2265048	        26.27 ns/op	1217.94 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2295702	        26.26 ns/op	38999.18 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2290370	        26.15 ns/op	1253082.07 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2289292	        26.44 ns/op	39659603.46 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2289813	        26.18 ns/op	1281528966.56 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1534740	        39.14 ns/op	 408.75 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        54.69 ns/op	 585.14 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   61143	       990.3 ns/op	1034.08 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1012	     55738 ns/op	 587.89 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2204364 ns/op	 475.68 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  71105875 ns/op	 471.89 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  361336	       170.5 ns/op	  93.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  200448	       307.8 ns/op	 103.97 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6795	      8847 ns/op	 115.74 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     212	    281133 ns/op	 116.56 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   9017458 ns/op	 116.28 MB/s	     252 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 288338541 ns/op	 116.37 MB/s	    1512 B/op	       3 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  631744	        94.65 ns/op
+BenchmarkIsWordChar-10        	  515832	       112.7 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   41026	      1442 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13683	      4365 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30530	      1953 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   39039	      1543 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   31008	      1932 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7430	      8801 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7707	      8502 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5336 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   39619	      1479 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13308	      4495 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20870	      2877 ns/op	    5741 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20797	      2866 ns/op	    3264 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5182 ns/op	    4466 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5878	     11426 ns/op	   24415 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6631	     10156 ns/op	   27518 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5758	     10400 ns/op	   15513 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30502	      1948 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6355	      9622 ns/op
+BenchmarkFirstSearch/Date-10                 	      78	    740447 ns/op
+BenchmarkFirstSearch/Email-10                	      49	   1174624 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3125239 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2881419 ns/op
+BenchmarkFirstSearch/Unicode-10              	      52	   1091330 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4889892 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2431162	        24.64 ns/op	4058.62 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5864290	        10.24 ns/op	9763.80 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  580176	       103.5 ns/op	96594.31 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  359730	       166.2 ns/op	60159.79 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  794088	        74.36 ns/op	1344.79 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  796944	        74.34 ns/op	1345.23 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  796106	        74.64 ns/op	133979.84 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  773694	        75.16 ns/op	133048.75 MB/s
+BenchmarkSearch/Date/100/hit-10              	  259291	       212.9 ns/op	 469.65 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1742733	        34.59 ns/op	2891.26 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  209059	       278.0 ns/op	35967.24 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  307540	       189.6 ns/op	52750.53 MB/s
+BenchmarkSearch/Email/100/hit-10             	  373239	       153.2 ns/op	 652.86 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1560783	        38.62 ns/op	2589.02 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  277590	       212.2 ns/op	47136.23 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  304207	       195.5 ns/op	51158.18 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  368116	       154.5 ns/op	 647.33 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  374911	       154.2 ns/op	 648.58 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4630	     12694 ns/op	 787.79 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4645	     12702 ns/op	 787.27 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  112335	       520.9 ns/op	 191.96 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  455623	       117.2 ns/op	 853.31 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	   10000	      5434 ns/op	1840.17 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5918	      9953 ns/op	1004.69 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  481588	       109.3 ns/op	 915.23 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  683468	        87.73 ns/op	1139.83 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18694	      3200 ns/op	3124.60 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8074	      6252 ns/op	1599.55 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  384040	       144.1 ns/op	 693.86 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  292201	       182.7 ns/op	 547.32 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    7910	      6872 ns/op	1455.28 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4304	     13597 ns/op	 735.47 MB/s
+BenchmarkNotASCII/French/Words-10            	     406	    143258 ns/op	  70.36 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3529	     16885 ns/op	 596.97 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3572	     16600 ns/op	 607.24 MB/s
+BenchmarkNotASCII/French/Class-10            	  306246	       194.8 ns/op	51740.48 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  303368	       195.8 ns/op	51488.00 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     487	    121662 ns/op	  82.80 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2892	     20570 ns/op	 489.74 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2991	     19888 ns/op	 506.54 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  269304	       220.5 ns/op	45696.98 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  307480	       197.1 ns/op	51117.45 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     992	     60213 ns/op	 167.51 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3723	     15937 ns/op	 632.86 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3837	     15473 ns/op	 651.84 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3730	     15941 ns/op	 632.71 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  306031	       196.0 ns/op	51464.72 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2006518 ns/op	   9.97 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2656889 ns/op	   7.53 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15838490 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4641	     12513 ns/op	1598.37 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1321	     44256 ns/op	  23.05 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4332	     14861 ns/op	  68.64 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6117 ns/op	 166.74 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1083	     54453 ns/op	  18.73 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2548	     23569 ns/op	  43.28 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1730	     34701 ns/op	  29.39 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2062	     28922 ns/op	  35.27 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     150	    398076 ns/op	  25.20 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     451	    132916 ns/op	  75.46 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1053	     55951 ns/op	 179.26 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    654627 ns/op	  15.32 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     258	    231001 ns/op	  43.42 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     176	    338972 ns/op	  29.59 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     178	    333139 ns/op	  30.11 MB/s
+BenchmarkInTurn/100-10                       	    1519	     37158 ns/op	 597.45 MB/s
+BenchmarkInTurn/1000-10                      	     307	    194258 ns/op	1142.81 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4960368	        12.19 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	34424236	         1.549 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  748400	        79.29 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 5907812	         9.703 ns/op
+BenchmarkLarge/1000/Words/100-10             	  280318	       209.4 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8673	      6913 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4939558	        12.29 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	33300180	         1.588 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  750976	        78.98 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 6121094	         9.667 ns/op
+BenchmarkLarge/3000/Words/100-10             	  239547	       232.8 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8384	      7115 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4963359	        12.26 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	35595970	         1.535 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  749491	        79.90 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6023138	         9.697 ns/op
+BenchmarkLarge/5000/Words/100-10             	  201267	       266.7 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    7870	      7456 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8158	      7120 ns/op	 589.88 MB/s	         1.695 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   73411	       786.6 ns/op	 495.82 MB/s	         2.017 ns/B
+BenchmarkCerulean/digit-led-10               	    6801	      8465 ns/op	 378.03 MB/s	         2.645 ns/B
+BenchmarkCerulean/currency-led-10            	   31821	      1853 ns/op	1727.19 MB/s	         0.5790 ns/B
+BenchmarkCerulean/html-tags-10               	    9382	      6537 ns/op	 634.87 MB/s	         1.575 ns/B
+BenchmarkCerulean/style-attribute-10         	   22779	      2590 ns/op	1892.01 MB/s	         0.5285 ns/B
+BenchmarkCerulean/letters-10                 	    3378	     17230 ns/op	  87.06 MB/s	        11.49 ns/B
+BenchmarkCerulean/title-word-battery-10      	  996008	        60.24 ns/op	 448.22 MB/s	         2.231 ns/B
+BenchmarkCerulean/user-agent-words-10        	  271760	       223.0 ns/op	 484.39 MB/s	         2.064 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  732711	        81.54 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5728675	         9.824 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9878	      5769 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   87826	       679.0 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  721840	        82.77 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5912882	         9.755 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    3969	     12609 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5700 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  718490	        82.70 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5825643	         9.762 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	    3505	     15140 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    5179	     19943 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  720612	        82.84 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5840576	         9.736 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	    1434	     35169 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1650	     97760 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  720756	        82.86 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5941917	         9.704 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    8402	      7041 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     129	    849124 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42643	      1386 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1429	     42981 ns/op
+BenchmarkBuiltinGsub-10          	    7324	      7664 ns/op
+BenchmarkRegexMatch-10           	  106052	       570.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    595449 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     396	    131888 ns/op	     105 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    371973 ns/op	    4731 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     432	    139650 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3990	     14866 ns/op	       9 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      50	   1044837 ns/op
+BenchmarkCRSSimplePOST-10    	      46	   1169273 ns/op	  611695 B/op	    6951 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      73	    761603 ns/op	  391344 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      49	   1173107 ns/op	  702321 B/op	    6396 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      67	    846524 ns/op	  326393 B/op	    5722 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     122	    481831 ns/op	  201893 B/op	    3879 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      69	    847095 ns/op	  404842 B/op	    6064 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      74	    792199 ns/op	  357783 B/op	    5985 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      66	    887297 ns/op	  431176 B/op	    6655 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    737369 ns/op	  338630 B/op	    5509 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      81	    728932 ns/op	  337689 B/op	    5724 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    763339 ns/op	  383698 B/op	    6026 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      93	    636970 ns/op	  289190 B/op	    5495 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      85	    698612 ns/op	  343149 B/op	    5743 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      78	    733091 ns/op	  375772 B/op	    5264 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 831518042 ns/op
+BenchmarkOneProcessor/net 1 213687958 ns/op
+BenchmarkScanWall 1 173922000 ns/op
+BenchmarkScanCPU 1 1031208000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  569056	       101.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        53.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   54872	      1064 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  581442	       103.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  496825	       116.8 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  516870	       114.7 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7111777	         8.512 ns/op
+BenchmarkNotLiteral-10                      	  945812	        57.99 ns/op
+BenchmarkMatchClass-10                      	  753295	        75.86 ns/op
+BenchmarkMatchClass_InRange-10              	  747236	        75.84 ns/op
+BenchmarkReplaceAll-10                      	  150380	       389.4 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2615385	        22.95 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2614027	        23.06 ns/op
+BenchmarkAnchoredShortMatch-10              	 1303932	        45.95 ns/op
+BenchmarkAnchoredLongMatch-10               	 1301697	        46.35 ns/op
+BenchmarkOnePassShortA-10                   	  257335	       228.8 ns/op
+BenchmarkNotOnePassShortA-10                	 1308735	        46.43 ns/op
+BenchmarkOnePassShortB-10                   	  330494	       176.4 ns/op
+BenchmarkNotOnePassShortB-10                	 1309900	        45.86 ns/op
+BenchmarkOnePassLongPrefix-10               	 1499304	        40.01 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  461006	       129.9 ns/op
+BenchmarkMatchParallelShared-10             	 7803355	         7.238 ns/op
+BenchmarkMatchParallelCopied-10             	 8079945	         7.194 ns/op
+BenchmarkQuoteMetaAll-10                    	 1910221	        29.47 ns/op	 475.01 MB/s
+BenchmarkQuoteMetaNone-10                   	 2910925	        20.63 ns/op	1260.02 MB/s
+BenchmarkCompile/Onepass-10                 	   34124	      1717 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   15004	      4020 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1621	     36462 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28093714	         2.132 ns/op	7503.48 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2322108	        26.09 ns/op	1226.35 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2334364	        26.06 ns/op	39286.85 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2333809	        25.83 ns/op	1268407.67 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2309924	        26.09 ns/op	40186418.21 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2334800	        25.67 ns/op	1306940969.24 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28112919	         2.132 ns/op	7504.28 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2336114	        25.81 ns/op	1239.60 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2346931	        25.41 ns/op	40299.78 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2341352	        25.72 ns/op	1274086.84 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2350754	        25.54 ns/op	41054891.52 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2353036	        25.79 ns/op	1300875357.05 MB/s
+BenchmarkMatch/Easy1/16-10                  	27888608	         2.133 ns/op	7499.45 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2295214	        26.11 ns/op	1225.61 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2336592	        25.71 ns/op	39822.91 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2339082	        26.16 ns/op	1252817.97 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2336284	        25.66 ns/op	40862552.76 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2340207	        25.66 ns/op	1307702430.97 MB/s
+BenchmarkMatch/Medium/16-10                 	28077832	         2.144 ns/op	7462.38 MB/s
+BenchmarkMatch/Medium/32-10                 	 2355974	        25.46 ns/op	1257.01 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2348247	        25.57 ns/op	40039.63 MB/s
+BenchmarkMatch/Medium/32K-10                	 2357610	        25.64 ns/op	1277879.71 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2328694	        25.62 ns/op	40922776.51 MB/s
+BenchmarkMatch/Medium/32M-10                	 2336637	        25.50 ns/op	1315734796.63 MB/s
+BenchmarkMatch/Hard/16-10                   	28063071	         2.135 ns/op	7494.00 MB/s
+BenchmarkMatch/Hard/32-10                   	 2356652	        25.82 ns/op	1239.16 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2323426	        26.09 ns/op	39245.77 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2308657	        25.80 ns/op	1270192.50 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2308483	        25.66 ns/op	40865091.49 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2354995	        25.70 ns/op	1305372719.67 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1580761	        38.14 ns/op	 419.45 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.18 ns/op	 601.73 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   62428	       962.9 ns/op	1063.42 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1016	     56506 ns/op	 579.90 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2140609 ns/op	 489.85 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  69105042 ns/op	 485.56 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  352741	       164.9 ns/op	  97.05 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  201060	       298.4 ns/op	 107.25 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6940	      8569 ns/op	 119.50 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     219	    274008 ns/op	 119.59 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8725715 ns/op	 120.17 MB/s	     252 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 284595667 ns/op	 117.90 MB/s	    1512 B/op	       3 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  625189	        91.94 ns/op
+BenchmarkIsWordChar-10        	  548090	       109.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   39486	      1455 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13671	      4396 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30066	      1977 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   38870	      1552 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   30730	      1933 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7000	      8868 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7737	      8633 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5379 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   39590	      1491 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13392	      4481 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20647	      2911 ns/op	    5747 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20845	      2880 ns/op	    3275 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5279 ns/op	    4470 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5595	     11636 ns/op	   24367 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6732	     10262 ns/op	   27564 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5946	     10461 ns/op	   15503 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30609	      1962 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6294	      9666 ns/op
+BenchmarkFirstSearch/Date-10                 	      78	    740029 ns/op
+BenchmarkFirstSearch/Email-10                	      49	   1180305 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3160776 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2857787 ns/op
+BenchmarkFirstSearch/Unicode-10              	      55	   1106717 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4874118 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2431228	        24.54 ns/op	4075.52 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5864217	        10.26 ns/op	9747.40 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  560288	       104.1 ns/op	96022.76 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360531	       166.3 ns/op	60141.92 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  792165	        74.29 ns/op	1346.06 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  795492	        74.69 ns/op	1338.88 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  799777	        74.28 ns/op	134630.98 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  776530	        74.37 ns/op	134461.84 MB/s
+BenchmarkSearch/Date/100/hit-10              	  274850	       210.8 ns/op	 474.49 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1734542	        34.50 ns/op	2898.78 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  204432	       280.6 ns/op	35636.70 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  294700	       188.7 ns/op	52983.55 MB/s
+BenchmarkSearch/Email/100/hit-10             	  381446	       152.9 ns/op	 654.02 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1565544	        38.47 ns/op	2599.13 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  279339	       211.3 ns/op	47336.73 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  304419	       194.0 ns/op	51550.97 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  367796	       154.6 ns/op	 646.68 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  373550	       153.5 ns/op	 651.58 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4671	     12690 ns/op	 788.04 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4683	     12695 ns/op	 787.69 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  111318	       520.9 ns/op	 191.97 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  455637	       117.2 ns/op	 853.22 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	    9954	      5440 ns/op	1838.20 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5889	      9931 ns/op	1007.00 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  473061	       109.4 ns/op	 914.12 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  579103	        87.65 ns/op	1140.94 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18722	      3197 ns/op	3127.91 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8029	      6253 ns/op	1599.15 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  382693	       143.5 ns/op	 696.93 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  292189	       181.6 ns/op	 550.53 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8283	      6866 ns/op	1456.56 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4334	     13591 ns/op	 735.80 MB/s
+BenchmarkNotASCII/French/Words-10            	     433	    142111 ns/op	  70.93 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3524	     16883 ns/op	 597.06 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3573	     16593 ns/op	 607.50 MB/s
+BenchmarkNotASCII/French/Class-10            	  308509	       193.1 ns/op	52197.18 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  306532	       194.7 ns/op	51762.51 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     487	    122603 ns/op	  82.17 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2893	     20803 ns/op	 484.26 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2948	     19902 ns/op	 506.17 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  270204	       220.4 ns/op	45705.31 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  304677	       198.1 ns/op	50850.24 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     987	     60239 ns/op	 167.43 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3738	     15942 ns/op	 632.69 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3832	     15550 ns/op	 648.64 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3728	     15938 ns/op	 632.84 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  304047	       196.2 ns/op	51416.34 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2009207 ns/op	   9.95 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2659212 ns/op	   7.52 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15837656 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4638	     12512 ns/op	1598.47 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1296	     44160 ns/op	  23.10 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4257	     14958 ns/op	  68.19 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6225 ns/op	 163.86 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1100	     54665 ns/op	  18.66 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2565	     23583 ns/op	  43.25 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1731	     35154 ns/op	  29.02 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2028	     29079 ns/op	  35.08 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     144	    411405 ns/op	  24.38 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     444	    134283 ns/op	  74.69 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1054	     56846 ns/op	 176.44 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    678841 ns/op	  14.78 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     259	    231811 ns/op	  43.27 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     175	    340465 ns/op	  29.46 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     180	    332089 ns/op	  30.20 MB/s
+BenchmarkInTurn/100-10                       	    1519	     37115 ns/op	 598.14 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194468 ns/op	1141.57 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4952606	        12.10 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	35980196	         1.542 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  748089	        79.89 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6081517	         9.702 ns/op
+BenchmarkLarge/1000/Words/100-10             	  279753	       209.6 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8547	      6988 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4960521	        12.13 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	33607174	         1.576 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  747429	        79.45 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 6076692	         9.671 ns/op
+BenchmarkLarge/3000/Words/100-10             	  235434	       233.3 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8376	      7119 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4960197	        12.17 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	36107404	         1.542 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  751486	        79.88 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 5929268	         9.722 ns/op
+BenchmarkLarge/5000/Words/100-10             	  192520	       272.0 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8172	      7147 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8227	      7058 ns/op	 595.10 MB/s	         1.680 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   64518	       848.0 ns/op	 459.93 MB/s	         2.174 ns/B
+BenchmarkCerulean/digit-led-10               	    6694	      8577 ns/op	 373.08 MB/s	         2.680 ns/B
+BenchmarkCerulean/currency-led-10            	   30037	      1907 ns/op	1678.35 MB/s	         0.5958 ns/B
+BenchmarkCerulean/html-tags-10               	    9381	      6551 ns/op	 633.49 MB/s	         1.579 ns/B
+BenchmarkCerulean/style-attribute-10         	   22790	      2601 ns/op	1884.09 MB/s	         0.5308 ns/B
+BenchmarkCerulean/letters-10                 	    3530	     17172 ns/op	  87.35 MB/s	        11.45 ns/B
+BenchmarkCerulean/title-word-battery-10      	  980937	        60.91 ns/op	 443.25 MB/s	         2.256 ns/B
+BenchmarkCerulean/user-agent-words-10        	  202827	       256.3 ns/op	 421.38 MB/s	         2.373 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  733383	        81.19 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5781135	         9.735 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9847	      5772 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   88441	       679.0 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  718239	        82.42 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5873019	         9.763 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    3921	     12788 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5563 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  717237	        82.38 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5780114	         9.770 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	    3950	     13492 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    3966	     20288 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  720250	        82.84 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5777053	         9.814 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	     100	    512639 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1636	    101140 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  720792	        82.58 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5914024	         9.856 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    8396	      7041 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    717639 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42308	      1405 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1426	     41655 ns/op
+BenchmarkBuiltinGsub-10          	    7764	      7592 ns/op
+BenchmarkRegexMatch-10           	  105868	       566.1 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    594437 ns/op	     133 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     398	    132155 ns/op	      11 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     159	    369087 ns/op	     339 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     430	    138503 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3972	     14768 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      51	   1059462 ns/op
+BenchmarkCRSSimplePOST-10    	      48	   1185360 ns/op	  623633 B/op	    6950 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      73	    768160 ns/op	  392367 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      49	   1155533 ns/op	  704956 B/op	    6397 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      68	    845106 ns/op	  326266 B/op	    5723 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     122	    483987 ns/op	  199927 B/op	    3877 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      68	    839490 ns/op	  404776 B/op	    6067 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      74	    799828 ns/op	  357942 B/op	    5982 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      67	    893545 ns/op	  432197 B/op	    6655 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      80	    739526 ns/op	  337621 B/op	    5509 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      80	    726338 ns/op	  336328 B/op	    5724 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    771297 ns/op	  387665 B/op	    6030 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      93	    638922 ns/op	  290012 B/op	    5496 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      85	    697753 ns/op	  340077 B/op	    5739 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      80	    737024 ns/op	  380574 B/op	    5267 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 640086292 ns/op
+BenchmarkOneProcessor/net 1 215678084 ns/op
+BenchmarkScanWall 1 185168750 ns/op
+BenchmarkScanCPU 1 1031778000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  565081	       102.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        53.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   55520	      1027 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  581817	       102.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  514083	       116.1 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  508222	       114.3 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7164570	         8.380 ns/op
+BenchmarkNotLiteral-10                      	  953074	        57.99 ns/op
+BenchmarkMatchClass-10                      	  702884	        75.97 ns/op
+BenchmarkMatchClass_InRange-10              	  757575	        75.89 ns/op
+BenchmarkReplaceAll-10                      	  150799	       390.7 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2614682	        22.95 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2613675	        22.95 ns/op
+BenchmarkAnchoredShortMatch-10              	 1310827	        46.10 ns/op
+BenchmarkAnchoredLongMatch-10               	 1309075	        46.08 ns/op
+BenchmarkOnePassShortA-10                   	  255404	       229.2 ns/op
+BenchmarkNotOnePassShortA-10                	 1309129	        45.95 ns/op
+BenchmarkOnePassShortB-10                   	  330312	       176.1 ns/op
+BenchmarkNotOnePassShortB-10                	 1307176	        45.79 ns/op
+BenchmarkOnePassLongPrefix-10               	 1499012	        40.16 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  457330	       131.5 ns/op
+BenchmarkMatchParallelShared-10             	 8397186	         6.718 ns/op
+BenchmarkMatchParallelCopied-10             	 8610122	         6.708 ns/op
+BenchmarkQuoteMetaAll-10                    	 1934641	        29.58 ns/op	 473.36 MB/s
+BenchmarkQuoteMetaNone-10                   	 2910625	        20.64 ns/op	1259.60 MB/s
+BenchmarkCompile/Onepass-10                 	   33328	      1705 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   15012	      4011 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1674	     37092 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28088796	         2.132 ns/op	7505.74 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2327197	        25.89 ns/op	1235.99 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2290866	        25.86 ns/op	39604.91 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2340560	        26.00 ns/op	1260508.30 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2329128	        25.64 ns/op	40896876.38 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2326106	        25.76 ns/op	1302437392.19 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28115659	         2.136 ns/op	7489.74 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2352206	        25.62 ns/op	1249.25 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2347665	        25.65 ns/op	39927.82 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2346786	        25.59 ns/op	1280365.25 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2332130	        25.97 ns/op	40375906.43 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2339462	        25.63 ns/op	1309352196.72 MB/s
+BenchmarkMatch/Easy1/16-10                  	27992150	         2.133 ns/op	7501.13 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2320917	        26.35 ns/op	1214.58 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2335606	        25.67 ns/op	39892.29 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2307184	        25.70 ns/op	1275062.54 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2339804	        25.75 ns/op	40723394.01 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2338166	        25.88 ns/op	1296707558.84 MB/s
+BenchmarkMatch/Medium/16-10                 	28106335	         2.132 ns/op	7504.54 MB/s
+BenchmarkMatch/Medium/32-10                 	 2342510	        25.73 ns/op	1243.74 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2347910	        25.67 ns/op	39893.39 MB/s
+BenchmarkMatch/Medium/32K-10                	 2327998	        25.57 ns/op	1281621.79 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2340762	        25.78 ns/op	40671547.01 MB/s
+BenchmarkMatch/Medium/32M-10                	 2330446	        25.67 ns/op	1307279769.64 MB/s
+BenchmarkMatch/Hard/16-10                   	28106875	         2.133 ns/op	7500.91 MB/s
+BenchmarkMatch/Hard/32-10                   	 2333442	        25.71 ns/op	1244.73 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2306974	        25.70 ns/op	39840.03 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2345142	        25.56 ns/op	1281907.70 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2356406	        25.48 ns/op	41145605.83 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2353617	        25.70 ns/op	1305743116.05 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1580184	        37.98 ns/op	 421.26 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.25 ns/op	 600.95 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   62353	       962.3 ns/op	1064.16 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1087	     55337 ns/op	 592.15 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2147545 ns/op	 488.27 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  69017500 ns/op	 486.17 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  361927	       165.0 ns/op	  96.95 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  201218	       298.2 ns/op	 107.31 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6908	      8553 ns/op	 119.72 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     218	    273302 ns/op	 119.90 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8733590 ns/op	 120.06 MB/s	     245 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 279684375 ns/op	 119.97 MB/s	    1512 B/op	       3 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  630252	        91.94 ns/op
+BenchmarkIsWordChar-10        	  532032	       109.3 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   40874	      1485 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13911	      4334 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   29896	      1977 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   38564	      1553 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   31716	      1932 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7542	      8684 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7813	      8533 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5270 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   40725	      1458 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13278	      4535 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20048	      2917 ns/op	    5743 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20761	      2882 ns/op	    3273 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5225 ns/op	    4466 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    6075	     11482 ns/op	   24402 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6537	     10134 ns/op	   27544 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5893	     10480 ns/op	   15510 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30794	      1956 ns/op
+BenchmarkFirstSearch/OnePass-10              	    5857	     10061 ns/op
+BenchmarkFirstSearch/Date-10                 	      78	    741973 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1181235 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3155567 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2852158 ns/op
+BenchmarkFirstSearch/Unicode-10              	      54	   1100909 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4891208 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2421009	        24.54 ns/op	4074.44 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5863286	        10.24 ns/op	9769.11 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  565592	       103.9 ns/op	96249.27 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360450	       166.1 ns/op	60191.33 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  795360	        74.37 ns/op	1344.63 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  797474	        74.33 ns/op	1345.32 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  799776	        74.31 ns/op	134574.83 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  797252	        74.35 ns/op	134507.26 MB/s
+BenchmarkSearch/Date/100/hit-10              	  275565	       213.5 ns/op	 468.42 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1735756	        34.49 ns/op	2899.58 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  214158	       283.4 ns/op	35288.21 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  312424	       190.2 ns/op	52583.61 MB/s
+BenchmarkSearch/Email/100/hit-10             	  379076	       152.9 ns/op	 654.01 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1554873	        38.73 ns/op	2581.91 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  278502	       211.1 ns/op	47370.26 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  309190	       197.0 ns/op	50754.73 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  367609	       153.2 ns/op	 652.65 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  374941	       152.2 ns/op	 657.00 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4471	     12709 ns/op	 786.86 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4548	     12719 ns/op	 786.22 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  111355	       521.5 ns/op	 191.75 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  459300	       117.2 ns/op	 852.98 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	   10000	      5435 ns/op	1839.84 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5919	      9929 ns/op	1007.20 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  483578	       109.2 ns/op	 915.60 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  684350	        87.64 ns/op	1141.07 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18700	      3199 ns/op	3125.93 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8119	      6289 ns/op	1590.00 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  381042	       143.4 ns/op	 697.14 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  294039	       181.9 ns/op	 549.77 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8361	      6860 ns/op	1457.82 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4300	     13599 ns/op	 735.34 MB/s
+BenchmarkNotASCII/French/Words-10            	     408	    142576 ns/op	  70.70 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3427	     16898 ns/op	 596.52 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3567	     16589 ns/op	 607.62 MB/s
+BenchmarkNotASCII/French/Class-10            	  305226	       194.1 ns/op	51940.13 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  305764	       195.0 ns/op	51690.63 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     482	    122783 ns/op	  82.05 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2868	     20569 ns/op	 489.76 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2989	     19929 ns/op	 505.49 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  269233	       220.3 ns/op	45736.77 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  305181	       195.6 ns/op	51511.40 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     981	     60604 ns/op	 166.42 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3733	     15935 ns/op	 632.95 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3843	     15474 ns/op	 651.80 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3734	     15940 ns/op	 632.76 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  305044	       196.0 ns/op	51458.68 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2004028 ns/op	   9.98 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2656683 ns/op	   7.53 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15830438 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4630	     12517 ns/op	1597.77 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1362	     43472 ns/op	  23.46 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4245	     14825 ns/op	  68.80 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6244 ns/op	 163.36 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1102	     54245 ns/op	  18.80 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2463	     23565 ns/op	  43.29 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1750	     35022 ns/op	  29.12 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2052	     28795 ns/op	  35.42 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     148	    400714 ns/op	  25.03 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     441	    134712 ns/op	  74.46 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1060	     56995 ns/op	 175.98 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    693534 ns/op	  14.46 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     256	    231905 ns/op	  43.25 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     177	    337618 ns/op	  29.71 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     180	    331852 ns/op	  30.22 MB/s
+BenchmarkInTurn/100-10                       	    1504	     37676 ns/op	 589.23 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194067 ns/op	1143.93 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4936797	        12.11 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	34821304	         1.546 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  749530	        79.86 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 5966191	         9.646 ns/op
+BenchmarkLarge/1000/Words/100-10             	  283237	       207.6 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8670	      6915 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4957498	        12.10 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	35973918	         1.537 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  748596	        79.91 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 6034749	         9.682 ns/op
+BenchmarkLarge/3000/Words/100-10             	  236563	       234.9 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8389	      7114 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4959258	        12.09 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	35959537	         1.536 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  747391	        79.59 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6027146	         9.680 ns/op
+BenchmarkLarge/5000/Words/100-10             	  188485	       271.4 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8108	      7161 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8132	      7149 ns/op	 587.49 MB/s	         1.702 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   65564	       818.6 ns/op	 476.40 MB/s	         2.099 ns/B
+BenchmarkCerulean/digit-led-10               	    6771	      8440 ns/op	 379.15 MB/s	         2.637 ns/B
+BenchmarkCerulean/currency-led-10            	   32100	      1847 ns/op	1732.62 MB/s	         0.5772 ns/B
+BenchmarkCerulean/html-tags-10               	    9360	      6661 ns/op	 623.05 MB/s	         1.605 ns/B
+BenchmarkCerulean/style-attribute-10         	   22623	      2644 ns/op	1853.22 MB/s	         0.5396 ns/B
+BenchmarkCerulean/letters-10                 	    3494	     17238 ns/op	  87.02 MB/s	        11.49 ns/B
+BenchmarkCerulean/title-word-battery-10      	  806812	        62.10 ns/op	 434.76 MB/s	         2.300 ns/B
+BenchmarkCerulean/user-agent-words-10        	  236444	       215.9 ns/op	 500.15 MB/s	         1.999 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  731224	        81.54 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5832225	         9.775 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9867	      5765 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   86637	       682.1 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  722056	        82.55 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5956442	         9.782 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    4678	     11606 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5552 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  717595	        82.66 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5793532	         9.753 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	     456	    116941 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    3272	     19494 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  717667	        82.42 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5755602	         9.752 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	     100	    517473 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1736	     97676 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  718885	        82.61 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5901686	         9.920 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    8394	      7044 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    864485 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   42638	      1402 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1399	     42272 ns/op
+BenchmarkBuiltinGsub-10          	    8010	      7746 ns/op
+BenchmarkRegexMatch-10           	  104862	       568.8 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    595540 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     390	    131658 ns/op	     107 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    372275 ns/op	     340 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     429	    139251 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3996	     14809 ns/op	       9 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      51	   1065476 ns/op
+BenchmarkCRSSimplePOST-10    	      48	   1143786 ns/op	  603065 B/op	    6946 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      73	    754848 ns/op	  391345 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      49	   1161956 ns/op	  709909 B/op	    6400 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      67	    843968 ns/op	  326392 B/op	    5722 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     122	    482736 ns/op	  201587 B/op	    3879 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      69	    839446 ns/op	  406961 B/op	    6068 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      75	    790873 ns/op	  358335 B/op	    5986 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      67	    886966 ns/op	  436950 B/op	    6658 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    738595 ns/op	  334370 B/op	    5505 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      81	    719307 ns/op	  339499 B/op	    5727 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    759907 ns/op	  388135 B/op	    6030 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      92	    632637 ns/op	  288830 B/op	    5495 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      84	    691947 ns/op	  343653 B/op	    5743 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      80	    733244 ns/op	  380562 B/op	    5267 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 638778708 ns/op
+BenchmarkOneProcessor/net 1 217808792 ns/op
+BenchmarkScanWall 1 185686667 ns/op
+BenchmarkScanCPU 1 1034924000 ns/op
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown
+cpu: Apple M1 Max
+BenchmarkFind-10                            	  541311	       102.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllNoMatches-10                	 1000000	        54.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindAllTenMatches-10               	   55651	      1040 ns/op	     761 B/op	       6 allocs/op
+BenchmarkFindString-10                      	  583822	       103.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFindSubmatch-10                    	  493674	       116.1 ns/op	      48 B/op	       1 allocs/op
+BenchmarkFindStringSubmatch-10              	  519592	       114.2 ns/op	      32 B/op	       1 allocs/op
+BenchmarkLiteral-10                         	 7056643	         8.483 ns/op
+BenchmarkNotLiteral-10                      	  971136	        58.00 ns/op
+BenchmarkMatchClass-10                      	  724090	        75.87 ns/op
+BenchmarkMatchClass_InRange-10              	  738878	        75.97 ns/op
+BenchmarkReplaceAll-10                      	  147122	       388.7 ns/op
+BenchmarkAnchoredLiteralShortNonMatch-10    	 2606565	        23.03 ns/op
+BenchmarkAnchoredLiteralLongNonMatch-10     	 2562796	        22.97 ns/op
+BenchmarkAnchoredShortMatch-10              	 1307457	        46.15 ns/op
+BenchmarkAnchoredLongMatch-10               	 1305306	        45.94 ns/op
+BenchmarkOnePassShortA-10                   	  261669	       228.8 ns/op
+BenchmarkNotOnePassShortA-10                	 1309342	        45.90 ns/op
+BenchmarkOnePassShortB-10                   	  339982	       177.2 ns/op
+BenchmarkNotOnePassShortB-10                	 1307516	        45.80 ns/op
+BenchmarkOnePassLongPrefix-10               	 1499421	        40.05 ns/op
+BenchmarkOnePassLongNotPrefix-10            	  459241	       129.7 ns/op
+BenchmarkMatchParallelShared-10             	 8316920	         6.778 ns/op
+BenchmarkMatchParallelCopied-10             	 8618986	         6.831 ns/op
+BenchmarkQuoteMetaAll-10                    	 1940371	        29.31 ns/op	 477.58 MB/s
+BenchmarkQuoteMetaNone-10                   	 2901792	        20.61 ns/op	1261.37 MB/s
+BenchmarkCompile/Onepass-10                 	   34662	      1683 ns/op	    4168 B/op	      51 allocs/op
+BenchmarkCompile/Medium-10                  	   14949	      3948 ns/op	    9840 B/op	     111 allocs/op
+BenchmarkCompile/Hard-10                    	    1646	     37345 ns/op	   90712 B/op	     424 allocs/op
+BenchmarkMatch/Easy0/16-10                  	28143684	         2.143 ns/op	7464.49 MB/s
+BenchmarkMatch/Easy0/32-10                  	 2318212	        25.77 ns/op	1241.84 MB/s
+BenchmarkMatch/Easy0/1K-10                  	 2334906	        25.78 ns/op	39717.77 MB/s
+BenchmarkMatch/Easy0/32K-10                 	 2327227	        25.83 ns/op	1268383.11 MB/s
+BenchmarkMatch/Easy0/1M-10                  	 2343554	        25.72 ns/op	40760979.02 MB/s
+BenchmarkMatch/Easy0/32M-10                 	 2334637	        25.62 ns/op	1309930036.01 MB/s
+BenchmarkMatch/Easy0i/16-10                 	28089348	         2.134 ns/op	7497.50 MB/s
+BenchmarkMatch/Easy0i/32-10                 	 2343688	        25.79 ns/op	1240.78 MB/s
+BenchmarkMatch/Easy0i/1K-10                 	 2358996	        25.89 ns/op	39547.01 MB/s
+BenchmarkMatch/Easy0i/32K-10                	 2336193	        25.51 ns/op	1284720.48 MB/s
+BenchmarkMatch/Easy0i/1M-10                 	 2361417	        25.56 ns/op	41018455.17 MB/s
+BenchmarkMatch/Easy0i/32M-10                	 2357988	        25.47 ns/op	1317311167.74 MB/s
+BenchmarkMatch/Easy1/16-10                  	28114026	         2.133 ns/op	7501.78 MB/s
+BenchmarkMatch/Easy1/32-10                  	 2325982	        25.84 ns/op	1238.42 MB/s
+BenchmarkMatch/Easy1/1K-10                  	 2335773	        25.87 ns/op	39577.39 MB/s
+BenchmarkMatch/Easy1/32K-10                 	 2339462	        25.73 ns/op	1273543.04 MB/s
+BenchmarkMatch/Easy1/1M-10                  	 2341508	        25.91 ns/op	40471333.46 MB/s
+BenchmarkMatch/Easy1/32M-10                 	 2344756	        25.66 ns/op	1307508081.65 MB/s
+BenchmarkMatch/Medium/16-10                 	27285129	         2.135 ns/op	7494.84 MB/s
+BenchmarkMatch/Medium/32-10                 	 2350348	        25.54 ns/op	1253.08 MB/s
+BenchmarkMatch/Medium/1K-10                 	 2358238	        25.43 ns/op	40264.32 MB/s
+BenchmarkMatch/Medium/32K-10                	 2356744	        25.60 ns/op	1280058.80 MB/s
+BenchmarkMatch/Medium/1M-10                 	 2362448	        25.67 ns/op	40843085.31 MB/s
+BenchmarkMatch/Medium/32M-10                	 2354367	        25.60 ns/op	1310836077.42 MB/s
+BenchmarkMatch/Hard/16-10                   	28126098	         2.132 ns/op	7504.65 MB/s
+BenchmarkMatch/Hard/32-10                   	 2354491	        25.46 ns/op	1256.79 MB/s
+BenchmarkMatch/Hard/1K-10                   	 2353837	        25.56 ns/op	40059.51 MB/s
+BenchmarkMatch/Hard/32K-10                  	 2332093	        25.62 ns/op	1279180.40 MB/s
+BenchmarkMatch/Hard/1M-10                   	 2348550	        25.47 ns/op	41168076.44 MB/s
+BenchmarkMatch/Hard/32M-10                  	 2357112	        25.44 ns/op	1318781429.89 MB/s
+BenchmarkMatch/Hard1/16-10                  	 1581390	        38.00 ns/op	 421.05 MB/s
+BenchmarkMatch/Hard1/32-10                  	 1000000	        53.19 ns/op	 601.60 MB/s
+BenchmarkMatch/Hard1/1K-10                  	   62410	       963.8 ns/op	1062.50 MB/s
+BenchmarkMatch/Hard1/32K-10                 	    1022	     53689 ns/op	 610.33 MB/s
+BenchmarkMatch/Hard1/1M-10                  	      26	   2136019 ns/op	 490.90 MB/s
+BenchmarkMatch/Hard1/32M-10                 	       1	  69116959 ns/op	 485.47 MB/s
+BenchmarkMatch_onepass_regex/16-10          	  362300	       165.2 ns/op	  96.84 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32-10          	  201145	       298.3 ns/op	 107.28 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1K-10          	    6727	      8564 ns/op	 119.57 MB/s	       0 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32K-10         	     219	    273039 ns/op	 120.01 MB/s	       6 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/1M-10          	       6	   8725452 ns/op	 120.17 MB/s	     236 B/op	       0 allocs/op
+BenchmarkMatch_onepass_regex/32M-10         	       1	 279611291 ns/op	 120.00 MB/s	    1416 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/goown/syntax
+cpu: Apple M1 Max
+BenchmarkEmptyOpContext-10    	  630721	        91.92 ns/op
+BenchmarkIsWordChar-10        	  547444	       109.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/jpg/regatta/bench/cases
+cpu: Apple M1 Max
+BenchmarkCompile/Literal-10     	   40470	      1443 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompile/OnePass-10     	   13701	      4376 ns/op	    9960 B/op	     120 allocs/op
+BenchmarkCompile/Date-10        	   30668	      1948 ns/op	    5672 B/op	      43 allocs/op
+BenchmarkCompile/Email-10       	   38106	      1557 ns/op	    3240 B/op	      34 allocs/op
+BenchmarkCompile/FoldWord-10    	   31218	      1920 ns/op	    4440 B/op	      33 allocs/op
+BenchmarkCompile/KeyValue-10    	    7153	      8720 ns/op	   24152 B/op	     161 allocs/op
+BenchmarkCompile/Unicode-10     	    7935	      8571 ns/op	   27272 B/op	      35 allocs/op
+BenchmarkCompile/WordList-10    	   10000	      5362 ns/op	   15376 B/op	      64 allocs/op
+BenchmarkCompileAndSearch/Literal-10         	   41158	      1473 ns/op	    3752 B/op	      23 allocs/op
+BenchmarkCompileAndSearch/OnePass-10         	   13476	      4450 ns/op	    9964 B/op	     120 allocs/op
+BenchmarkCompileAndSearch/Date-10            	   20707	      2905 ns/op	    5747 B/op	      43 allocs/op
+BenchmarkCompileAndSearch/Email-10           	   20700	      2871 ns/op	    3268 B/op	      34 allocs/op
+BenchmarkCompileAndSearch/FoldWord-10        	   10000	      5261 ns/op	    4488 B/op	      33 allocs/op
+BenchmarkCompileAndSearch/KeyValue-10        	    5769	     11460 ns/op	   24374 B/op	     161 allocs/op
+BenchmarkCompileAndSearch/Unicode-10         	    6496	     10283 ns/op	   27597 B/op	      35 allocs/op
+BenchmarkCompileAndSearch/WordList-10        	    5911	     10603 ns/op	   15517 B/op	      64 allocs/op
+BenchmarkFirstSearch/Literal-10              	   30675	      1954 ns/op
+BenchmarkFirstSearch/OnePass-10              	    6272	      9717 ns/op
+BenchmarkFirstSearch/Date-10                 	      78	    742278 ns/op
+BenchmarkFirstSearch/Email-10                	      50	   1180353 ns/op
+BenchmarkFirstSearch/FoldWord-10             	      18	   3150972 ns/op
+BenchmarkFirstSearch/KeyValue-10             	      20	   2853463 ns/op
+BenchmarkFirstSearch/Unicode-10              	      52	   1088989 ns/op
+BenchmarkFirstSearch/WordList-10             	      12	   4875778 ns/op
+BenchmarkSearch/Literal/100/hit-10           	 2461028	        24.28 ns/op	4119.09 MB/s
+BenchmarkSearch/Literal/100/miss-10          	 5859112	        10.28 ns/op	9724.72 MB/s
+BenchmarkSearch/Literal/10000/hit-10         	  576969	       103.7 ns/op	96474.71 MB/s
+BenchmarkSearch/Literal/10000/miss-10        	  360820	       166.2 ns/op	60172.69 MB/s
+BenchmarkSearch/OnePass/100/hit-10           	  793081	        74.31 ns/op	1345.76 MB/s
+BenchmarkSearch/OnePass/100/miss-10          	  800800	        74.38 ns/op	1344.39 MB/s
+BenchmarkSearch/OnePass/10000/hit-10         	  790644	        74.30 ns/op	134598.04 MB/s
+BenchmarkSearch/OnePass/10000/miss-10        	  800488	        74.31 ns/op	134573.02 MB/s
+BenchmarkSearch/Date/100/hit-10              	  275344	       211.8 ns/op	 472.09 MB/s
+BenchmarkSearch/Date/100/miss-10             	 1739692	        34.47 ns/op	2900.82 MB/s
+BenchmarkSearch/Date/10000/hit-10            	  210086	       278.7 ns/op	35875.11 MB/s
+BenchmarkSearch/Date/10000/miss-10           	  317312	       188.6 ns/op	53011.09 MB/s
+BenchmarkSearch/Email/100/hit-10             	  365259	       152.9 ns/op	 653.91 MB/s
+BenchmarkSearch/Email/100/miss-10            	 1567034	        38.42 ns/op	2602.83 MB/s
+BenchmarkSearch/Email/10000/hit-10           	  281118	       210.9 ns/op	47420.83 MB/s
+BenchmarkSearch/Email/10000/miss-10          	  305271	       195.0 ns/op	51291.93 MB/s
+BenchmarkSearch/FoldWord/100/hit-10          	  359173	       153.5 ns/op	 651.47 MB/s
+BenchmarkSearch/FoldWord/100/miss-10         	  373220	       152.8 ns/op	 654.34 MB/s
+BenchmarkSearch/FoldWord/10000/hit-10        	    4648	     12694 ns/op	 787.79 MB/s
+BenchmarkSearch/FoldWord/10000/miss-10       	    4645	     12705 ns/op	 787.09 MB/s
+BenchmarkSearch/KeyValue/100/hit-10          	  112842	       521.3 ns/op	 191.83 MB/s
+BenchmarkSearch/KeyValue/100/miss-10         	  458744	       117.2 ns/op	 853.40 MB/s
+BenchmarkSearch/KeyValue/10000/hit-10        	   10000	      5439 ns/op	1838.45 MB/s
+BenchmarkSearch/KeyValue/10000/miss-10       	    5880	      9929 ns/op	1007.16 MB/s
+BenchmarkSearch/Unicode/100/hit-10           	  461685	       109.7 ns/op	 911.46 MB/s
+BenchmarkSearch/Unicode/100/miss-10          	  572882	        87.63 ns/op	1141.21 MB/s
+BenchmarkSearch/Unicode/10000/hit-10         	   18738	      3196 ns/op	3128.78 MB/s
+BenchmarkSearch/Unicode/10000/miss-10        	    8004	      6260 ns/op	1597.37 MB/s
+BenchmarkSearch/WordList/100/hit-10          	  378538	       143.7 ns/op	 696.11 MB/s
+BenchmarkSearch/WordList/100/miss-10         	  293876	       181.9 ns/op	 549.69 MB/s
+BenchmarkSearch/WordList/10000/hit-10        	    8289	      6864 ns/op	1456.78 MB/s
+BenchmarkSearch/WordList/10000/miss-10       	    4315	     13595 ns/op	 735.54 MB/s
+BenchmarkNotASCII/French/Words-10            	     416	    142281 ns/op	  70.85 MB/s
+BenchmarkNotASCII/French/Dot-10              	    3528	     16887 ns/op	 596.91 MB/s
+BenchmarkNotASCII/French/FoldMiss-10         	    3465	     16631 ns/op	 606.08 MB/s
+BenchmarkNotASCII/French/Class-10            	  305342	       194.9 ns/op	51714.69 MB/s
+BenchmarkNotASCII/French/ASCIIMiss-10        	  305868	       194.9 ns/op	51719.05 MB/s
+BenchmarkNotASCII/Russian/Words-10           	     480	    123774 ns/op	  81.39 MB/s
+BenchmarkNotASCII/Russian/Dot-10             	    2894	     20574 ns/op	 489.65 MB/s
+BenchmarkNotASCII/Russian/FoldMiss-10        	    2990	     19904 ns/op	 506.13 MB/s
+BenchmarkNotASCII/Russian/Class-10           	  271461	       220.4 ns/op	45702.27 MB/s
+BenchmarkNotASCII/Russian/ASCIIMiss-10       	  303560	       196.6 ns/op	51233.32 MB/s
+BenchmarkNotASCII/Japanese/Words-10          	     986	     60281 ns/op	 167.32 MB/s
+BenchmarkNotASCII/Japanese/Dot-10            	    3729	     15935 ns/op	 632.95 MB/s
+BenchmarkNotASCII/Japanese/FoldMiss-10       	    3836	     15472 ns/op	 651.89 MB/s
+BenchmarkNotASCII/Japanese/Class-10          	    3720	     15959 ns/op	 632.00 MB/s
+BenchmarkNotASCII/Japanese/ASCIIMiss-10      	  302050	       197.0 ns/op	51198.52 MB/s
+BenchmarkManyStates/Tail12-10                	      28	   2008754 ns/op	   9.96 MB/s
+BenchmarkManyStates/Tail20-10                	      21	   2663712 ns/op	   7.51 MB/s
+BenchmarkManyStates/Counted-10               	       4	  15833271 ns/op	   1.26 MB/s
+BenchmarkManyStates/Words-10                 	    4626	     12518 ns/op	1597.66 MB/s
+BenchmarkDenseMatches/Letter/1000-10         	    1401	     43573 ns/op	  23.41 MB/s
+BenchmarkDenseMatches/Word/1000-10           	    4244	     15014 ns/op	  67.94 MB/s
+BenchmarkDenseMatches/Space/1000-10          	   10000	      6186 ns/op	 164.89 MB/s
+BenchmarkDenseMatches/Empty/1000-10          	    1086	     54454 ns/op	  18.73 MB/s
+BenchmarkDenseMatches/Boundary/1000-10       	    2470	     23801 ns/op	  42.85 MB/s
+BenchmarkDenseMatches/Pair/1000-10           	    1738	     34815 ns/op	  29.30 MB/s
+BenchmarkDenseMatches/Replace/1000-10        	    2061	     28838 ns/op	  35.37 MB/s
+BenchmarkDenseMatches/Letter/10000-10        	     147	    405769 ns/op	  24.72 MB/s
+BenchmarkDenseMatches/Word/10000-10          	     447	    134435 ns/op	  74.61 MB/s
+BenchmarkDenseMatches/Space/10000-10         	    1040	     57518 ns/op	 174.38 MB/s
+BenchmarkDenseMatches/Empty/10000-10         	     100	    692773 ns/op	  14.48 MB/s
+BenchmarkDenseMatches/Boundary/10000-10      	     258	    232729 ns/op	  43.10 MB/s
+BenchmarkDenseMatches/Pair/10000-10          	     176	    340180 ns/op	  29.48 MB/s
+BenchmarkDenseMatches/Replace/10000-10       	     180	    331272 ns/op	  30.28 MB/s
+BenchmarkInTurn/100-10                       	    1508	     37535 ns/op	 591.44 MB/s
+BenchmarkInTurn/1000-10                      	     306	    194745 ns/op	1139.95 MB/s
+BenchmarkLarge/1000/Prefix/100-10            	 4957704	        12.16 ns/op
+BenchmarkLarge/1000/Prefix/100/Together-10   	35955055	         1.585 ns/op
+BenchmarkLarge/1000/Prefix/4000-10           	  747624	        79.09 ns/op
+BenchmarkLarge/1000/Prefix/4000/Together-10  	 6067500	         9.711 ns/op
+BenchmarkLarge/1000/Words/100-10             	  281481	       207.9 ns/op
+BenchmarkLarge/1000/Words/4000-10            	    8666	      6943 ns/op
+BenchmarkLarge/3000/Prefix/100-10            	 4957311	        12.18 ns/op
+BenchmarkLarge/3000/Prefix/100/Together-10   	34370816	         1.541 ns/op
+BenchmarkLarge/3000/Prefix/4000-10           	  747391	        79.92 ns/op
+BenchmarkLarge/3000/Prefix/4000/Together-10  	 5982103	         9.652 ns/op
+BenchmarkLarge/3000/Words/100-10             	  237118	       234.0 ns/op
+BenchmarkLarge/3000/Words/4000-10            	    8379	      7116 ns/op
+BenchmarkLarge/5000/Prefix/100-10            	 4958198	        12.16 ns/op
+BenchmarkLarge/5000/Prefix/100/Together-10   	36626301	         1.531 ns/op
+BenchmarkLarge/5000/Prefix/4000-10           	  747818	        79.36 ns/op
+BenchmarkLarge/5000/Prefix/4000/Together-10  	 6000349	         9.653 ns/op
+BenchmarkLarge/5000/Words/100-10             	  197103	       267.9 ns/op
+BenchmarkLarge/5000/Words/4000-10            	    8140	      7155 ns/op
+BenchmarkCerulean/big-alternation-NFA-10     	    8208	      7077 ns/op	 593.51 MB/s	         1.685 ns/B
+BenchmarkCerulean/phrase-battery-reject-10   	   65899	       887.1 ns/op	 439.63 MB/s	         2.275 ns/B
+BenchmarkCerulean/digit-led-10               	    6758	      8502 ns/op	 376.38 MB/s	         2.657 ns/B
+BenchmarkCerulean/currency-led-10            	   30398	      1920 ns/op	1666.86 MB/s	         0.5999 ns/B
+BenchmarkCerulean/html-tags-10               	    8893	      6564 ns/op	 632.28 MB/s	         1.582 ns/B
+BenchmarkCerulean/style-attribute-10         	   21988	      2637 ns/op	1858.50 MB/s	         0.5381 ns/B
+BenchmarkCerulean/letters-10                 	    3249	     17312 ns/op	  86.65 MB/s	        11.54 ns/B
+BenchmarkCerulean/title-word-battery-10      	  989810	        60.66 ns/op	 445.10 MB/s	         2.247 ns/B
+BenchmarkCerulean/user-agent-words-10        	  261393	       230.8 ns/op	 467.93 MB/s	         2.137 ns/B
+BenchmarkLargeInTurn/60x30/Prefix-10         	  732750	        81.18 ns/op
+BenchmarkLargeInTurn/60x30/Prefix/Together-10         	 5756499	         9.879 ns/op
+BenchmarkLargeInTurn/60x30/Words-10                   	    9865	      5767 ns/op
+BenchmarkLargeInTurn/60x30/Words/Together-10          	   86817	       680.4 ns/op
+BenchmarkLargeInTurn/200x30/Prefix-10                 	  712376	        82.75 ns/op
+BenchmarkLargeInTurn/200x30/Prefix/Together-10        	 5954398	        10.04 ns/op
+BenchmarkLargeInTurn/200x30/Words-10                  	    4693	     11585 ns/op
+BenchmarkLargeInTurn/200x30/Words/Together-10         	   10000	      5349 ns/op
+BenchmarkLargeInTurn/60x100/Prefix-10                 	  716916	        82.57 ns/op
+BenchmarkLargeInTurn/60x100/Prefix/Together-10        	 5848333	         9.772 ns/op
+BenchmarkLargeInTurn/60x100/Words-10                  	     470	    120826 ns/op
+BenchmarkLargeInTurn/60x100/Words/Together-10         	    3375	     19300 ns/op
+BenchmarkLargeInTurn/20x300/Prefix-10                 	  717595	        82.58 ns/op
+BenchmarkLargeInTurn/20x300/Prefix/Together-10        	 5782296	         9.834 ns/op
+BenchmarkLargeInTurn/20x300/Words-10                  	    6849	      8057 ns/op
+BenchmarkLargeInTurn/20x300/Words/Together-10         	    1538	     96489 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix-10                 	  718383	        82.83 ns/op
+BenchmarkLargeInTurn/5x1000/Prefix/Together-10        	 5861784	        10.00 ns/op
+BenchmarkLargeInTurn/5x1000/Words-10                  	    2934	     17856 ns/op
+BenchmarkLargeInTurn/5x1000/Words/Together-10         	     100	    774413 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/benhoyt/goawk/interp
+cpu: Apple M1 Max
+BenchmarkBuiltinMatch-10         	   41952	      1406 ns/op
+BenchmarkBuiltinSplitRegex-10    	    1419	     41360 ns/op
+BenchmarkBuiltinGsub-10          	    8496	      7600 ns/op
+BenchmarkRegexMatch-10           	  105344	       567.2 ns/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/internal/operators
+cpu: Apple M1 Max
+BenchmarkCRSPrefilterVsRegex/regex_only/SQLi-10         	      99	    599614 ns/op	     507 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/XSS-10          	     398	    131968 ns/op	     149 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/RCE-10          	     158	    370743 ns/op	     341 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/PHP-10          	     429	    138422 ns/op	      92 B/op	       0 allocs/op
+BenchmarkCRSPrefilterVsRegex/regex_only/LFI-10          	    3974	     14759 ns/op	      10 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/corazawaf/coraza/v3/testing/coreruleset
+cpu: Apple M1 Max
+BenchmarkCRSSimpleGET-10     	      50	   1069034 ns/op
+BenchmarkCRSSimplePOST-10    	      48	   1149602 ns/op	  606362 B/op	    6948 allocs/op
+BenchmarkCRSPrefilter/Benign/APICall-10         	      74	    759021 ns/op	  390722 B/op	    5290 allocs/op
+BenchmarkCRSPrefilter/Benign/FormSubmission-10  	      49	   1166872 ns/op	  714113 B/op	    6402 allocs/op
+BenchmarkCRSPrefilter/Benign/FileUpload-10      	      67	    845360 ns/op	  326394 B/op	    5722 allocs/op
+BenchmarkCRSPrefilter/Benign/StaticAsset-10     	     123	    481535 ns/op	  201550 B/op	    3879 allocs/op
+BenchmarkCRSPrefilter/Benign/GraphQL-10         	      69	    839801 ns/op	  405351 B/op	    6068 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_QueryString-10         	      73	    790491 ns/op	  357622 B/op	    5983 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Body-10                	      64	    894827 ns/op	  427902 B/op	    6651 allocs/op
+BenchmarkCRSPrefilter/Attack/SQLi_Header-10              	      79	    738093 ns/op	  338729 B/op	    5510 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_QueryString-10          	      81	    722068 ns/op	  339951 B/op	    5727 allocs/op
+BenchmarkCRSPrefilter/Attack/XSS_Body-10                 	      76	    763344 ns/op	  384670 B/op	    6026 allocs/op
+BenchmarkCRSPrefilter/Attack/PathTraversal-10            	      93	    637276 ns/op	  290498 B/op	    5496 allocs/op
+BenchmarkCRSPrefilter/Attack/CMDi_Body-10                	      85	    689813 ns/op	  344094 B/op	    5744 allocs/op
+BenchmarkCRSPrefilter/Mixed/90Benign_10Attack-10         	      80	    736670 ns/op	  380562 B/op	    5267 allocs/op
+PASS
+pkg: gitleaks
+BenchmarkOneProcessor/crypto 1 703850667 ns/op
+BenchmarkOneProcessor/net 1 222660459 ns/op
+BenchmarkScanWall 1 233427625 ns/op
+BenchmarkScanCPU 1 1078459000 ns/op

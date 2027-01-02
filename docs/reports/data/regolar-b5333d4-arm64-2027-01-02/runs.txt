@@ -1,0 +1,263 @@
+## check run -engines regolar -seed 20270104 -for 5m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 55064
+700437745 cases in 301.8s: 30963045 in turn with other patterns, 239363200 from 8 goroutines at once
+1156849 patterns, 160408 refused by Go, 21 with its own bug. Sources: att 36267, every part 36240, generated 404300, go-exhaustive 36039, go-tables 36271, icu 36102, mutated 231399, old failures 33, pcre2 36034, python 36002, rust 35943, shapes 232219. Modes: longest 231503, perl 809840, posix 115506
+7787006 texts: 5253178 matched, 967958 nearly matched, 1565870 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own              140087549            0           0           0            0            0            0            0
+own-all          140087549            0           0        1121            0            0            0            0
+own-pause        140087549            0           0        1121            0            0            0            0
+own-tiny         140087549            0           0        1121            0            0            0            0
+own-evict        140087549            0           0        1120            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                 88967132        8787980          395     27315108    250871059          868       311398
+own-all            255182914       48641226         4367         6552     94807665        11371      3982976
+own-pause          245374789       48551504        22566       625245     89600315        38284      3853035
+own-tiny           255185266       48641269          404         8120     94807665     82162632      3880522
+own-evict          253111062       48013865       591604      2118529     94807665      1380926      6287779
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -long -for 4m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 6930
+12856360 cases in 242.4s: 3257220 in turn with other patterns, 2697360 from 8 goroutines at once
+105739 patterns, 14608 refused by Go, 7 with its own bug. Sources: att 3308, every part 3275, generated 36794, go-exhaustive 3257, go-tables 3304, icu 3381, many states 95, many threads 177, mutated 21315, old failures 33, pcre2 3230, python 3283, rust 3160, shapes 21127. Modes: longest 21299, perl 73951, posix 10489
+273757 texts: 206348 matched, 40449 nearly matched, 26960 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own                2571272            0           0           0            0            0            0            0
+own-all            2571272            0           0         984            0            0            0            0
+own-pause          2571272            0           0         984            0            0            0            0
+own-tiny           2571272            0           0         984            0            0            0            0
+own-evict          2571272            0           0         984            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                241035499       36263785          403       341965    173794894          665       153199
+own-all            298252304       68371181          729          244     99094969         1099       206793
+own-pause          291758335       68252745         3510       280405     94217836        10162       201544
+own-tiny           298252738       68371456            7          257     99094969     35684289       210073
+own-evict          297470794       68205100        54109       894455     99094969        98480       459235
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -long -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -states -for 3m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 681
+1361400 cases in 182.1s: 321810 in turn with other patterns, 339600 from 8 goroutines at once
+10435 patterns, 949 refused by Go, 5 with its own bug. Sources: many states 10379, many threads 23, old failures 33. Modes: longest 2013, perl 7326, posix 1096
+28510 texts: 18557 matched, 6197 nearly matched, 3756 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own                 272280            0           0           0            0            0            0            0
+own-all             272280            0           0         984            0            0            0            0
+own-pause           272280            0           0         984            0            0            0            0
+own-tiny            272280            0           0         984            0            0            0            0
+own-evict           272280            0           0         984            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  1186144         228669        18437       386911       909420        19087        43163
+own-all              1473613         361226        38062          108       855845        38798        51805
+own-pause             604159          57283        18521      1193046       855845        19632        27834
+own-tiny             1499240         373710            5           54       855845    111922153        29645
+own-evict            1186500         252230       429017         5262       855845       432755        70805
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -states -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -large -for 3m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 329
+791075 cases in 215.4s: 137555 in turn with other patterns, 191920 from 8 goroutines at once
+5313 patterns, 5 refused by Go, 5 with its own bug. Sources: deep nesting 340, long lists 1374, long repeats 1290, long words 641, many groups 296, many kinds of character 1339, old failures 33. Modes: longest 1061, perl 4241, posix 11
+21222 texts: 12632 matched, 2915 nearly matched, 5675 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own                 158215            0           0           0            0            0            0            0
+own-all             158215            0           0         984            0            0            0            0
+own-pause           158215            0           0         984            0            0            0            0
+own-tiny            158215            0           0         984            0            0            0            0
+own-evict           158215            0           0         984            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   144638          11075          335       371193       299394        17550          815
+own-all               465112          75747        14403         5010       278506        16233        26946
+own-pause             421202          69528        12709        50305       277325        14748        25853
+own-tiny              477296          78027           22         4927       278506      7344834        21897
+own-evict             275279          32390        26389       226214       278506        42145        50652
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -large -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -jumps -for 4m
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 53055
+1140111660 cases in 240.0s: 26500825 in turn with other patterns, 124748880 from 8 goroutines at once
+848929 patterns, 5120 refused by Go, 5 with its own bug. Sources: old failures 33, words and jumps 848896. Modes: longest 170357, perl 678561, posix 11
+39375082 texts: 18354027 matched, 0 nearly matched, 21021055 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own              228022332            0           0           0            0            0            0            0
+own-all          228022332            0           0         983            0            0            0            0
+own-pause        228022332            0           0         983            0            0            0            0
+own-tiny         228022332            0           0         983            0            0            0            0
+own-evict        228022332            0           0         983            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                307195321         315637          213     57789372    124841447         1562      1009982
+own-all            430900921        1366734          674         3200     97234339         4985      2859320
+own-pause          415194130        1366735          673         3133     89132192         4798      2779927
+own-tiny           430901200        1366743          239         3347     97234339      9484819      2846005
+own-evict          430474542        1359140        75156       362691     97234339       553102      5124736
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -jumps -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -small
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 27503
+576934380 cases in 42.3s: 1000 in turn with other patterns, 85680 from 8 goroutines at once
+440093 patterns, 44405 refused by Go, 25 with its own bug. Sources: every part 9464, every range 2548, go-exhaustive 428048, old failures 33. Modes: longest 220041, perl 220041, posix 11
+22905566 texts: 6262810 matched, 0 nearly matched, 16642756 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own              115386876            0           0           0            0            0            0            0
+own-all          115386876            0           0        1034            0            0            0            0
+own-pause        115386876            0           0        1034            0            0            0            0
+own-tiny         115386876            0           0        1034            0            0            0            0
+own-evict        115386876            0           0        1034            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  1389534          12682            1      1025063    122783902            1         6467
+own-all             62357751         492178           27          573     63270365          791       718952
+own-pause           62198137         492172           37          564     63012066          787       717255
+own-tiny            62357776         492174           20          559     63270365       372185       719758
+own-evict           62317106         491368         2422        39633     63270365        53586       806061
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -small -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -hard -patterns .cache/tests
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 1879
+26442935 cases in 7.2s: 935935 in turn with other patterns, 8775960 from 8 goroutines at once
+30102 patterns, 5908 refused by Go, 5 with its own bug. Sources: att 6711, go-tables 3000, icu 1980, old failures 33, pcre2 9906, perl 3789, python 909, rust 3774. Modes: longest 10034, perl 10034, posix 10034
+365314 texts: 216273 matched, 26163 nearly matched, 122878 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own                5288587            0           0           0            0            0            0            0
+own-all            5288587            0           0         983            0            0            0            0
+own-pause          5288587            0           0         983            0            0            0            0
+own-tiny           5288587            0           0         983            0            0            0            0
+own-evict          5288587            0           0         983            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                   944260          29475            3       294245      9279294            3         3629
+own-all              4251026         580685          169          118      6826315          304        92425
+own-pause            3998642         580379          130         1585      6157914          308        86593
+own-tiny             4251156         580699           10          133      6826315       756196        91834
+own-evict            4230551         572792         4390        24265      6826315        13471       115382
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -hard -patterns '.cache/tests' -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines regolar -seed 20270104 -real -patterns .cache/github-regexp.csv
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 20270104, batches 0 to 8923
+105445590 cases in 25.3s: 4446860 in turn with other patterns, 38745840 from 8 goroutines at once
+142803 patterns, 32821 refused by Go, 5 with its own bug. Sources: dotnet 49914, old failures 33, public 92856. Modes: longest 47601, perl 47601, posix 47601
+1099642 texts: 603584 matched, 202757 nearly matched, 293301 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+own               21089118            0           0           0            0            0            0            0
+own-all           21089118            0           0         984            0            0            0            0
+own-pause         21089118            0           0         984            0            0            0            0
+own-tiny          21089118            0           0         984            0            0            0            0
+own-evict         21089118            0           0         983            0            0            0            0
+
+searches        DFA answered  DFA, + groups  DFA gave up    passed on DFA not used  cache reset    no start*
+own                  2743587         229819           51      2317199     25918575           82        24745
+own-all             11682446        1768766          503          606     20098260          988       400312
+own-pause           11182933        1758083         2134        43108     18778782         3453       381909
+own-tiny            11682545        1768824           52          900     20098260     19318128       392141
+own-evict           11460274        1699047       187144       105857     20098260       240666       607370
+* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.
+
+GO'S BUG, for example in own-all
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine own-all -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -real -patterns '.cache/github-regexp.csv' -engines own-all -seed 20270104 -first 2 -batches 1 -workers 1
+
+no other differences

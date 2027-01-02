@@ -1,0 +1,42 @@
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=263 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=208 gc=15
+zb7 P insts=781 nfaN=20 nfaMs=4
+zb7 P insts=554 nfaN=65 nfaMs=200
+zc4 Z made=66 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333853 dfaN=54174 dfaMB=1104 dfaMs=305 makeMs=1 btN=43323 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=232 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=230
+zcap Z made=66 drops=0 dropMB=0 notWarm=189 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333847 dfaN=54174 dfaMB=1104 dfaMs=302 makeMs=1 btN=43325 btKB=1059269 btMs=42 nfaN=122 nfaKB=822 nfaMs=256 gc=16
+zcap P insts=554 nfaN=106 nfaMs=254
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=261 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=208 gc=15
+zb7 P insts=554 nfaN=65 nfaMs=201
+zb7 P insts=781 nfaN=20 nfaMs=3
+zc4 Z made=67 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333887 dfaN=54174 dfaMB=1104 dfaMs=301 makeMs=1 btN=43323 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=248 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=247
+zcap Z made=66 drops=0 dropMB=0 notWarm=188 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333847 dfaN=54174 dfaMB=1104 dfaMs=300 makeMs=1 btN=43324 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=228 gc=16
+zcap P insts=554 nfaN=106 nfaMs=226
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=258 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=208 gc=15
+zb7 P insts=781 nfaN=20 nfaMs=3
+zb7 P insts=554 nfaN=65 nfaMs=201
+zc4 Z made=67 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333875 dfaN=54174 dfaMB=1104 dfaMs=302 makeMs=1 btN=43323 btKB=1059268 btMs=41 nfaN=122 nfaKB=822 nfaMs=181 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=179
+zcap Z made=67 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333927 dfaN=54174 dfaMB=1104 dfaMs=301 makeMs=1 btN=43323 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=258 gc=16
+zcap P insts=554 nfaN=106 nfaMs=257
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=265 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=210 gc=16
+zb7 P insts=781 nfaN=20 nfaMs=3
+zb7 P insts=554 nfaN=65 nfaMs=203
+zc4 Z made=67 drops=0 dropMB=0 notWarm=189 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333930 dfaN=54174 dfaMB=1104 dfaMs=307 makeMs=1 btN=43325 btKB=1059269 btMs=42 nfaN=122 nfaKB=822 nfaMs=251 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=249
+zcap Z made=66 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333853 dfaN=54174 dfaMB=1104 dfaMs=305 makeMs=1 btN=43323 btKB=1059268 btMs=43 nfaN=122 nfaKB=822 nfaMs=248 gc=16
+zcap P insts=554 nfaN=106 nfaMs=247
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=265 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=210 gc=15
+zb7 P insts=554 nfaN=65 nfaMs=203
+zb7 P insts=781 nfaN=20 nfaMs=3
+zc4 Z made=66 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333884 dfaN=54174 dfaMB=1104 dfaMs=307 makeMs=1 btN=43323 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=258 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=257
+zcap Z made=67 drops=0 dropMB=0 notWarm=187 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333917 dfaN=54174 dfaMB=1104 dfaMs=308 makeMs=1 btN=43323 btKB=1059268 btMs=43 nfaN=122 nfaKB=822 nfaMs=256 gc=16
+zcap P insts=554 nfaN=106 nfaMs=255
+zb7 Z made=42 drops=0 dropMB=0 notWarm=173 noRoom=0 rest=64 restKB=0 clears=52 giveUps=1 grow=0 steps=240950 dfaN=54061 dfaMB=1103 dfaMs=268 makeMs=0 btN=43067 btKB=767924 btMs=7 nfaN=29665 nfaKB=1475495 nfaMs=210 gc=15
+zb7 P insts=554 nfaN=65 nfaMs=203
+zb7 P insts=781 nfaN=20 nfaMs=3
+zc4 Z made=67 drops=0 dropMB=0 notWarm=188 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333922 dfaN=54174 dfaMB=1104 dfaMs=309 makeMs=1 btN=43324 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=263 gc=16
+zc4 P insts=554 nfaN=106 nfaMs=262
+zcap Z made=67 drops=0 dropMB=0 notWarm=188 noRoom=0 rest=104 restKB=0 clears=87 giveUps=2 grow=0 steps=333888 dfaN=54174 dfaMB=1104 dfaMs=305 makeMs=1 btN=43324 btKB=1059268 btMs=42 nfaN=122 nfaKB=822 nfaMs=249 gc=16
+zcap P insts=554 nfaN=106 nfaMs=247

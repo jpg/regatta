@@ -1,0 +1,42 @@
+zb7 Z made=24 drops=0 dropMB=0 notWarm=202 noRoom=0 rest=0 restKB=0 clears=7 giveUps=0 grow=0 steps=54149 dfaN=25374 dfaMB=477 dfaMs=80 makeMs=0 stepMs=28 btN=22811 btKB=505343 btMs=4 nfaN=13802 nfaKB=673607 nfaMs=5 gc=9
+zb7 Q bt n=22199 us=4374 
+zb7 Q dfa n=699 us=41233 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
+zb7 Q dfa n=575 us=10996 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zb7 Q dfa n=159 us=7017 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zb7 Q dfa n=21354 us=14747 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zb7 P insts=781 nfaN=21 nfaMs=4
+zc4 Z made=29 drops=0 dropMB=0 notWarm=181 noRoom=0 rest=0 restKB=0 clears=10 giveUps=0 grow=0 steps=61812 dfaN=25429 dfaMB=477 dfaMs=105 makeMs=0 stepMs=28 btN=21324 btKB=460210 btMs=8 nfaN=12 nfaKB=5 nfaMs=1 gc=10
+zc4 Q bt n=20773 us=8424 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q dfa n=159 us=12061 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zc4 Q dfa n=1048 us=1207 (?:gitleaks\.toml|(?i)\.(?:bmp|gif|jpe?g|png|svg|tiff?)$|(?i)\.(?:eot|
+zc4 Q dfa n=21365 us=19019 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q dfa n=574 us=19412 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zc4 Q dfa n=699 us=48378 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
+zb7 Z made=24 drops=0 dropMB=0 notWarm=202 noRoom=0 rest=0 restKB=0 clears=7 giveUps=0 grow=0 steps=54149 dfaN=25374 dfaMB=477 dfaMs=78 makeMs=0 stepMs=27 btN=22811 btKB=505343 btMs=4 nfaN=13802 nfaKB=673607 nfaMs=4 gc=9
+zb7 Q dfa n=159 us=6875 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zb7 Q bt n=22199 us=4173 
+zb7 Q dfa n=699 us=40167 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
+zb7 Q dfa n=21354 us=14389 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zb7 Q dfa n=575 us=10747 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zb7 P insts=781 nfaN=21 nfaMs=3
+zc4 Z made=39 drops=0 dropMB=0 notWarm=220 noRoom=0 rest=0 restKB=0 clears=9 giveUps=0 grow=0 steps=63038 dfaN=25429 dfaMB=477 dfaMs=103 makeMs=0 stepMs=28 btN=21363 btKB=460215 btMs=8 nfaN=11 nfaKB=3 nfaMs=1 gc=10
+zc4 Q bt n=20773 us=8295 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q dfa n=699 us=47423 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
+zc4 Q dfa n=21364 us=18784 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q dfa n=1048 us=1093 (?:gitleaks\.toml|(?i)\.(?:bmp|gif|jpe?g|png|svg|tiff?)$|(?i)\.(?:eot|
+zc4 Q dfa n=575 us=18647 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zc4 Q dfa n=159 us=12193 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zb7 Z made=24 drops=0 dropMB=0 notWarm=202 noRoom=0 rest=0 restKB=0 clears=7 giveUps=0 grow=0 steps=54149 dfaN=25374 dfaMB=477 dfaMs=78 makeMs=0 stepMs=27 btN=22811 btKB=505343 btMs=4 nfaN=13802 nfaKB=673607 nfaMs=4 gc=9
+zb7 Q bt n=22199 us=4155 
+zb7 Q dfa n=575 us=10740 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zb7 Q dfa n=159 us=6871 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zb7 Q dfa n=699 us=40211 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
+zb7 Q dfa n=21354 us=14390 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zb7 P insts=781 nfaN=21 nfaMs=3
+zc4 Z made=39 drops=0 dropMB=0 notWarm=220 noRoom=0 rest=0 restKB=0 clears=9 giveUps=0 grow=0 steps=63038 dfaN=25429 dfaMB=477 dfaMs=104 makeMs=0 stepMs=28 btN=21363 btKB=460215 btMs=8 nfaN=11 nfaKB=3 nfaMs=1 gc=9
+zc4 Q dfa n=159 us=11841 \b(ey[a-zA-Z0-9]{17,}\.ey[a-zA-Z0-9\/\\_-]{17,}\.(?:[a-zA-Z0-9\/\\_-]{
+zc4 Q dfa n=1048 us=1084 (?:gitleaks\.toml|(?i)\.(?:bmp|gif|jpe?g|png|svg|tiff?)$|(?i)\.(?:eot|
+zc4 Q dfa n=21364 us=18997 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q bt n=20773 us=8258 (?P<percent>%[0-9A-Fa-f]{2}(?:.*%[0-9A-Fa-f]{2})?)|(?P<unicode>(?:(?:U
+zc4 Q dfa n=575 us=19068 \b((?:hvs\.[\w-]{90,120}|s\.(?i:[a-z0-9]{24})))(?:[\x60'"\s;]|\\[nr]|$
+zc4 Q dfa n=699 us=47355 (?i)[\w.-]{0,50}?(?:access|auth|(?-i:[Aa]pi|API)|credential|creds|key|
