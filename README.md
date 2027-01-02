@@ -6,6 +6,8 @@ Regatta makes up patterns and texts, asks the engine and an unchanged copy of Go
 the answers. Each difference is made as small as it can and comes with a command that repeats it.
 [You can check an engine of your own](docs/your-own-engine.md), with one short file.
 
+For why it exists, and where its ideas come from, read [Why I built Regatta](docs/why.md).
+
 ## Try it
 
 It needs Go 1.27.5 or later.
