@@ -69,6 +69,7 @@ type Engine struct {
 	pkg          funcs
 	Hook         *hooked.Hook // nil if the engine is not Go's own
 	DFA          *cl.Hook     // nil if the engine is not CL 848107
+	Forced       bool         // searches even where Go would use its one-pass matcher: see gofault.go
 
 	// Global counts for the whole program what our own engine did, or is nil.
 	Global func() [7]int64
@@ -130,6 +131,7 @@ func hookedEngine(h *hooked.Hook) *Engine {
 	}
 	e := newEngine(compile(false), compile(true), hooked.MustCompile, hooked.MustCompilePOSIX, hooked.QuoteMeta, hooked.Match, hooked.MatchString, hooked.MatchReader)
 	e.Hook = h
+	e.Forced = h.Force == hooked.Backtrack || h.Force == hooked.NFA
 	return e
 }
 
@@ -139,6 +141,7 @@ func dfaEngine(h *cl.Hook) *Engine {
 	}
 	e := newEngine(compile(false), compile(true), cl.MustCompile, cl.MustCompilePOSIX, cl.QuoteMeta, cl.Match, cl.MatchString, cl.MatchReader)
 	e.DFA = h
+	e.Forced = h.All
 	return e
 }
 

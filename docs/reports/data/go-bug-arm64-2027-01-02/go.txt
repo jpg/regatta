@@ -1,0 +1,74 @@
+## check run -engines go -seed 1 -batches 14899
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 14898
+189815935 cases in 83.4s: 8433540 in turn with other patterns, 64807880 from 8 goroutines at once
+317255 patterns, 43759 refused by Go, 10 with its own bug. Sources: att 10027, every part 9894, generated 111063, go-exhaustive 9978, go-tables 9960, icu 9995, mutated 63090, old failures 33, pcre2 9879, python 9954, rust 9923, shapes 63459. Modes: longest 63391, perl 222413, posix 31451
+2112081 texts: 1423509 matched, 263675 nearly matched, 424897 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+go-auto           37963187            0           0           0      3339483      2347010     97393326      4401502
+go-onepass        37963187     21394656           0           0      3155568      2530925     97393326      4401502
+go-backtrack      37963187      1664623           0        1981            0       148132    104681454      2650259
+go-nfa            37963187            0           0        1981            0            0            0    107484211
+go-tiny           37963187            0           0           0      3339483      2347010     46462426     55332402
+
+GO'S BUG, for example in go-backtrack
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine go-backtrack -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -engines go-backtrack -seed 1 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines go -seed 1 -hard -patterns .cache/tests
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 1879
+26432565 cases in 7.0s: 935960 in turn with other patterns, 8766440 from 8 goroutines at once
+30102 patterns, 5908 refused by Go, 5 with its own bug. Sources: att 6711, go-tables 3000, icu 1980, old failures 33, pcre2 9906, perl 3789, python 909, rust 3774. Modes: longest 10034, perl 10034, posix 10034
+365314 texts: 216161 matched, 26764 nearly matched, 122389 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+go-auto            5286513            0           0           0       460208       629762     10106262       637704
+go-onepass         5286513      2866369           0           0       411838       678132     10106262       637704
+go-backtrack       5286513       204738           0        1967            0        27396     11246041       559033
+go-nfa             5286513            0           0        1967            0            0            0     11833454
+go-tiny            5286513            0           0           0       460208       629762      6735610      4008356
+
+GO'S BUG, for example in go-backtrack
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine go-backtrack -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -hard -patterns '.cache/tests' -engines go-backtrack -seed 1 -first 2 -batches 1 -workers 1
+
+no other differences
+
+## check run -engines go -seed 1 -small
+go1.27.5 darwin/arm64, reference Go 1.27.5, seed 1, batches 0 to 27503
+576934380 cases in 42.0s: 1000 in turn with other patterns, 85680 from 8 goroutines at once
+440093 patterns, 44405 refused by Go, 25 with its own bug. Sources: every part 9464, every range 2548, go-exhaustive 428048, old failures 33. Modes: longest 220041, perl 220041, posix 11
+22905566 texts: 6262810 matched, 0 nearly matched, 16642756 neither
+
+engine               cases     declined   different    Go's bug    too short     one-pass    backtrack          nfa
+go-auto          115386876            0           0           0     10717931     57290951     65584143      1061479
+go-onepass       115386876     52258903           0           0      3051163     64957719     65584143      1061479
+go-backtrack     115386876      1734497           0        2066            0       931917    132679517      1041571
+go-nfa           115386876            0           0        2066            0            0            0    134727558
+go-tiny          115386876            0           0           0     10717931     57290951     63331446      3314176
+
+GO'S BUG, for example in go-backtrack
+  pattern "^\\x{DC04}$", perl
+  method  FindStringSubmatchIndex
+  text    "\ufffd"
+  want    "[0 3 ] "
+  got     "nil "
+  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md
+  repeat  check one -engine go-backtrack -mode perl -method 'FindStringSubmatchIndex' -pattern '^\x{DC04}$' -e -text '\ufffd'
+  found   check run -small -engines go-backtrack -seed 1 -first 2 -batches 1 -workers 1
+
+no other differences

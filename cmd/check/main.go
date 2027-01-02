@@ -102,6 +102,9 @@ func run(args []string) {
 	}
 	if *asJSON {
 		s := summary{Cases: st.Cases, Seconds: st.Elapsed.Seconds(), Found: diffs, Reach: st.Reach}
+		for _, e := range st.Engines {
+			s.GoFault += e.GoFault
+		}
 		if err := json.NewEncoder(os.Stdout).Encode(s.quoted(strconv.QuoteToASCII)); err != nil {
 			fatal(err)
 		}
@@ -133,12 +136,12 @@ func engineNames(list string) (names []string) {
 func print(cfg check.Config, st *check.Stats, diffs []*check.Difference) {
 	fmt.Printf("%s %s/%s, reference Go 1.27.5, seed %d, batches %d to %d\n", runtime.Version(), runtime.GOOS, runtime.GOARCH, cfg.Seed, cfg.First, cfg.First+st.Batches-1)
 	fmt.Printf("%d cases in %.1fs: %d in turn with other patterns, %d from 8 goroutines at once\n", st.Cases, st.Elapsed.Seconds(), st.Sequence, st.Concurrent)
-	fmt.Printf("%d patterns, %d refused by Go, %d left out for its known fault. Sources: %s. Modes: %s\n", st.Patterns, st.Refused, st.GoFault, counts(st.Sources), counts(st.Modes))
+	fmt.Printf("%d patterns, %d refused by Go, %d with its own bug. Sources: %s. Modes: %s\n", st.Patterns, st.Refused, st.GoFault, counts(st.Sources), counts(st.Modes))
 	fmt.Printf("%d texts: %d matched, %d nearly matched, %d neither\n\n", st.Texts, st.Matched, st.Near, st.Other)
-	fmt.Printf("%-13s %12s %12s %11s %12s %12s %12s %12s\n", "engine", "cases", "declined", "different", "too short", "one-pass", "backtrack", "nfa")
+	fmt.Printf("%-13s %12s %12s %11s %11s %12s %12s %12s %12s\n", "engine", "cases", "declined", "different", "Go's bug", "too short", "one-pass", "backtrack", "nfa")
 	for _, name := range cfg.Engines {
 		e := st.Engines[name]
-		fmt.Printf("%-13s %12d %12d %11d %12d %12d %12d %12d\n", name, e.Cases, e.Declined, e.Differences, e.TooShort, e.Calls[1], e.Calls[2], e.Calls[3])
+		fmt.Printf("%-13s %12d %12d %11d %11d %12d %12d %12d %12d\n", name, e.Cases, e.Declined, e.Differences, e.GoFault, e.TooShort, e.Calls[1], e.Calls[2], e.Calls[3])
 	}
 	head := false
 	for _, name := range cfg.Engines {
@@ -153,9 +156,15 @@ func print(cfg check.Config, st *check.Stats, diffs []*check.Difference) {
 	if head {
 		fmt.Println("* For our own engine: DFAs dropped to make room. Passed on: the pattern had too little text for a DFA yet, or the DFA was resting after giving up or after close matches.")
 	}
-	goFault(cfg)
+	none := "no differences"
+	if d := st.GoFaultExample; d != nil {
+		fmt.Printf("\nGO'S BUG, for example in %s\n", d.Engine)
+		d.Alone = true
+		show(cfg, d)
+		none = "no other differences"
+	}
 	if len(diffs) == 0 {
-		fmt.Println("\nno differences")
+		fmt.Println("\n" + none)
 		return
 	}
 	fmt.Println("\nDifferences by kind, mode and method:")
@@ -177,38 +186,47 @@ func print(cfg check.Config, st *check.Stats, diffs []*check.Difference) {
 	}
 	for _, d := range diffs {
 		fmt.Printf("\nDIFFERENT %s (%s)\n", d.Engine, d.Kind)
-		fmt.Printf("  pattern %s, %s\n", short(d.Pattern), d.Mode)
-		if d.Method != "" {
-			null := ""
-			if d.Nil && d.Text == "" {
-				null = " (nil)"
-			}
-			fmt.Printf("  method  %s\n  text    %s%s\n", d.Method, short(d.Text), null)
-		}
-		fmt.Printf("  want    %s\n  got     %s\n", short(d.Want), short(d.Got))
-		switch {
-		case d.Alone:
-			fmt.Printf("  repeat  check one -engine %s -mode %s -method %s -pattern %s -e -text %s", d.Engine, d.Mode, shell(d.Method), shell(d.Pattern), shell(escape(d.Text)))
-			if d.Nil && d.Text == "" {
-				fmt.Print(" -nil")
-			}
-			fmt.Println()
-		case d.Shrunk:
-			for i, c := range d.Before {
-				if i == 5 {
-					fmt.Printf("  after   %d more calls\n", len(d.Before)-i)
-					break
-				}
-				fmt.Printf("  after   %s of %s, %s, on %s\n", c.Method, short(c.Pattern), c.Mode, short(c.Text))
-			}
-		case d.Kind == "concurrent":
-			fmt.Println("  only when several goroutines use the pattern")
-		default:
-			fmt.Println("  not repeated outside its batch")
-		}
-		fmt.Printf("  found   %s\n", command(cfg, d))
+		show(cfg, d)
 	}
 }
+
+func show(cfg check.Config, d *check.Difference) {
+	fmt.Printf("  pattern %s, %s\n", short(d.Pattern), d.Mode)
+	if d.Method != "" {
+		null := ""
+		if d.Nil && d.Text == "" {
+			null = " (nil)"
+		}
+		fmt.Printf("  method  %s\n  text    %s%s\n", d.Method, short(d.Text), null)
+	}
+	fmt.Printf("  want    %s\n  got     %s\n", short(d.Want), short(d.Got))
+	if d.GoFault() {
+		fmt.Println(goFault)
+	}
+	switch {
+	case d.Alone:
+		fmt.Printf("  repeat  check one -engine %s -mode %s -method %s -pattern %s -e -text %s", d.Engine, d.Mode, shell(d.Method), shell(d.Pattern), shell(escape(d.Text)))
+		if d.Nil && d.Text == "" {
+			fmt.Print(" -nil")
+		}
+		fmt.Println()
+	case d.Shrunk:
+		for i, c := range d.Before {
+			if i == 5 {
+				fmt.Printf("  after   %d more calls\n", len(d.Before)-i)
+				break
+			}
+			fmt.Printf("  after   %s of %s, %s, on %s\n", c.Method, short(c.Pattern), c.Mode, short(c.Text))
+		}
+	case d.Kind == "concurrent":
+		fmt.Println("  only when several goroutines use the pattern")
+	default:
+		fmt.Println("  not repeated outside its batch")
+	}
+	fmt.Printf("  found   %s\n", command(cfg, d))
+}
+
+const goFault = "  note    Go's backtracker and NFA say so too. This is a bug in Go: docs/go-surrogate-prefix.md"
 
 // command returns the command that repeats the batch in which d was found.
 func command(cfg check.Config, d *check.Difference) string {
@@ -265,31 +283,6 @@ func save(cfg check.Config, diffs []*check.Difference) {
 	}
 }
 
-// goFault shows the known fault in Go, and which engines do not have it.
-func goFault(cfg check.Config) {
-	var same, other []string
-	gos := false
-	for _, name := range cfg.Engines {
-		ours, g, err := check.GoFault(name)
-		if err != nil {
-			fatal(err)
-		}
-		if gos = g; ours == g {
-			same = append(same, name)
-		} else {
-			other = append(other, name)
-		}
-	}
-	fmt.Printf("\nKnown fault in Go: %s in %s is %v.", check.GoFaultPattern, strconv.QuoteToASCII(check.GoFaultText), gos)
-	if len(same) > 0 {
-		fmt.Printf(" The same: %s.", strings.Join(same, ", "))
-	}
-	if len(other) > 0 {
-		fmt.Printf(" Different: %s.", strings.Join(other, ", "))
-	}
-	fmt.Println()
-}
-
 func short(s string) string {
 	if len(s) > 300 {
 		return fmt.Sprintf("%+q... (%d bytes)", s[:300], len(s))
@@ -342,6 +335,9 @@ func one(args []string) {
 	}
 	fmt.Printf("go  %q\n%s  %q\n", want, *engine, got)
 	if want != got {
+		if d := (&check.Difference{Pattern: *pattern, Mode: *mode, Method: *method, Text: *text, Nil: *null, Got: got}); d.GoFault() {
+			fmt.Println(goFault)
+		}
 		os.Exit(1)
 	}
 }

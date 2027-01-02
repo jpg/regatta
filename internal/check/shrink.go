@@ -103,7 +103,7 @@ func shrink(d *Difference) {
 // fails reports whether the engine still gives a wrong answer of the same
 // kind, and if so keeps both answers in d.
 func fails(d *Difference, pat, text string, before []Call) bool {
-	if pat != d.Pattern && goFault(pat, d.Mode) {
+	if pat != d.Pattern && goFault(pat, d.Mode) && !goFault(d.Pattern, d.Mode) {
 		return false // another fault, which would hide this one
 	}
 	_, err := compile(refEngine, d.Pattern, d.Mode)
@@ -120,6 +120,10 @@ func fails(d *Difference, pat, text string, before []Call) bool {
 	}
 	if d.Kind != "compile" && onlyNil(want, got) != (d.Kind == nilOnly) {
 		return false
+	}
+	now := Difference{Pattern: pat, Mode: d.Mode, Method: d.Method, Text: text, Nil: d.Nil && text == "", Got: got}
+	if must(NewEngine(d.Engine)).Forced && now.GoFault() {
+		return false // Go's own
 	}
 	d.Want, d.Got = want, got
 	return true

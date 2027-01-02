@@ -23,21 +23,25 @@ func init() {
 	engines["own-all"] = func() *Engine {
 		e := newEngine(allform.Compile, allform.CompilePOSIX, allform.MustCompile, allform.MustCompilePOSIX, allform.QuoteMeta, allform.Match, allform.MatchString, allform.MatchReader)
 		e.Global = allform.HookStats
+		e.Forced = true
 		return e
 	}
 	engines["own-pause"] = func() *Engine {
 		e := newEngine(pauseform.Compile, pauseform.CompilePOSIX, pauseform.MustCompile, pauseform.MustCompilePOSIX, pauseform.QuoteMeta, pauseform.Match, pauseform.MatchString, pauseform.MatchReader)
 		e.Global = pauseform.HookStats
+		e.Forced = true
 		return e
 	}
 	engines["own-tiny"] = func() *Engine {
 		e := newEngine(tinyform.Compile, tinyform.CompilePOSIX, tinyform.MustCompile, tinyform.MustCompilePOSIX, tinyform.QuoteMeta, tinyform.Match, tinyform.MatchString, tinyform.MatchReader)
 		e.Global = tinyform.HookStats
+		e.Forced = true
 		return e
 	}
 	engines["own-evict"] = func() *Engine {
 		e := newEngine(evictform.Compile, evictform.CompilePOSIX, evictform.MustCompile, evictform.MustCompilePOSIX, evictform.QuoteMeta, evictform.Match, evictform.MatchString, evictform.MatchReader)
 		e.Global = evictform.HookStats
+		e.Forced = true
 		return e
 	}
 }

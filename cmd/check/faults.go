@@ -26,6 +26,7 @@ type summary struct {
 	Seconds float64
 	Hang    string
 	Found   []*check.Difference
+	GoFault int64        `json:",omitempty"` // answers that are not Go's only because of its own bug
 	Reach   *check.Reach `json:",omitempty"`
 }
 

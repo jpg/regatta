@@ -20,3 +20,9 @@
 `((((()or|(a*)())){0,2}){3,5}){0,2}` "oraor" "aaaa"
 `(?i)(a)(?:a|b|ba){15}c` "abababababababababac"
 `([a-c]+)(\d*)x` "abc12x"
+
+# Not faults of ours, but Go's own bug with surrogates, so that every run meets it
+# (docs/go-surrogate-prefix.md). Our engine as written has to give Go's answer, and
+# the forms that force the DFA that of Go's other matchers.
+`^\x{DC04}$` "\ufffd"
+`^(?:\[\x{2C7}-\x{AFE3}\x{6D}-\x{DA94})` "[\u02c7-\uafe3m-\ufffd"

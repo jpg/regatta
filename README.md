@@ -24,7 +24,7 @@ bin/check run -engines grafana      # Grafana's fork, which has known faults
 
 | Engine | Answers |
 |---|---|
-| Go 1.27.5, each of its matchers forced in turn | The same in 2 billion cases, apart from [one rare fault](docs/go-surrogate-prefix.md) |
+| Go 1.27.5, each of its matchers forced in turn | The same in 2 billion cases, apart from [one rare bug](#a-rare-bug-in-go) |
 | Go 1.28's release candidate | The same as Go 1.27.5 in 113 million cases |
 | [CL 848107](docs/reports/cl848107-arm64.md), Alexandre Daubois's lazy DFA for Go | The same in 2 billion cases |
 | [Regolar](https://github.com/jpg/regolar), by the same author | The same in a billion cases on Intel and over 13 billion on ARM, most of them from RE2's list of small patterns. Earlier versions did give [wrong answers](internal/check/failures.txt) |
@@ -32,6 +32,22 @@ bin/check run -engines grafana      # Grafana's fork, which has known faults
 | [Coregex](https://github.com/coregx/coregex) v0.12.30 | Many differ. It misses matches, and finds some that are not there. For `(?i)\b(error\|fatal)\b` on `12:04:05 error: disk full`, `MatchString` says false, though `FindString` finds `error`. `Compile` panics on `([^\S\s])` |
 
 [The report on the checker](docs/reports/checker-arm64.md) has an example of each, and the runs behind the figures.
+
+## A rare bug in Go
+
+Go can take a surrogate at the start of a pattern for `�`, the replacement character U+FFFD:
+
+```go
+re := regexp.MustCompile(`^\x{DC04}$`)
+re.MatchString("\ufffd")                    // true, and wrong
+re.MatchReader(strings.NewReader("\ufffd")) // false
+```
+
+Go 1.25, 1.26 and 1.27 all do it. If a pattern of yours matches `�` and should not, look for `\x{D800}` to `\x{DFFF}` in
+it. [Which patterns have it, what to do, and why it happens](docs/go-surrogate-prefix.md).
+
+Regatta holds an engine to Go's answer here too. Only the forms that are made for testing, and search where Go would use
+the matcher with the bug, may say what Go's other matchers say. Each run counts that in a column of its own.
 
 ## What a run does
 
@@ -51,7 +67,7 @@ bin/check run -engines grafana      # Grafana's fork, which has known faults
 | `-small` | Complete lists: RE2's small patterns on all their small texts, every part of a pattern next to every other, every range between two places where UTF-8 changes |
 | `-real` | Every pattern in .NET's list from published packages |
 | `-hard` | Every pattern in the tests of other projects, on its own texts and on others |
-| `-old` | Only the cases that were once answered wrongly. Every other run tries them first |
+| `-old` | Only the cases that were once answered wrongly, and Go's bug. Every other run tries them first |
 
 `scripts/night.sh` makes all of these, one after the other, in about 25 minutes. GitHub does that each night on
 Intel and ARM ([check.yml](.github/workflows/check.yml)).

@@ -47,6 +47,9 @@ bin/check run -engines yours -seed 7 -first 1234 -batches 1 -workers 1
 A call that takes longer than 30 seconds ends the run. It prints where every goroutine is, and then `HANG` with the
 command. `-hang 2m` waits longer.
 
+If the report says that Go's backtracker and NFA say so too, your engine has met [a rare bug in Go](go-surrogate-prefix.md)
+and does not have it.
+
 If your engine differs from Go on purpose, those differences will fill the report. Leave such patterns out in `compile`,
 or change the engine's answer in a wrapper.
 
@@ -78,6 +81,9 @@ So check a second form of your engine in which each limit is near zero, next to 
 as written, with the DFA for every search, with little room and a pause, with room for only eight states, and with so
 little memory that patterns push each other out. `scripts/vendor-engine.sh` makes them, and `internal/check/own.go`
 names them.
+
+A form that searches where Go would use its one-pass matcher also needs `Forced` set to true, as in `own.go`. It can't
+know of [Go's bug](go-surrogate-prefix.md), which that matcher has.
 
 ## Plant mistakes in it
 

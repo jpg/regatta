@@ -5,7 +5,7 @@ Raw output is in [data/checker-arm64-2026-12-31](data/checker-arm64-2026-12-31).
 
 ## In short
 
-- **Go agrees with itself.** Its matchers, each forced in turn, gave the same answers over 1 billion cases on the Mac, and again over 1 billion on Intel Linux.
+- **Go agrees with itself.** Its matchers, each forced in turn, gave the same answers over 1 billion cases on the Mac, and again over 1 billion on Intel Linux. Later runs, on more kinds of patterns, found [one rare bug](../go-surrogate-prefix.md).
 - **Go 1.28's release candidate gives the same answers as Go 1.27.5** over 113 million cases.
 - **The checker finds planted faults, but it did not find all of them at first.** It found 44 of the first 50. After the gaps were closed, it found 19 of 20 fresh ones, and then 17 of 20 harder ones, eight of which need long texts. It now finds all 90, but every set has been used to improve it, so the fair figures are the first runs: 80 of 90.
 - **All five known faults are found**, three of them in Grafana's fork and one in Coregex as published.

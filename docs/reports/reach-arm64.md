@@ -127,11 +127,13 @@ These are the patterns that Go accepts or nearly accepts, each once. Syntax that
 
 Two earlier runs that night had stopped at a call that took longer than 30 seconds. Both times the cause was in Regatta. It gave Go's own code a search that takes minutes, and it had 8 goroutines find 16,000 matches each in the form of Regolar that has next to no memory. Such cases are smaller now.
 
-Go's own matchers were run on the tests of other projects as well, 26 million cases in five modes. They agree with each other. The one known fault in Go is left out and counted: [a surrogate at the start of an anchored pattern](../go-surrogate-prefix.md).
+Go's own matchers were run on the tests of other projects as well, 26 million cases in five modes. They agree with each other.
+
+**These runs left out 36 of 2 million patterns,** because Go's own matchers do not agree on them: [a rare bug in Go](../go-surrogate-prefix.md). Every run tries such patterns since. So the runs that had left some out were made again on 2 January with the same seeds, and the others with the same or a new one: 1.4 billion cases. Regolar as written gave Go's answer every time. The four forms that force the DFA gave that of Go's backtracker and NFA in 32,254 cases, all on these patterns, and Go's in all others. Go's own matchers (793 million cases) and CL 848107 (548 million) had no other differences either. [Raw output](data/go-bug-arm64-2027-01-02).
 
 ## Failures are kept
 
-`internal/check/failures.txt` has the nine cases that our own engine once got wrong. Every run tries them first, in each mode, alone and far into a long text, in about 3 seconds. A run that finds a new one makes it as small as it can and adds a line, at most ten lines a run. Runs on planted mistakes neither read nor add to the file.
+`internal/check/failures.txt` has the nine cases that our own engine once got wrong, and two that show Go's own bug. Every run tries them first, in each mode, alone and far into a long text, in about 3 seconds. A run that finds a new one makes it as small as it can and adds a line, at most ten lines a run. Runs on planted mistakes neither read nor add to the file.
 
 ## Runs without being asked
 

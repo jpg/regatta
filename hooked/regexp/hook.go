@@ -35,6 +35,9 @@ type Hook struct {
 	// and the search is counted in Declined.
 	Force Matcher
 
+	// Next, if it is set, gives Force for each search in turn.
+	Next func() Matcher
+
 	// BitVector replaces maxBacktrackVector, the size limit in bits of the
 	// backtracker's memory, when Go's own choice is made. Zero keeps it.
 	BitVector int
@@ -97,7 +100,11 @@ func (re *Regexp) AllWithin(s string, limit int64) bool {
 // needs no matcher.
 func (re *Regexp) choose(r io.RuneReader, n int) (m Matcher, tooShort bool) {
 	h := re.hook
-	switch h.Force {
+	force := h.Force
+	if h.Next != nil {
+		force = h.Next()
+	}
+	switch force {
 	case OnePass:
 		if re.onepass != nil {
 			return OnePass, false

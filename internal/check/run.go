@@ -105,11 +105,14 @@ func (d *Difference) Signature() string {
 	return d.Engine + " " + d.Kind + " " + d.Mode + " " + m
 }
 
+func (d *Difference) size() int { return len(d.Pattern) + len(d.Text) }
+
 // EngineStats counts what one engine did.
 type EngineStats struct {
 	Cases       int64 // results compared
 	Declined    int64 // of those, results in which a forced matcher refused a search
 	Differences int64
+	GoFault     int64    // answers that are not Go's only because of Go's own bug, in a forced form
 	Calls       [4]int64 // searches, by matcher
 	TooShort    int64
 	Runes       [4]int64
@@ -136,7 +139,7 @@ func (d *DFAStats) add(o DFAStats) {
 // Stats counts what a run did.
 type Stats struct {
 	Cases                       int64
-	Patterns, Refused, GoFault  int64 // patterns tried, those Go does not accept, and those left out because of Go's known fault
+	Patterns, Refused, GoFault  int64 // patterns tried, those Go does not accept, and those that it gets wrong because of its own bug
 	Texts, Matched, Near, Other int64 // Near: built to match, damaged, and no match
 	Sequence, Concurrent        int64 // cases run in turn with other patterns, and from 8 goroutines
 	Sources                     map[string]int64
@@ -144,7 +147,8 @@ type Stats struct {
 	Engines                     map[string]*EngineStats
 	Elapsed                     time.Duration
 	Batches                     uint64
-	Reach                       *Reach // nil if nobody asked
+	Reach                       *Reach      // nil if nobody asked
+	GoFaultExample              *Difference // the smallest of those that Engines counts as GoFault, or nil
 }
 
 func (s *Stats) add(o *Stats) {
@@ -159,6 +163,7 @@ func (s *Stats) add(o *Stats) {
 	s.Sequence += o.Sequence
 	s.Concurrent += o.Concurrent
 	s.Batches += o.Batches
+	s.example(o.GoFaultExample)
 	if o.Reach != nil {
 		if s.Reach == nil {
 			s.Reach = newReach()
@@ -181,6 +186,7 @@ func (s *Stats) add(o *Stats) {
 		e.Declined += v.Declined
 		e.DFA.add(v.DFA)
 		e.Differences += v.Differences
+		e.GoFault += v.GoFault
 		e.TooShort += v.TooShort
 		for i := range v.Calls {
 			e.Calls[i] += v.Calls[i]
@@ -189,6 +195,12 @@ func (s *Stats) add(o *Stats) {
 		for k, n := range v.Kinds {
 			e.Kinds[k] += n
 		}
+	}
+}
+
+func (s *Stats) example(d *Difference) {
+	if d != nil && (s.GoFaultExample == nil || d.size() < s.GoFaultExample.size()) {
+		s.GoFaultExample = d
 	}
 }
 
@@ -348,19 +360,18 @@ func Run(cfg Config) (*Stats, []*Difference, error) {
 // It runs when the engines are idle, so that nothing else touches their pools.
 func examples(diffs map[string][]*Difference, n int) []*Difference {
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(1))
-	size := func(d *Difference) int { return len(d.Pattern) + len(d.Text) }
 	byEngine := map[string][]*Difference{}
 	for rank := range 3 {
 		// The first of each signature comes before the second of any.
 		var level []*Difference
 		for _, k := range slices.Sorted(maps.Keys(diffs)) {
 			l := diffs[k]
-			slices.SortStableFunc(l, func(a, b *Difference) int { return size(a) - size(b) })
+			slices.SortStableFunc(l, func(a, b *Difference) int { return a.size() - b.size() })
 			if rank < len(l) {
 				level = append(level, l[rank])
 			}
 		}
-		slices.SortStableFunc(level, func(a, b *Difference) int { return size(a) - size(b) })
+		slices.SortStableFunc(level, func(a, b *Difference) int { return a.size() - b.size() })
 		for _, d := range level {
 			byEngine[d.Engine] = append(byEngine[d.Engine], d)
 		}
@@ -382,7 +393,7 @@ func examples(diffs map[string][]*Difference, n int) []*Difference {
 				}
 			}
 		}
-		slices.SortStableFunc(l, func(a, b *Difference) int { return size(a) - size(b) })
+		slices.SortStableFunc(l, func(a, b *Difference) int { return a.size() - b.size() })
 		out = append(out, l...)
 	}
 	return out
@@ -636,7 +647,8 @@ func (w *worker) concurrent(s *subject, n uint64) {
 				w.stats.Reach.call(s.traits, c.traits, c.m, s.ref, textBytes(c.text, c.null), 3)
 			}
 		}
-		var bad atomic.Pointer[Difference]
+		var bad, example atomic.Pointer[Difference]
+		var goFaults atomic.Int64
 		var wg sync.WaitGroup
 		w.busy.Store(&task{e.Name, s.pat, s.mode, "8 goroutines", s.calls[0].text, n, w.old})
 		for k := range 8 {
@@ -645,10 +657,16 @@ func (w *worker) concurrent(s *subject, n uint64) {
 				for j := range s.calls {
 					c := &s.calls[(j+k*len(s.calls)/8)%len(s.calls)]
 					buf = c.m.call(e, re, c.text, textBytes(c.text, c.null), buf)
-					if string(buf) != c.want {
-						bad.Store(&Difference{Engine: e.Name, Kind: "concurrent", Mode: s.mode, Method: c.m.Name, Pattern: s.pat, Text: c.text, Want: c.want, Got: string(buf), Batch: n, Nil: c.null})
+					if string(buf) == c.want {
+						continue
+					}
+					d := &Difference{Engine: e.Name, Kind: "concurrent", Mode: s.mode, Method: c.m.Name, Pattern: s.pat, Text: c.text, Want: c.want, Got: string(buf), Batch: n, Nil: c.null}
+					if !e.Forced || !d.GoFault() {
+						bad.Store(d)
 						return
 					}
+					goFaults.Add(1)
+					example.Store(d)
 				}
 			})
 		}
@@ -659,6 +677,8 @@ func (w *worker) concurrent(s *subject, n uint64) {
 		st.Cases += k
 		w.stats.Cases += k
 		w.stats.Concurrent += k
+		st.GoFault += goFaults.Load()
+		w.stats.example(example.Load())
 		if d := bad.Load(); d != nil {
 			w.report(d)
 		}
@@ -754,7 +774,6 @@ func (w *worker) subject(g *generator, p planned, n uint64) *subject {
 	}
 	if goFault(pat, mode) {
 		w.stats.GoFault++
-		return nil
 	}
 	limit := 0
 	if h, err := hooked.CompileHook(pat, mode == "posix", nil); err == nil {
@@ -944,6 +963,11 @@ func (w *worker) compare(e *Engine, s *subject, re Regexp, m *Method, text strin
 		return
 	}
 	d := &Difference{Engine: e.Name, Kind: kind, Mode: s.mode, Method: m.Name, Pattern: s.pat, Text: text, Want: string(want), Got: string(w.got), Batch: n, Nil: b == nil}
+	if e.Forced && d.GoFault() {
+		st.GoFault++
+		w.stats.example(d)
+		return
+	}
 	d.Before = w.log // copied if the difference is kept
 	w.report(d)
 }

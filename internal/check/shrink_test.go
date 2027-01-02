@@ -39,23 +39,3 @@ func TestShrink(t *testing.T) {
 		t.Errorf("after %v: %+v", time.Since(start), d)
 	}
 }
-
-// Runs leave out the patterns that Go gets wrong, in all modes, as the functions
-// of the package take Perl's syntax even then.
-func TestGoFault(t *testing.T) {
-	for _, mode := range Modes {
-		for pat, want := range map[string]bool{
-			GoFaultPattern:       true,
-			`^ab\x{D800}c`:       true,
-			`^(?:ab\x{DFFF})c`:   true,
-			`ab\x{D800}c`:        false,
-			`^ab\x{FFFD}c`:       false,
-			`^a[\x{D800}\x{41}]`: false,
-			`^(`:                 false,
-		} {
-			if got := goFault(pat, mode); got != want {
-				t.Errorf("goFault(%q, %q) = %v", pat, mode, got)
-			}
-		}
-	}
-}
